@@ -116,6 +116,29 @@
           "displayName": "United Kingdom"
         }
       ]
+    },
+    {
+      "code": "in",
+      "name": "India",
+      "currencyCode": "inr",
+      "currencySymbol": "₹",
+      "currencyName": "Indian Rupee",
+      "taxRate": 0,
+      "paymentProviders": {
+        "connect": [{ "code": "pp_system_default" }]
+      },
+      "fulfillmentProviders": {
+        "connect": [{ "code": "fp_manual" }]
+      },
+      "countries": [
+        {
+          "iso2": "in",
+          "iso3": "ind",
+          "numCode": 356,
+          "name": "India",
+          "displayName": "India"
+        }
+      ]
     }
   ],
   "currencies": [
@@ -136,7 +159,8 @@
       "symbol": "£",
       "symbolNative": "£",
       "name": "British Pound"
-    }
+    },
+    { "code": "inr", "symbol": "₹", "symbolNative": "₹", "name": "Indian Rupee" }
   ],
   "countries": [
     {
@@ -201,7 +225,8 @@
       "numCode": 380,
       "name": "Italy",
       "displayName": "Italy"
-    }
+    },
+    { "iso2": "in", "iso3": "ind", "numCode": 356, "name": "India", "displayName": "India" }
   ],
   "shipping_options": [
     {
@@ -228,6 +253,14 @@
       "priceType": "flat_rate",
       "isReturn": true,
       "amount": 1000
+    },
+    {
+      "name": "India Standard Shipping",
+      "regionCode": "all",
+      "providerCode": "fp_manual",
+      "data": { "id": "manual-fulfillment" },
+      "priceType": "flat_rate",
+      "amount": 6000
     }
   ],
   "categories": [
@@ -321,6 +354,11 @@
           "title": "S / Black",
           "prices": [
             {
+              "currencyCode": "inr",
+              "amount": 49900,
+              "regionCode": "in"
+            },
+            {
               "currencyCode": "eur",
               "amount": 2500,
               "regionCode": "eu"
@@ -346,6 +384,11 @@
         {
           "title": "M / Black",
           "prices": [
+            {
+              "currencyCode": "inr",
+              "amount": 49900,
+              "regionCode": "in"
+            },
             {
               "currencyCode": "eur",
               "amount": 2500,
@@ -373,6 +416,11 @@
           "title": "L / Black",
           "prices": [
             {
+              "currencyCode": "inr",
+              "amount": 49900,
+              "regionCode": "in"
+            },
+            {
               "currencyCode": "eur",
               "amount": 2700,
               "regionCode": "eu"
@@ -398,6 +446,11 @@
         {
           "title": "XL / Black",
           "prices": [
+            {
+              "currencyCode": "inr",
+              "amount": 49900,
+              "regionCode": "in"
+            },
             {
               "currencyCode": "eur",
               "amount": 2900,
@@ -425,6 +478,11 @@
           "title": "S / White",
           "prices": [
             {
+              "currencyCode": "inr",
+              "amount": 49900,
+              "regionCode": "in"
+            },
+            {
               "currencyCode": "eur",
               "amount": 2500,
               "regionCode": "eu"
@@ -450,6 +508,11 @@
         {
           "title": "M / White",
           "prices": [
+            {
+              "currencyCode": "inr",
+              "amount": 49900,
+              "regionCode": "in"
+            },
             {
               "currencyCode": "eur",
               "amount": 2500,
@@ -477,6 +540,11 @@
           "title": "L / White",
           "prices": [
             {
+              "currencyCode": "inr",
+              "amount": 49900,
+              "regionCode": "in"
+            },
+            {
               "currencyCode": "eur",
               "amount": 2700,
               "regionCode": "eu"
@@ -502,6 +570,11 @@
         {
           "title": "XL / White",
           "prices": [
+            {
+              "currencyCode": "inr",
+              "amount": 49900,
+              "regionCode": "in"
+            },
             {
               "currencyCode": "eur",
               "amount": 2900,
@@ -2421,7 +2494,7 @@
       "handleWebhookFunction": "paypal"
     },
     {
-      "name": "Manual",
+      "name": "Cash on Delivery",
       "code": "pp_system_default",
       "isInstalled": true,
       "createPaymentFunction": "manual",
