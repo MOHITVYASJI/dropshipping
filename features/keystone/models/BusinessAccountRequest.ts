@@ -1,0 +1,299 @@
+import { list, group, graphql } from '@keystone-6/core';
+import { 
+  text,
+  integer,
+  select,
+  timestamp,
+  relationship,
+  virtual
+} from '@keystone-6/core/fields';
+import { trackingFields } from './trackingFields';
+import { permissions, isSignedIn } from '../access';
+import { canTransition, BUSINESS_ACCOUNT_REQUEST_TRANSITIONS } from '../lib/state-machines';
+
+export const BusinessAccountRequest = list({
+  access: {
+    operation: {
+      query: ({ session }) => {
+        // Admins can query all requests
+        if (permissions.canManageOrders({ session })) return true;
+        // Regular users can query their own requests
+        return isSignedIn({ session });
+      },
+      create: isSignedIn, // Any authenticated user can create requests
+      update: permissions.canManageOrders, // Only admins can update/approve
+      delete: permissions.canManageOrders, // Only admins can delete
+    },
+    filter: {
+      query: ({ session }) => {
+        // Admins can see all requests
+        if (permissions.canManageOrders({ session })) return true;
+        // Regular users can only see their own requests
+        return { user: { id: { equals: session?.itemId } } };
+      },
+    },
+  },
+  fields: {
+    // Core relationship
+    user: relationship({
+      ref: 'User.businessAccountRequest',
+      many: false,
+    }),
+    
+    // Request details
+    businessName: text({
+      validation: { isRequired: true },
+    }),
+    
+    businessType: select({
+      options: [
+        { label: 'Wholesale Partner', value: 'wholesale' },
+        { label: 'Distribution Channel', value: 'distribution' },
+        { label: 'Authorized Reseller', value: 'reseller' },
+        { label: 'B2B Platform', value: 'b2b_platform' },
+        { label: 'Other', value: 'other' }
+      ],
+      validation: { isRequired: true },
+    }),
+    
+    monthlyOrderVolume: select({
+      options: [
+        { label: '1-50 orders/month', value: 'low' },
+        { label: '51-200 orders/month', value: 'medium' },
+        { label: '201-1000 orders/month', value: 'high' },
+        { label: '1000+ orders/month', value: 'enterprise' }
+      ],
+      validation: { isRequired: true },
+    }),
+    
+    requestedCreditLimit: integer({
+      validation: { isRequired: true },
+      label: 'Requested Credit Limit (in cents)',
+    }),
+    
+    businessDescription: text({
+      ui: { displayMode: 'textarea' },
+      validation: { isRequired: true },
+    }),
+    
+    // Status tracking
+    status: select({
+      options: [
+        { label: 'Pending', value: 'pending' },
+        { label: 'Approved', value: 'approved' },
+        { label: 'Not Approved', value: 'not_approved' },
+        { label: 'Requires Info', value: 'requires_info' }
+      ],
+      defaultValue: 'pending',
+      validation: { isRequired: true },
+    }),
+    
+    // Admin fields
+    reviewedBy: relationship({
+      ref: 'User',
+      many: false,
+      label: 'Reviewed By Admin',
+    }),
+    
+    reviewNotes: text({
+      ui: { displayMode: 'textarea' },
+      label: 'Admin Review Notes',
+    }),
+    
+    approvedCreditLimit: integer({
+      label: 'Approved Credit Limit (in cents)',
+    }),
+    
+    // Timestamps
+    submittedAt: timestamp({
+      defaultValue: { kind: 'now' },
+      validation: { isRequired: true },
+    }),
+    
+    reviewedAt: timestamp(),
+    
+    // Generated account (once approved)
+    generatedAccount: relationship({
+      ref: 'Account',
+      many: false,
+      label: 'Generated Account',
+    }),
+
+    // Virtual computed fields
+    ...group({
+      label: 'Computed Fields',
+      description: 'Auto-calculated fields for request display',
+      fields: {
+        formattedRequestedCredit: virtual({
+          field: graphql.field({
+            type: graphql.String,
+            resolve(item) {
+              const amount = Number(item.requestedCreditLimit || 0) / 100;
+              return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+              }).format(amount);
+            },
+          }),
+        }),
+
+        formattedApprovedCredit: virtual({
+          field: graphql.field({
+            type: graphql.String,
+            resolve(item) {
+              if (!item.approvedCreditLimit) return null;
+              const amount = Number(item.approvedCreditLimit || 0) / 100;
+              return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+              }).format(amount);
+            },
+          }),
+        }),
+
+        businessTypeLabel: virtual({
+          field: graphql.field({
+            type: graphql.String,
+            resolve(item) {
+              const typeMap = {
+                wholesale: 'Wholesale Partner',
+                distribution: 'Distribution Channel',
+                reseller: 'Authorized Reseller',
+                b2b_platform: 'B2B Platform',
+                other: 'Other'
+              };
+              return typeMap[item.businessType] || item.businessType;
+            },
+          }),
+        }),
+
+        volumeLabel: virtual({
+          field: graphql.field({
+            type: graphql.String,
+            resolve(item) {
+              const volumeMap = {
+                low: '1-50 orders/month',
+                medium: '51-200 orders/month',
+                high: '201-1000 orders/month',
+                enterprise: '1000+ orders/month'
+              };
+              return volumeMap[item.monthlyOrderVolume] || item.monthlyOrderVolume;
+            },
+          }),
+        }),
+
+        statusLabel: virtual({
+          field: graphql.field({
+            type: graphql.String,
+            resolve(item) {
+              const statusMap = {
+                pending: 'Pending Review',
+                approved: 'Approved',
+                not_approved: 'Not Approved',
+                requires_info: 'Requires Additional Information'
+              };
+              return statusMap[item.status] || item.status;
+            },
+          }),
+        }),
+      },
+    }),
+
+    ...trackingFields,
+  },
+  
+  hooks: {
+    validateInput: async ({ operation, resolvedData, item, addValidationError }) => {
+      if (operation === 'create' && !resolvedData.user) {
+        addValidationError('A user is required');
+      }
+      if (operation === 'update' && resolvedData.status && item && !canTransition(BUSINESS_ACCOUNT_REQUEST_TRANSITIONS, item.status as string, resolvedData.status as string)) {
+        addValidationError(`A ${item.status} request cannot become ${resolvedData.status}`);
+      }
+      if (operation === 'update' && resolvedData.status === 'approved' && !resolvedData.approvedCreditLimit && !item?.approvedCreditLimit) {
+        addValidationError('An approved credit limit is required');
+      }
+    },
+    afterOperation: async ({ operation, item, originalItem, context }) => {
+      if (
+        operation === 'update' &&
+        item?.status === 'approved' &&
+        originalItem?.status !== 'approved' &&
+        !item.generatedAccountId
+      ) {
+        const accountId = await createAccountFromApprovedRequest(item, context);
+        if (accountId) {
+          await context.sudo().query.BusinessAccountRequest.updateOne({
+            where: { id: String(item.id) },
+            data: { generatedAccount: { connect: { id: accountId } } },
+          });
+        }
+      }
+    }
+  }
+});
+
+// Helper function to create account from approved request
+async function createAccountFromApprovedRequest(request: any, context: any): Promise<string | null> {
+  try {
+    // Get the request with user data
+    const fullRequest = await context.sudo().query.BusinessAccountRequest.findOne({
+      where: { id: request.id },
+      query: `
+        id
+        businessName
+        businessType
+        approvedCreditLimit
+        user {
+          id
+          email
+          name
+        }
+      `
+    });
+
+    if (!fullRequest) {
+      return null;
+    }
+
+    // Get default currency (assume USD for now, could be made configurable)
+    const defaultCurrency = await context.sudo().query.Currency.findOne({
+      where: { code: 'usd' },
+      query: 'id code'
+    });
+
+    if (!defaultCurrency) {
+      return null;
+    }
+
+    // Create account
+    const account = await context.sudo().query.Account.createOne({
+      data: {
+        user: { connect: { id: fullRequest.user.id } },
+        title: 'Business Account',
+        description: `Running business account for automated orders placed through API integration - ${fullRequest.businessName}`,
+        currency: { connect: { id: defaultCurrency.id } },
+        status: 'active',
+        creditLimit: request.approvedCreditLimit || fullRequest.approvedCreditLimit || 100000,
+        dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(), // 30 days from now
+        accountType: 'business',
+        metadata: {
+          createdFromRequest: fullRequest.id,
+          businessType: fullRequest.businessType,
+          businessName: fullRequest.businessName,
+          approvedCreditLimit: request.approvedCreditLimit || fullRequest.approvedCreditLimit
+        }
+      }
+    });
+
+
+    // Customer API credentials are created explicitly from the account UI so
+    // the raw value can be shown exactly once. Approval never logs or stores a
+    // plaintext bearer credential.
+    return account.id;
+    
+  } catch (error) {
+    console.error('Error creating account from approved request:', error);
+    return null;
+  }
+}
