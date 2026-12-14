@@ -63,6 +63,7 @@ export async function getAuthenticatedUser(request: NextRequest) {
     cookie: request.headers.get("cookie") || "",
   };
 
+  const startedAt = Date.now();
   try {
     const client = await createMiddlewareGraphQLClient(headers, request.headers);
     const data = await client.request(query) as { 
@@ -76,6 +77,18 @@ export async function getAuthenticatedUser(request: NextRequest) {
     };
   } catch (error) {
     console.error("Auth check failed:", safeErrorSummary(error));
+    // Temporary diagnostics: no headers, cookies or variables; URL credentials removed.
+    const e = error as any;
+    const clean = (v: unknown) => String(v ?? "").replace(/\w+:\/\/[^\s"']+/g, "<url>").slice(0, 300);
+    console.error("AUTH-DIAG", JSON.stringify({
+      name: e?.name,
+      status: e?.response?.status,
+      cause: e?.cause?.code ?? e?.cause?.name,
+      detail: e?.response?.errors
+        ? e.response.errors.map((x: any) => clean(x?.message))
+        : clean(e?.message),
+      ms: Date.now() - startedAt,
+    }));
     
     return { user: null, redirectToInit: false };
   }
