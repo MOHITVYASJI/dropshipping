@@ -50,7 +50,8 @@ export function internalIdentityHeaders(
   }
 }
 
-const INTERNAL_GRAPHQL_TIMEOUT_MS = 10_000
+// Raise INTERNAL_GRAPHQL_TIMEOUT_MS on small hosts, where the first call after a restart is slow.
+const INTERNAL_GRAPHQL_TIMEOUT_MS = Number(process.env.INTERNAL_GRAPHQL_TIMEOUT_MS) || 10_000
 
 /** A fetch for loopback GraphQL: same endpoint only, no redirects, timeout, fresh signature per call. */
 export function createInternalGraphqlFetch(source: string | null | undefined, endpoint: string): typeof fetch {

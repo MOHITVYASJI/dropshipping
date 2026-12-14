@@ -4,6 +4,7 @@ const INTERVAL_MS = 15 * 60_000
 
 export async function register() {
   if (process.env.NEXT_RUNTIME !== 'nodejs' || process.env.NODE_ENV !== 'production') return
+  warmUp()
   if (!process.env.SMTP_HOST || !process.env.SMTP_FROM) return
   const globalState = globalThis as unknown as { abandonedCartLoop?: boolean }
   if (globalState.abandonedCartLoop) return
@@ -27,4 +28,31 @@ export async function register() {
   }
   setInterval(() => { void pass() }, INTERVAL_MS).unref?.()
   setTimeout(() => { void pass() }, 60_000).unref?.()
+}
+
+// Loading the API takes tens of seconds on a small host; do it at startup, not on the first visitor.
+function warmUp() {
+  const port = process.env.PORT
+  if (!port) return
+  const origin = `http://127.0.0.1:${port}`
+  const started = Date.now()
+  const attempt = async (left: number) => {
+    try {
+      const api = await fetch(`${origin}/api/graphql`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ query: '{ redirectToInit }' }),
+        signal: AbortSignal.timeout(120_000),
+      })
+      const { errors } = await api.json()
+      console.log(`[warm-up] api ${api.status}${errors ? ' with errors' : ''} in ${Date.now() - started}ms`)
+      const page = await fetch(`${origin}/dashboard/signin`, { signal: AbortSignal.timeout(120_000) })
+      console.log(`[warm-up] sign-in page ${page.status} in ${Date.now() - started}ms`)
+    } catch {
+      // The server may not be listening yet.
+      if (left > 0) setTimeout(() => { void attempt(left - 1) }, 5_000).unref?.()
+      else console.error(`[warm-up] failed after ${Date.now() - started}ms`)
+    }
+  }
+  setTimeout(() => { void attempt(12) }, 3_000).unref?.()
 }
