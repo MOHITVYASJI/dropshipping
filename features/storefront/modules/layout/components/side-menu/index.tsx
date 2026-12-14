@@ -79,7 +79,7 @@ const SideMenu = ({ regions }: { regions: StoreRegion[] | null }) => {
                   </div>
                 )}
                 <p className="flex justify-between text-[0.8125rem] leading-5 font-normal text-muted-foreground" suppressHydrationWarning>
-                  © {new Date().getFullYear()} Openfront. All rights reserved.
+                  © {new Date().getFullYear()} Delivery Mitra. All rights reserved.
                 </p>
               </div>
             </div>

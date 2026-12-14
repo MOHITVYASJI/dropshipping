@@ -1,5 +1,6 @@
 "use client"
 
+import LocalizedClientLink from "@/features/storefront/modules/common/components/localized-client-link"
 import { cn } from "@/lib/utils"
 
 import PaymentButton from "../payment-button"
@@ -38,10 +39,11 @@ const Review = ({ cart }: { cart: any }) => {
           <div className="flex items-start gap-x-1 w-full mb-6">
             <div className="w-full">
               <p className="text-sm text-foreground mb-1">
-                By clicking the Place Order button, you confirm that you have
-                read, understand and accept our Terms of Use, Terms of Sale and
-                Returns Policy and acknowledge that you have read Openfront
-                Store&apos;s Privacy Policy.
+                By clicking the Place Order button, you accept our{" "}
+                <LocalizedClientLink href="/policies/terms" className="underline">Terms of Use</LocalizedClientLink>,{" "}
+                <LocalizedClientLink href="/policies/returns" className="underline">Returns Policy</LocalizedClientLink>{" "}
+                and{" "}
+                <LocalizedClientLink href="/policies/privacy" className="underline">Privacy Policy</LocalizedClientLink>.
               </p>
             </div>
           </div>

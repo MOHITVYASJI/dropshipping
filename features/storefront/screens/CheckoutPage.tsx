@@ -71,9 +71,11 @@ export function CheckoutLayout({
         </nav>
       </div>
       <div className="relative" data-testid="checkout-container">{children}</div>
-      <div className="py-4 w-full flex items-center justify-center">
-        <OpenfrontCTA inline />
-      </div>
+      {process.env.HIDE_OPENFRONT_BRANDING !== "true" && (
+        <div className="py-4 w-full flex items-center justify-center">
+          <OpenfrontCTA inline />
+        </div>
+      )}
     </div>
   )
 }

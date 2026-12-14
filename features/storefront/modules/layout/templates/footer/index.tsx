@@ -9,7 +9,7 @@ export default async function Footer() {
   const { collections } = await getCollectionsList(0, 6)
   const { productCategories } = await getCategoriesList(0, 6)
   const store = await getStore()
-  const storeName = store?.name || "Openfront Store"
+  const storeName = store?.name || "Delivery Mitra"
 
   return (
     <footer className="border-t border-border w-full">
@@ -82,40 +82,22 @@ export default async function Footer() {
               </div>
             )}
             <div className="flex flex-col gap-y-2">
-              <span className="text-[0.8125rem] leading-[1.375rem] font-medium text-foreground">Openfront</span>
+              <span className="text-[0.8125rem] leading-[1.375rem] font-medium text-foreground">Help</span>
               <ul className="grid grid-cols-1 gap-y-2 text-muted-foreground text-[0.8125rem] leading-[1.375rem] font-normal">
-                <li>
-                  <LocalizedClientLink className="hover:text-foreground" href="/gift-cards">
-                    Gift cards
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/openshiporg"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-foreground">
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://docs.openship.org"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-foreground">
-                    Documentation
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/openshiporg/openfront"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-foreground">
-                    Source code
-                  </a>
-                </li>
+                {[
+                  ["Customer service", "/customer-service"],
+                  ["Shipping", "/policies/shipping"],
+                  ["Returns and refunds", "/policies/returns"],
+                  ["Privacy", "/policies/privacy"],
+                  ["Terms", "/policies/terms"],
+                  ["Gift cards", "/gift-cards"],
+                ].map(([label, href]) => (
+                  <li key={href}>
+                    <LocalizedClientLink className="hover:text-foreground" href={href}>
+                      {label}
+                    </LocalizedClientLink>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

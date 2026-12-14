@@ -4,8 +4,8 @@ import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Openfront Dashboard",
-  description: "Admin interface for Openfront",
+  title: "Delivery Mitra Dashboard",
+  description: "Delivery Mitra admin",
 };
 
 export default function DashboardLayout({

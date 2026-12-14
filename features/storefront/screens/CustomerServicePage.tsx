@@ -2,6 +2,7 @@ import { Metadata } from "next"
 
 import { getStore } from "@/features/storefront/lib/data/store"
 import LocalizedClientLink from "@/features/storefront/modules/common/components/localized-client-link"
+import ContactDetails from "@/features/storefront/modules/common/components/contact-details"
 
 export const metadata: Metadata = {
   title: "Customer service",
@@ -17,17 +18,17 @@ const sections = [
   {
     id: "shipping",
     title: "Shipping",
-    body: "Your package will arrive in 3-5 business days at your pick up location or in the comfort of your home. Shipping options and prices for your region are shown at checkout before you pay.",
+    body: "Orders are usually delivered in 3 to 10 business days. The shipping charge is shown at checkout before you place the order.",
   },
   {
     id: "returns",
     title: "Returns and exchanges",
-    body: "Is the fit not quite right? We'll exchange your product for a new one, or refund your money when you return it. Refunds go back to the original payment method.",
+    body: "If an item arrives damaged, defective or wrong, tell us within 7 days of delivery and we will replace it or refund you.",
   },
   {
     id: "contact",
     title: "Contact us",
-    body: "Reply to your order confirmation email with your order number and we'll get back to you.",
+    body: "Keep your order number handy when you get in touch.",
   },
 ]
 
@@ -50,6 +51,16 @@ export async function CustomerServicePage() {
               <LocalizedClientLink href="/account/orders" className="mt-3 inline-block text-base underline">
                 Go to your orders
               </LocalizedClientLink>
+            )}
+            {(section.id === "shipping" || section.id === "returns") && (
+              <LocalizedClientLink href={`/policies/${section.id}`} className="mt-3 inline-block text-base underline">
+                Read the full policy
+              </LocalizedClientLink>
+            )}
+            {section.id === "contact" && (
+              <div className="mt-3">
+                <ContactDetails />
+              </div>
             )}
           </section>
         ))}

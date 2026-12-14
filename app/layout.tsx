@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Impossible Tees",
-  description: "Shop our unique collection",
+  title: "Delivery Mitra",
+  description: "Shop online with Cash on Delivery across India.",
 };
 
 export default function RootLayout({

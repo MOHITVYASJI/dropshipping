@@ -1,5 +1,6 @@
 "use client"
 
+import LocalizedClientLink from "@/features/storefront/modules/common/components/localized-client-link"
 import { useActionState } from "react"
 // import Input from "@/features/storefront/modules/common/components/input" 
 import { LOGIN_VIEW } from "@/features/storefront/modules/account/templates/login-template" 
@@ -21,11 +22,10 @@ const Register = ({ setCurrentView }: Props) => {
       data-testid="register-page"
     >
       <h1 className="text-base leading-6 font-semibold uppercase mb-6">
-        Become an Openfront Member
+        Create your account
       </h1>
       <p className="text-center text-sm leading-6 font-normal text-foreground mb-4">
-        Create your Openfront Member profile, and get access to an enhanced
-        shopping experience.
+        Save your address and track your orders.
       </p>
       <form className="w-full flex flex-col" action={formAction}>
         <div className="flex flex-col w-full gap-y-2">
@@ -74,24 +74,14 @@ const Register = ({ setCurrentView }: Props) => {
         </div>
         <ErrorMessage error={message} data-testid="register-error" />
         <span className="text-center text-foreground text-xs leading-5 font-normal mt-6">
-          By creating an account, you agree to Openfront&apos;s{" "}
-          <a
-            href="https://www.openship.org/privacy-policy"
-            target="_blank"
-            rel="noreferrer"
-            className="underline"
-          >
+          By creating an account, you agree to our{" "}
+          <LocalizedClientLink href="/policies/privacy" className="underline">
             Privacy Policy
-          </a>{" "}
+          </LocalizedClientLink>{" "}
           and{" "}
-          <a
-            href="https://www.openship.org/terms-of-service"
-            target="_blank"
-            rel="noreferrer"
-            className="underline"
-          >
+          <LocalizedClientLink href="/policies/terms" className="underline">
             Terms of Use
-          </a>
+          </LocalizedClientLink>
           .
         </span>
         <SubmitButton className="w-full mt-6" data-testid="register-button">

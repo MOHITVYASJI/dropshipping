@@ -14,7 +14,7 @@ const DEFAULT_LOGO = '<svg fill="none" height="100%" viewBox="0 0 44 48" width="
 
 export default async function Logo() {
   const store = await getStore();
-  const storeName = store?.name || 'Openfront Store';
+  const storeName = store?.name || 'Delivery Mitra';
   const logoSvg = store?.logoIcon || DEFAULT_LOGO;
   const logoColor = store?.logoColor || '0';
   const { first, second } = formatStoreName(storeName);
@@ -37,8 +37,7 @@ export default async function Logo() {
         <span className="font-medium">{first.toLowerCase()}</span>
         {second && (
           <>
-            <span className="mx-1.5 text-sm sm:text-base text-muted-foreground">x</span>
-            <span className="font-light">{second.toLowerCase()}</span>
+            <span className="ml-1.5 font-light">{second.toLowerCase()}</span>
           </>
         )}
       </h1>
