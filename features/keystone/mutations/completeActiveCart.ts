@@ -180,7 +180,12 @@ async function completeActiveCart(
     const existingAttempt = await sudoContext.prisma.idempotencyKey.findUnique({
       where: { idempotencyKey: checkoutKey(cartId) },
     });
-    if (paymentSessionId && !cart.order.payments?.length) {
+    const codSession = cart.paymentCollection?.paymentSessions?.find(
+      (session: any) => session.id === paymentSessionId && isCashOnDelivery(session)
+    );
+    if (codSession && !cart.order.payments?.length) {
+      await createCashOnDeliveryPayment(codSession, cart.order, cart, sudoContext);
+    } else if (paymentSessionId && !cart.order.payments?.length) {
       const selectedSession = cart.paymentCollection?.paymentSessions?.find(
         (session: any) => session.id === paymentSessionId
       );
@@ -423,6 +428,17 @@ async function handlePaidOrder(cart: any, paymentSessionId: string, sudoContext:
     throw shopperError("Payment session amount no longer matches cart total", "PAYMENT_SESSION_STALE");
   }
 
+  // Cash on Delivery: nothing to capture now. The order is placed with a pending payment that
+  // staff mark as received (markCodPaymentReceived) once the courier has collected the cash.
+  if (isCashOnDelivery(selectedSession)) {
+    const order = await createOrderFromCartAtomically(cart, sudoContext);
+    // From here the order exists, so a later failure must not release its stock.
+    await updateCheckoutAttempt(sudoContext.prisma, attempt.id, 'order_created', { orderId: order.id });
+    attempt.recoveryPoint = 'order_created';
+    await createCashOnDeliveryPayment(selectedSession, order, cart, sudoContext);
+    return order;
+  }
+
   let paymentResult = attempt.responseBody?.paymentResult;
   if (attempt.recoveryPoint !== 'payment_confirmed' || !paymentResult) {
     try {
@@ -466,9 +482,6 @@ async function handlePaidOrder(cart: any, paymentSessionId: string, sudoContext:
 
 async function settlePaymentSession(session: any, cart: any) {
   const provider = session.paymentProvider;
-  if (provider.code === 'pp_system_default') {
-    throw new Error('Manual tender cannot complete storefront checkout');
-  }
 
   const paymentId =
     session.data?.paymentIntentId ||
@@ -601,6 +614,29 @@ async function addOrderToAccount(accountId: string, order: any, sudoContext: any
       `Failed to add order to account: ${error instanceof Error ? error.message : String(error)}`
     );
   }
+}
+
+const isCashOnDelivery = (session: any) => session?.paymentProvider?.code === 'pp_system_default';
+
+async function createCashOnDeliveryPayment(session: any, order: any, cart: any, sudoContext: any) {
+  await sudoContext.prisma.$transaction(async (tx: any) => {
+    const existing = await tx.payment.findFirst({
+      where: { orderId: order.id, paymentCollectionId: cart.paymentCollection.id },
+    });
+    if (existing) return;
+    await tx.payment.create({
+      data: {
+        status: 'pending',
+        amount: cart.rawTotal,
+        currencyCode: cart.region.currency.code,
+        data: { method: 'cod', paymentProviderId: session.paymentProvider.id },
+        idempotencyKey: checkoutKey(cart.id),
+        paymentCollectionId: cart.paymentCollection.id,
+        orderId: order.id,
+        userId: resolveOrderCustomer(cart).userId || null,
+      },
+    });
+  });
 }
 
 // Helper function to create payment record

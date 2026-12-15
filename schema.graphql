@@ -10272,6 +10272,7 @@ type Mutation {
   completeInvoicePayment(paymentSessionId: ID!): InvoicePaymentResult!
   processReturnRefund(returnId: ID!, paymentId: ID!, idempotencyKey: String!): Refund
   requestOrderReturn(orderId: ID!, secretKey: String, items: [ReturnRequestItemInput!]!, reason: String!, note: String): JSON!
+  markCodPaymentReceived(paymentId: ID!): Boolean!
   refundOrderPayment(orderId: ID!, paymentId: ID!, amount: Int!, reason: String!, idempotencyKey: String!, restock: Boolean): Refund
   retryWebhookDeliveries(limit: Int): Int!
   startGiftCardPurchase(countryCode: String!, amount: Int!, purchaserName: String!, purchaserEmail: String!, recipientName: String, recipientEmail: String, message: String): GiftCardCheckout!

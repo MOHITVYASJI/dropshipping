@@ -23,3 +23,14 @@ export async function refundOrderPaymentAction(input: {
     restock: restock ? { restocked: !!restock.restocked, reason: restock.reason } : undefined,
   }
 }
+
+export async function markCodPaymentReceivedAction(orderId: string, paymentId: string) {
+  const response = await keystoneClient(
+    `mutation MarkCodPaymentReceived($paymentId: ID!) { markCodPaymentReceived(paymentId: $paymentId) }`,
+    { paymentId }
+  )
+  if (response.success) {
+    for (const path of [`/dashboard/platform/orders/${orderId}`, '/dashboard/platform/orders', '/dashboard/platform/payments']) revalidatePath(path)
+  }
+  return response
+}

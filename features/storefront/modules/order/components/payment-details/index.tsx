@@ -38,7 +38,9 @@ const PaymentDetails = ({ order }: { order: StoreOrder }) => {
                   {paymentInfoMap[provider.code]?.icon}
                 </div>
                 <p>
-                  {provider.code === "stripe" && payment.data.cardLast4
+                  {payment.status === "pending" && payment.data?.method === "cod"
+                    ? `${cardPaid} to pay in cash on delivery`
+                    : provider.code === "stripe" && payment.data.cardLast4
                     ? `**** **** **** ${payment.data.cardLast4}`
                     : `${giftCard ? cardPaid : order.total} paid on ${new Date(
                         payment.createdAt

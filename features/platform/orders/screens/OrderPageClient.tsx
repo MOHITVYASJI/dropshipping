@@ -31,6 +31,7 @@ import { OrderGiftCardsPaid } from "../components/OrderGiftCardsPaid";
 
 
 import { RefundOrderDialog, type RefundablePayment } from "../components/RefundOrderDialog";
+import { CodPaymentButton } from "../components/CodPaymentButton";
 
 const Card = "div";
 
@@ -138,9 +139,11 @@ export function OrderPageClient({
   const giftCardTransactions: any[] = (order as any).giftCardTransactions || [];
   const giftCardPaidCents = giftCardTransactions.reduce((sum, row) => sum + (row.amount || 0), 0);
   const paymentStatus = order.paymentDetails?.[0]?.status;
+  const codDue = payments.find((p: any) => p.status === "pending" && p.data?.method === "cod");
   const netPaidZero = paidCents > 0 && refundedCents >= paidCents;
-  const paymentHeader =
-    paidCents > 0 && refundedCents >= paidCents
+  const paymentHeader = codDue
+    ? "Cash to collect"
+    : paidCents > 0 && refundedCents >= paidCents
       ? "Refunded"
       : refundedCents > 0
         ? "Partially refunded"
@@ -276,6 +279,7 @@ export function OrderPageClient({
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-4 pt-3 text-sm">
+                {codDue && <CodPaymentButton orderId={order.id} paymentId={codDue.id} amount={money(codDue.amount)} />}
                 <div className="mb-4"><RefundOrderDialog orderId={order.id} payments={order.payments || []} /></div>
                 <div className="space-y-2">
                   <div className="flex justify-between">

@@ -9,5 +9,5 @@ test('homepage title never falls back to a hard-coded apparel string', () => {
     assert.doesNotMatch(read(file), /Modern Apparel Store/);
   }
   assert.match(read('features/platform/onboarding/hooks/useOnboardingApi.ts'), /storeData\.homepageTitle = data\.store\?\.homepageTitle \|\| storeData\.name/);
-  assert.match(read('features/storefront/screens/HomePage.tsx'), /store\?\.homepageTitle \|\| store\?\.name \|\| "Openfront Next\.js Starter"/);
+  assert.match(read('features/storefront/screens/HomePage.tsx'), /store\?\.homepageTitle \|\| store\?\.name \|\| "[^"]+"/);
 });

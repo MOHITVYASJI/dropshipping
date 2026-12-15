@@ -17,7 +17,7 @@ export async function applyOrderStatusTransition(
       where: { id: orderId },
       include: {
         payments: {
-          select: { amount: true, amountRefunded: true, refunds: { select: { amount: true } } },
+          select: { status: true, amount: true, amountRefunded: true, refunds: { select: { amount: true } } },
         },
         fulfillments: { where: { canceledAt: null }, select: { id: true } },
         accountLineItems: {
@@ -53,10 +53,18 @@ export async function applyOrderStatusTransition(
       if (
         order.payments.some(
           (payment: any) =>
+            !["pending", "failed", "canceled"].includes(payment.status) &&
             payment.refunds.reduce((sum: number, refund: any) => sum + refund.amount, 0) < payment.amount
         )
       ) {
         throw new GraphQLError("Captured payments must be fully refunded before cancellation", { extensions: { code: "ORDER_NOT_REFUNDED" } });
+      }
+      // Cash that was never collected is no longer due.
+      if (order.payments.some((payment: any) => payment.status === "pending")) {
+        await tx.payment.updateMany({
+          where: { orderId, status: "pending" },
+          data: { status: "canceled", canceledAt: new Date() },
+        });
       }
       for (const line of order.lineItems) {
         if (!line.productVariant?.manageInventory) continue;
