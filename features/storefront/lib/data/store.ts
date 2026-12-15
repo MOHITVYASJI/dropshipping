@@ -29,6 +29,15 @@ export const getStore = cache(async function (): Promise<Store | null> {
         homepageDescription
         logoIcon
         logoColor
+        announcement
+        theme
+        supportEmail
+        contactName
+        whatsapp
+        contactNameAlt
+        whatsappAlt
+        businessAddress
+        instagramUrl
         metadata
       }
     }

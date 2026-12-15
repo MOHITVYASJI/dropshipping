@@ -15,6 +15,15 @@ export async function getStoreSettings() {
         logoColor
         homepageTitle
         homepageDescription
+        announcement
+        theme
+        supportEmail
+        contactName
+        whatsapp
+        contactNameAlt
+        whatsappAlt
+        businessAddress
+        instagramUrl
       }
     }
   `;
@@ -34,6 +43,15 @@ export async function updateStoreSettings(storeId: string, data: {
   logoColor?: string;
   homepageTitle?: string;
   homepageDescription?: string;
+  announcement?: string;
+  theme?: string;
+  supportEmail?: string;
+  contactName?: string;
+  whatsapp?: string;
+  contactNameAlt?: string;
+  whatsappAlt?: string;
+  businessAddress?: string;
+  instagramUrl?: string;
 }) {
   // Sanitize SVG before saving to prevent XSS attacks
   const sanitizedData = {
@@ -57,6 +75,15 @@ export async function updateStoreSettings(storeId: string, data: {
         logoColor
         homepageTitle
         homepageDescription
+        announcement
+        theme
+        supportEmail
+        contactName
+        whatsapp
+        contactNameAlt
+        whatsappAlt
+        businessAddress
+        instagramUrl
       }
     }
   `;
@@ -68,6 +95,7 @@ export async function updateStoreSettings(storeId: string, data: {
   }
 
   revalidatePath('/dashboard');
+  revalidatePath('/', 'layout');
 
   return { success: true, data: response.data?.updateStore };
 }

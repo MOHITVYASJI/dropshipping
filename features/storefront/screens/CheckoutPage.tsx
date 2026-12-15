@@ -7,6 +7,7 @@ import { getUser } from "@/features/storefront/lib/data/user";
 import React from "react"
 import LocalizedClientLink from "@/features/storefront/modules/common/components/localized-client-link"
 import ChevronDown from "@/features/storefront/modules/common/icons/chevron-down"
+import StoreTheme from "@/features/storefront/modules/layout/components/store-theme"
 import OpenfrontCTA from "@/features/storefront/modules/layout/components/openfront-cta"
 import Logo from "@/features/storefront/modules/layout/components/logo"
 import InteractiveLink from "@/features/storefront/modules/common/components/interactive-link"
@@ -70,6 +71,7 @@ export function CheckoutLayout({
           <div className="flex-1 basis-0" />
         </nav>
       </div>
+      <StoreTheme />
       <div className="relative" data-testid="checkout-container">{children}</div>
       {process.env.HIDE_OPENFRONT_BRANDING !== "true" && (
         <div className="py-4 w-full flex items-center justify-center">

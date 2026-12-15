@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { sendNewOrderAlert } from "../lib/telegram";
 import {
   enqueueWebhookOutbox,
   subscribedWebhookEndpointIds,
@@ -277,7 +278,14 @@ export async function createOrderFromCartAtomically(cart: any, sudo: any) {
     }
   }
 
-  if (commit.created) await deliverOrderConfirmation(sudo, commit.orderId);
+  if (commit.created) {
+    const cashOnDelivery = (cart.paymentCollection?.paymentSessions || []).some(
+      (session: any) => session.isSelected && session.paymentProvider?.code === "pp_system_default"
+    );
+    // Not awaited: the shopper should not wait for Telegram.
+    void sendNewOrderAlert(sudo, commit.orderId, cashOnDelivery);
+    await deliverOrderConfirmation(sudo, commit.orderId);
+  }
 
   return sudo.query.Order.findOne({
     where: { id: commit.orderId },

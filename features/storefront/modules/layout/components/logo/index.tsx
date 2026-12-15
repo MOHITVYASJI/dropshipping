@@ -14,7 +14,7 @@ const DEFAULT_LOGO = '<svg fill="none" height="100%" viewBox="0 0 44 48" width="
 
 export default async function Logo() {
   const store = await getStore();
-  const storeName = store?.name || 'Delivery Mitra';
+  const storeName = store?.name || 'Shopeeasy';
   const logoSvg = store?.logoIcon || DEFAULT_LOGO;
   const logoColor = store?.logoColor || '0';
   const { first, second } = formatStoreName(storeName);

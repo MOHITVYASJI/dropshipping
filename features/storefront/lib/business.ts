@@ -1,16 +1,26 @@
-// Public business details shown on the storefront. Set these as environment variables on the host;
-// anything left unset is simply not shown.
-export function getBusinessDetails() {
-  const read = (value?: string) => value?.trim() || null
-  let whatsapp = (process.env.STORE_WHATSAPP || "").replace(/\D/g, "")
-  if (whatsapp.length === 10) whatsapp = `91${whatsapp}`
+import { getStore } from "@/features/storefront/lib/data/store"
+
+export interface Contact {
+  name: string
+  number: string
+}
+
+// Public business details, edited by staff under Dashboard > Store. Empty values are not shown.
+export async function getBusinessDetails() {
+  const store: any = await getStore()
+  const contact = (name?: string, value?: string): Contact | null => {
+    let number = (value || "").replace(/\D/g, "")
+    if (number.length === 10) number = `91${number}`
+    return number.length > 10 ? { name: name?.trim() || "us", number } : null
+  }
 
   return {
-    legalName: read(process.env.STORE_LEGAL_NAME),
-    address: read(process.env.STORE_ADDRESS),
-    email: read(process.env.STORE_SUPPORT_EMAIL),
-    phone: read(process.env.STORE_SUPPORT_PHONE),
-    grievanceOfficer: read(process.env.STORE_GRIEVANCE_OFFICER),
-    whatsapp: whatsapp.length > 10 ? whatsapp : null,
+    storeName: store?.name || "Shopeeasy",
+    announcement: store?.announcement?.trim() || "",
+    email: store?.supportEmail?.trim() || "",
+    address: store?.businessAddress?.trim() || "",
+    instagram: /^https:\/\//.test(store?.instagramUrl || "") ? (store.instagramUrl as string) : "",
+    owners: [store?.contactName, store?.contactNameAlt].map((name) => name?.trim()).filter(Boolean) as string[],
+    contacts: [contact(store?.contactName, store?.whatsapp), contact(store?.contactNameAlt, store?.whatsappAlt)].filter(Boolean) as Contact[],
   }
 }

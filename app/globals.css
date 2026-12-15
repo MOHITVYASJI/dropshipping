@@ -7,7 +7,7 @@
   --color-card-foreground: oklch(9.65% 0 0);
   --color-popover: oklch(100% 0 0);
   --color-popover-foreground: oklch(9.65% 0 0);
-  --color-primary: oklch(9.65% 0 0);
+  --color-primary: var(--store-primary, oklch(9.65% 0 0));
   --color-primary-foreground: oklch(98.04% 0 0);
   --color-secondary: oklch(96.08% 0 0);
   --color-secondary-foreground: oklch(9.65% 0 0);

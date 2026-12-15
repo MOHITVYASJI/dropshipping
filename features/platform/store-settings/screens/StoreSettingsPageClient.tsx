@@ -32,6 +32,15 @@ interface StoreSettingsPageClientProps {
     logoColor: string;
     homepageTitle: string;
     homepageDescription: string;
+    announcement: string;
+    theme: string;
+    supportEmail: string;
+    contactName: string;
+    whatsapp: string;
+    contactNameAlt: string;
+    whatsappAlt: string;
+    businessAddress: string;
+    instagramUrl: string;
   } | null;
   initialError: string | null;
 }
@@ -53,6 +62,19 @@ export function StoreSettingsPageClient({
   const [homepageDescription, setHomepageDescription] = useState(
     initialData?.homepageDescription || ''
   );
+  const [details, setDetails] = useState({
+    announcement: initialData?.announcement || '',
+    theme: initialData?.theme || 'classic',
+    supportEmail: initialData?.supportEmail || '',
+    contactName: initialData?.contactName || '',
+    whatsapp: initialData?.whatsapp || '',
+    contactNameAlt: initialData?.contactNameAlt || '',
+    whatsappAlt: initialData?.whatsappAlt || '',
+    businessAddress: initialData?.businessAddress || '',
+    instagramUrl: initialData?.instagramUrl || '',
+  });
+  const setDetail = (key: keyof typeof details) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setDetails((current) => ({ ...current, [key]: e.target.value }));
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSave = async () => {
@@ -68,6 +90,7 @@ export function StoreSettingsPageClient({
       logoColor,
       homepageTitle,
       homepageDescription,
+      ...details,
     });
 
     if (result.success) {
@@ -251,6 +274,36 @@ export function StoreSettingsPageClient({
             onChange={(e) => setHomepageDescription(e.target.value)}
             className="mt-2"
           />
+        </div>
+
+        <h2 className="text-lg font-semibold pt-4">Storefront</h2>
+        {([
+          ['announcement', 'Offer line above the header', 'Free delivery on orders above Rs 999'],
+          ['supportEmail', 'Support email', ''],
+          ['businessAddress', 'Business address', ''],
+          ['instagramUrl', 'Instagram link (https://...)', ''],
+          ['contactName', 'Contact 1: name', ''],
+          ['whatsapp', 'Contact 1: WhatsApp number', '10 digits or with country code'],
+          ['contactNameAlt', 'Contact 2: name', ''],
+          ['whatsappAlt', 'Contact 2: WhatsApp number', ''],
+        ] as const).map(([key, label, placeholder]) => (
+          <div key={key}>
+            <Label htmlFor={key}>{label}</Label>
+            <Input id={key} value={details[key]} onChange={setDetail(key)} placeholder={placeholder} className="mt-2" />
+          </div>
+        ))}
+        <div>
+          <Label htmlFor="theme">Colour theme</Label>
+          <select
+            id="theme"
+            value={details.theme}
+            onChange={(e) => setDetails((current) => ({ ...current, theme: e.target.value }))}
+            className="mt-2 h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+          >
+            {[['classic', 'Classic black'], ['indigo', 'Indigo'], ['emerald', 'Emerald'], ['rose', 'Rose'], ['orange', 'Orange']].map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
         </div>
 
         <StoreSettingsSaveBar onSave={handleSave} isSaving={isLoading} />

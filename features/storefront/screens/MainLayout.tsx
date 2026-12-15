@@ -5,6 +5,8 @@ import FloatingOutsideCart from "@/features/storefront/modules/layout/components
 import { Metadata } from "next"
 import InteractiveLink from "@/features/storefront/modules/common/components/interactive-link"
 import StorefrontServer from "./StorefrontServer"
+import StoreTheme from "@/features/storefront/modules/layout/components/store-theme"
+import AnnouncementBar from "@/features/storefront/modules/layout/components/announcement-bar"
 import WhatsAppButton from "@/features/storefront/modules/layout/components/whatsapp-button"
 
 export async function MainLayout({ children }: { children: React.ReactNode }) {
@@ -17,6 +19,8 @@ export async function MainLayout({ children }: { children: React.ReactNode }) {
       prefetchCollections={true}
       prefetchCategories={true}
     >
+      <StoreTheme />
+      <AnnouncementBar />
       <Nav />
       {children}
       <Footer />

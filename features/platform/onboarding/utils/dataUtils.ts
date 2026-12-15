@@ -50,7 +50,7 @@ export function getSeedForTemplate(template: 'full' | 'minimal' | 'custom', seed
   // The full template keeps the demo store's defaults; the others set up an Indian store.
   return {
     ...(templateToUse === 'minimal'
-      ? { store: { name: 'Delivery Mitra', defaultCurrencyCode: 'inr' } }
+      ? { store: { name: 'Shopeeasy', defaultCurrencyCode: 'inr' } }
       : {}),
     regions: (seedData.regions as any[]).filter((r: any) =>
       tpl.regions.includes(r.code)

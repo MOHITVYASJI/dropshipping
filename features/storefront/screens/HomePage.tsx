@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const store = await getStore()
 
   return {
-    title: store?.homepageTitle || store?.name || "Delivery Mitra",
+    title: store?.homepageTitle || store?.name || "Shopeeasy",
     description: store?.homepageDescription || "Shop online with Cash on Delivery across India.",
   }
 }

@@ -6109,6 +6109,8 @@ type Product {
   productImagesCount(where: ProductImageWhereInput! = {}): Int
   productOptions(where: ProductOptionWhereInput! = {}, orderBy: [ProductOptionOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ProductOptionWhereUniqueInput): [ProductOption!]
   productOptionsCount(where: ProductOptionWhereInput! = {}): Int
+  reviews(where: ProductReviewWhereInput! = {}, orderBy: [ProductReviewOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ProductReviewWhereUniqueInput): [ProductReview!]
+  reviewsCount(where: ProductReviewWhereInput! = {}): Int
   productTags(where: ProductTagWhereInput! = {}, orderBy: [ProductTagOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ProductTagWhereUniqueInput): [ProductTag!]
   productTagsCount(where: ProductTagWhereInput! = {}): Int
   taxRates(where: TaxRateWhereInput! = {}, orderBy: [TaxRateOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: TaxRateWhereUniqueInput): [TaxRate!]
@@ -6155,6 +6157,7 @@ input ProductWhereInput {
   discountRules: DiscountRuleManyRelationFilter
   productImages: ProductImageManyRelationFilter
   productOptions: ProductOptionManyRelationFilter
+  reviews: ProductReviewManyRelationFilter
   productTags: ProductTagManyRelationFilter
   taxRates: TaxRateManyRelationFilter
   productVariants: ProductVariantManyRelationFilter
@@ -6185,6 +6188,12 @@ input ProductOptionManyRelationFilter {
   every: ProductOptionWhereInput
   some: ProductOptionWhereInput
   none: ProductOptionWhereInput
+}
+
+input ProductReviewManyRelationFilter {
+  every: ProductReviewWhereInput
+  some: ProductReviewWhereInput
+  none: ProductReviewWhereInput
 }
 
 input TaxRateManyRelationFilter {
@@ -6224,6 +6233,7 @@ input ProductUpdateInput {
   discountRules: DiscountRuleRelateToManyForUpdateInput
   productImages: ProductImageRelateToManyForUpdateInput
   productOptions: ProductOptionRelateToManyForUpdateInput
+  reviews: ProductReviewRelateToManyForUpdateInput
   productTags: ProductTagRelateToManyForUpdateInput
   taxRates: TaxRateRelateToManyForUpdateInput
   productVariants: ProductVariantRelateToManyForUpdateInput
@@ -6264,6 +6274,13 @@ input ProductOptionRelateToManyForUpdateInput {
   connect: [ProductOptionWhereUniqueInput!]
 }
 
+input ProductReviewRelateToManyForUpdateInput {
+  disconnect: [ProductReviewWhereUniqueInput!]
+  set: [ProductReviewWhereUniqueInput!]
+  create: [ProductReviewCreateInput!]
+  connect: [ProductReviewWhereUniqueInput!]
+}
+
 input TaxRateRelateToManyForUpdateInput {
   disconnect: [TaxRateWhereUniqueInput!]
   set: [TaxRateWhereUniqueInput!]
@@ -6294,6 +6311,7 @@ input ProductCreateInput {
   discountRules: DiscountRuleRelateToManyForCreateInput
   productImages: ProductImageRelateToManyForCreateInput
   productOptions: ProductOptionRelateToManyForCreateInput
+  reviews: ProductReviewRelateToManyForCreateInput
   productTags: ProductTagRelateToManyForCreateInput
   taxRates: TaxRateRelateToManyForCreateInput
   productVariants: ProductVariantRelateToManyForCreateInput
@@ -6324,6 +6342,11 @@ input ProductImageRelateToManyForCreateInput {
 input ProductOptionRelateToManyForCreateInput {
   create: [ProductOptionCreateInput!]
   connect: [ProductOptionWhereUniqueInput!]
+}
+
+input ProductReviewRelateToManyForCreateInput {
+  create: [ProductReviewCreateInput!]
+  connect: [ProductReviewWhereUniqueInput!]
 }
 
 input TaxRateRelateToManyForCreateInput {
@@ -6712,6 +6735,97 @@ input ProductOptionValueCreateInput {
 input ProductOptionRelateToOneForCreateInput {
   create: ProductOptionCreateInput
   connect: ProductOptionWhereUniqueInput
+}
+
+type ProductReview {
+  id: ID!
+  title: String
+  comment: String
+  rating: Int
+  status: ProductReviewStatusType
+  authorName: String
+  verifiedPurchase: Boolean
+  product: Product
+  user: User
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+enum ProductReviewStatusType {
+  pending
+  approved
+  rejected
+}
+
+input ProductReviewWhereUniqueInput {
+  id: ID
+}
+
+input ProductReviewWhereInput {
+  AND: [ProductReviewWhereInput!]
+  OR: [ProductReviewWhereInput!]
+  NOT: [ProductReviewWhereInput!]
+  id: IDFilter
+  title: StringFilter
+  comment: StringFilter
+  rating: IntFilter
+  status: ProductReviewStatusTypeNullableFilter
+  authorName: StringFilter
+  verifiedPurchase: BooleanFilter
+  product: ProductWhereInput
+  user: UserWhereInput
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input ProductReviewStatusTypeNullableFilter {
+  equals: ProductReviewStatusType
+  in: [ProductReviewStatusType!]
+  notIn: [ProductReviewStatusType!]
+  not: ProductReviewStatusTypeNullableFilter
+}
+
+input ProductReviewOrderByInput {
+  id: OrderDirection
+  title: OrderDirection
+  comment: OrderDirection
+  rating: OrderDirection
+  status: OrderDirection
+  authorName: OrderDirection
+  verifiedPurchase: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input ProductReviewUpdateInput {
+  title: String
+  comment: String
+  rating: Int
+  status: ProductReviewStatusType
+  authorName: String
+  verifiedPurchase: Boolean
+  product: ProductRelateToOneForUpdateInput
+  user: UserRelateToOneForUpdateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ProductReviewUpdateArgs {
+  where: ProductReviewWhereUniqueInput!
+  data: ProductReviewUpdateInput!
+}
+
+input ProductReviewCreateInput {
+  title: String
+  comment: String
+  rating: Int
+  status: ProductReviewStatusType
+  authorName: String
+  verifiedPurchase: Boolean
+  product: ProductRelateToOneForCreateInput
+  user: UserRelateToOneForCreateInput
+  createdAt: DateTime
+  updatedAt: DateTime
 }
 
 type ProductTag {
@@ -8688,6 +8802,15 @@ type Store {
   homepageDescription: String
   logoIcon: String
   logoColor: String
+  announcement: String
+  theme: String
+  supportEmail: String
+  contactName: String
+  whatsapp: String
+  contactNameAlt: String
+  whatsappAlt: String
+  businessAddress: String
+  instagramUrl: String
   metadata: JSON
   swapLinkTemplate: String
   paymentLinkTemplate: String
@@ -8719,6 +8842,15 @@ input StoreWhereInput {
   homepageDescription: StringFilter
   logoIcon: StringFilter
   logoColor: StringFilter
+  announcement: StringFilter
+  theme: StringFilter
+  supportEmail: StringFilter
+  contactName: StringFilter
+  whatsapp: StringFilter
+  contactNameAlt: StringFilter
+  whatsappAlt: StringFilter
+  businessAddress: StringFilter
+  instagramUrl: StringFilter
   swapLinkTemplate: StringFilter
   paymentLinkTemplate: StringFilter
   inviteLinkTemplate: StringFilter
@@ -8741,6 +8873,15 @@ input StoreOrderByInput {
   homepageDescription: OrderDirection
   logoIcon: OrderDirection
   logoColor: OrderDirection
+  announcement: OrderDirection
+  theme: OrderDirection
+  supportEmail: OrderDirection
+  contactName: OrderDirection
+  whatsapp: OrderDirection
+  contactNameAlt: OrderDirection
+  whatsappAlt: OrderDirection
+  businessAddress: OrderDirection
+  instagramUrl: OrderDirection
   swapLinkTemplate: OrderDirection
   paymentLinkTemplate: OrderDirection
   inviteLinkTemplate: OrderDirection
@@ -8755,6 +8896,15 @@ input StoreUpdateInput {
   homepageDescription: String
   logoIcon: String
   logoColor: String
+  announcement: String
+  theme: String
+  supportEmail: String
+  contactName: String
+  whatsapp: String
+  contactNameAlt: String
+  whatsappAlt: String
+  businessAddress: String
+  instagramUrl: String
   metadata: JSON
   swapLinkTemplate: String
   paymentLinkTemplate: String
@@ -8783,6 +8933,15 @@ input StoreCreateInput {
   homepageDescription: String
   logoIcon: String
   logoColor: String
+  announcement: String
+  theme: String
+  supportEmail: String
+  contactName: String
+  whatsapp: String
+  contactNameAlt: String
+  whatsappAlt: String
+  businessAddress: String
+  instagramUrl: String
   metadata: JSON
   swapLinkTemplate: String
   paymentLinkTemplate: String
@@ -10065,6 +10224,12 @@ type Mutation {
   updateProductOptionValues(data: [ProductOptionValueUpdateArgs!]!): [ProductOptionValue]
   deleteProductOptionValue(where: ProductOptionValueWhereUniqueInput!): ProductOptionValue
   deleteProductOptionValues(where: [ProductOptionValueWhereUniqueInput!]!): [ProductOptionValue]
+  createProductReview(data: ProductReviewCreateInput!): ProductReview
+  createProductReviews(data: [ProductReviewCreateInput!]!): [ProductReview]
+  updateProductReview(where: ProductReviewWhereUniqueInput!, data: ProductReviewUpdateInput!): ProductReview
+  updateProductReviews(data: [ProductReviewUpdateArgs!]!): [ProductReview]
+  deleteProductReview(where: ProductReviewWhereUniqueInput!): ProductReview
+  deleteProductReviews(where: [ProductReviewWhereUniqueInput!]!): [ProductReview]
   createProductTag(data: ProductTagCreateInput!): ProductTag
   createProductTags(data: [ProductTagCreateInput!]!): [ProductTag]
   updateProductTag(where: ProductTagWhereUniqueInput!, data: ProductTagUpdateInput!): ProductTag
@@ -10273,6 +10438,7 @@ type Mutation {
   processReturnRefund(returnId: ID!, paymentId: ID!, idempotencyKey: String!): Refund
   requestOrderReturn(orderId: ID!, secretKey: String, items: [ReturnRequestItemInput!]!, reason: String!, note: String): JSON!
   markCodPaymentReceived(paymentId: ID!): Boolean!
+  submitProductReview(productId: ID!, rating: Int!, title: String!, comment: String): Boolean!
   refundOrderPayment(orderId: ID!, paymentId: ID!, amount: Int!, reason: String!, idempotencyKey: String!, restock: Boolean): Refund
   retryWebhookDeliveries(limit: Int): Int!
   startGiftCardPurchase(countryCode: String!, amount: Int!, purchaserName: String!, purchaserEmail: String!, recipientName: String, recipientEmail: String, message: String): GiftCardCheckout!
@@ -10487,6 +10653,9 @@ type Query {
   productOptionValue(where: ProductOptionValueWhereUniqueInput!): ProductOptionValue
   productOptionValues(where: ProductOptionValueWhereInput! = {}, orderBy: [ProductOptionValueOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ProductOptionValueWhereUniqueInput): [ProductOptionValue!]
   productOptionValuesCount(where: ProductOptionValueWhereInput! = {}): Int
+  productReview(where: ProductReviewWhereUniqueInput!): ProductReview
+  productReviews(where: ProductReviewWhereInput! = {}, orderBy: [ProductReviewOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ProductReviewWhereUniqueInput): [ProductReview!]
+  productReviewsCount(where: ProductReviewWhereInput! = {}): Int
   productTag(where: ProductTagWhereUniqueInput!): ProductTag
   productTags(where: ProductTagWhereInput! = {}, orderBy: [ProductTagOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ProductTagWhereUniqueInput): [ProductTag!]
   productTagsCount(where: ProductTagWhereInput! = {}): Int

@@ -18,6 +18,7 @@ function load(env, mail) {
     '../../webhooks/outbox': { enqueueWebhookOutbox: async () => [], subscribedWebhookEndpointIds: async () => [] },
     '../../webhooks/webhook-plugin': { deliverWebhookEventsById: async () => {} },
     '../lib/mail': { sendOrderConfirmationEmail: mail },
+    '../lib/telegram': { sendNewOrderAlert: async () => {} },
   };
   vm.runInNewContext(output, {
     module, exports: module.exports, process: { env }, Date, Math, Promise, Error, Object, Array, Number,

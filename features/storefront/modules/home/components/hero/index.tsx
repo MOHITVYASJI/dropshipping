@@ -38,7 +38,7 @@ const Hero = ({ title, description, logoColor }: HeroProps) => {
       <div className="absolute inset-0 z-10 flex flex-col justify-center items-center text-center sm:p-32 gap-6">
         <span>
           <h1 className="text-4xl leading-10 text-white font-bold tracking-tight">
-            {title || "Delivery Mitra"}
+            {title || "Shopeeasy"}
           </h1>
           <h2
             className="mt-2 uppercase tracking-wider text-xl leading-10 text-blue-200 font-bold"

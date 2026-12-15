@@ -152,6 +152,7 @@ async function completeActiveCart(
         amount
         paymentSessions {
           id
+          isSelected
           amount
           data
           paymentProvider {

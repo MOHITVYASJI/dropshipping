@@ -4,6 +4,7 @@ import ImageGallery from "@/features/storefront/modules/products/components/imag
 import ProductActions from "@/features/storefront/modules/products/components/product-actions"
 import ProductOnboardingCta from "@/features/storefront/modules/products/components/product-onboarding-cta"
 import ProductTabs from "@/features/storefront/modules/products/components/product-tabs"
+import Reviews from "@/features/storefront/modules/products/components/reviews"
 import RelatedProducts from "@/features/storefront/modules/products/components/related-products"
 import ProductInfo from "@/features/storefront/modules/products/templates/product-info"
 import SkeletonRelatedProducts from "@/features/storefront/modules/skeletons/templates/skeleton-related-products"
@@ -77,6 +78,9 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           <ProductTabs product={product} />
         </div>
       </div>
+      <Suspense fallback={null}>
+        <Reviews productId={product.id} handle={product.handle} />
+      </Suspense>
       <div
         className="max-w-[1440px] w-full mx-auto px-6 mt-10 mb-16 sm:mt-16 sm:mb-24"
         data-testid="related-products-container"

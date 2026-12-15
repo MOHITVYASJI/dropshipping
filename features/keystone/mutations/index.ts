@@ -51,6 +51,7 @@ import processReturnRefund from './processReturnRefund';
 import requestOrderReturn from './requestOrderReturn';
 import refundOrderPayment from './refundOrderPayment';
 import markCodPaymentReceived from './markCodPaymentReceived';
+import submitProductReview from './submitProductReview';
 import retryWebhookDeliveries from './retryWebhookDeliveries';
 import {
   giftCardOptions,
@@ -313,6 +314,7 @@ export const extendGraphqlSchema = (schema: GraphQLSchema) =>
         processReturnRefund(returnId: ID!, paymentId: ID!, idempotencyKey: String!): Refund
         requestOrderReturn(orderId: ID!, secretKey: String, items: [ReturnRequestItemInput!]!, reason: String!, note: String): JSON!
         markCodPaymentReceived(paymentId: ID!): Boolean!
+        submitProductReview(productId: ID!, rating: Int!, title: String!, comment: String): Boolean!
         refundOrderPayment(orderId: ID!, paymentId: ID!, amount: Int!, reason: String!, idempotencyKey: String!, restock: Boolean): Refund
         retryWebhookDeliveries(limit: Int): Int!
         ${giftCardMutationDefs}
@@ -392,6 +394,7 @@ export const extendGraphqlSchema = (schema: GraphQLSchema) =>
         returnGiftCardPayment,
         refundOrderPayment,
         markCodPaymentReceived,
+        submitProductReview,
         retryWebhookDeliveries,
         registerWebhookEndpoint,
         updatePrivacyPreferences,

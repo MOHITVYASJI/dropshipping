@@ -225,6 +225,10 @@ export const Product = list({
       ref: "ProductOption.product",
       many: true,
     }),
+    reviews: relationship({
+      ref: "ProductReview.product",
+      many: true,
+    }),
     productTags: relationship({
       ref: "ProductTag.products",
       many: true,

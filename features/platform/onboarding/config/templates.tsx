@@ -81,7 +81,7 @@ export const STORE_TEMPLATES: Record<'full' | 'minimal' | 'custom', StoreTemplat
     collections: ['latest-picks'],
     products: ['penrose-triangle-tshirt'],
     displayNames: {
-      store: ['Delivery Mitra'],
+      store: ['Shopeeasy'],
       regions: ['India (INR)'],
       paymentProviders: ['Cash on Delivery'],
       shipping: ['India Standard Shipping'],
@@ -102,7 +102,7 @@ export const STORE_TEMPLATES: Record<'full' | 'minimal' | 'custom', StoreTemplat
     collections: ['latest-picks'],
     products: ['penrose-triangle-tshirt'],
     displayNames: {
-      store: ['Delivery Mitra'],
+      store: ['Shopeeasy'],
       regions: ['India (INR)'],
       paymentProviders: ['Cash on Delivery'],
       shipping: ['India Standard Shipping'],
