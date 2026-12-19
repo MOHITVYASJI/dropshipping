@@ -25,7 +25,8 @@ import {
   ShieldCheck,
   Key,
   Receipt,
-  FileText
+  FileText,
+  Palette
 } from 'lucide-react';
 
 export interface PlatformNavItem {
@@ -85,6 +86,14 @@ export const platformNavItems: PlatformNavItem[] = [
     color: 'blue',
     description: 'Manage regions, currencies, countries, and shipping in one place.',
     icon: Globe,
+    group: 'standalone'
+  },
+  {
+    title: 'Online store',
+    href: '/platform/online-store',
+    color: 'purple',
+    description: 'Customize the storefront theme, menus and code, then publish.',
+    icon: Palette,
     group: 'standalone'
   },
   {

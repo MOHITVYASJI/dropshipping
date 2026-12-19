@@ -111,6 +111,11 @@ export function themes(): Theme[] {
 
 export const findTheme = (id: string) => themes().find((t) => t.id === id)
 
+const authHeaders = (previewToken?: string) => {
+  const cookie = requestContext.getStore()?.cookie
+  return previewToken && cookie ? { cookie } : undefined
+}
+
 // Engines for copies with edited files, by copy and files version (a save makes a new one). The preview shows
 // the code draft, so it's keyed apart from the published files. Small: a shop renders its live copy, plus the
 // copy in the editor's preview.
@@ -121,7 +126,7 @@ function editedLiquid(theme: Theme, files: { copyId: string; version: number }, 
   const key = `${theme.id}:${files.copyId}:${previewToken ? 'draft' : 'live'}:${files.version}`
   let liquid = edited.get(key)
   if (!liquid) {
-    liquid = shopnex.theme.files({ previewToken }).then((loaded) => createLiquid(theme.id, theme.dir, loaded.files))
+    liquid = shopnex.theme.files({ previewToken, headers: authHeaders(previewToken) }).then((loaded) => createLiquid(theme.id, theme.dir, loaded.files))
     // A failed load is retried on the next request
     liquid.catch(() => edited.delete(key))
     edited.set(key, liquid)
@@ -154,7 +159,7 @@ export async function loadTheme(url: URL): Promise<LoadedTheme> {
   } = { themeId: null, document: null, preview: false, files: null }
   let shopMissing = false
   try {
-    current = await shopnex.theme.current({ previewToken })
+    current = await shopnex.theme.current({ previewToken, headers: authHeaders(previewToken) })
   } catch (error) {
     if (error instanceof ORPCError && error.code === 'NOT_FOUND') {
       // Every shop-scoped call answers this for a host no shop is served on: that's no store, not an outage

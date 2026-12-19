@@ -35,7 +35,7 @@ async function templateFor(url: URL): Promise<ThemePage> {
 export function pageForPath(url: URL, headers: Headers) {
   const host = headers.get('x-forwarded-host') ?? headers.get('host') ?? url.host
   const proto = headers.get('x-forwarded-proto') ?? url.protocol.replace(':', '')
-  return requestContext.run({ host, origin: `${proto}://${host}` }, async () => {
+  return requestContext.run({ host, origin: `${proto}://${host}`, cookie: headers.get('cookie') ?? undefined }, async () => {
     const [theme, page] = await Promise.all([loadTheme(url), templateFor(url)])
     return render(theme, url, page)
   })

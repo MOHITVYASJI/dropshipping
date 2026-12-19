@@ -11,6 +11,8 @@ export const requestContext = new AsyncLocalStorage<{
   origin: string
   country?: string
   language?: string
+  /** The visitor's cookies: the editor's preview needs the staff session to read the draft */
+  cookie?: string
 }>()
 
 /** The origin buyers see (their host, from the proxy's x-forwarded headers), never the node server's own address */
