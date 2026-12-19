@@ -1,0 +1,31 @@
+{%- comment -%}
+  Featured collections: one collection tile per block, with the collection's image. Until a block has a collection, the
+  shop's first four collections are shown.
+{%- endcomment -%}
+{%- assign picked = '' | split: ',' -%}
+{%- for block in section.blocks -%}
+  {%- if block.settings.collection != blank -%}
+    {%- assign picked = picked | push: block -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign from_blocks = true -%}
+{%- if picked.size == 0 -%}
+  {%- assign from_blocks = false -%}
+  {%- assign picked = collections | slice: 0, 4 -%}
+{%- endif -%}
+{%- if picked.size > 0 -%}
+  <section class="ks-section {{ section.settings.background }} {{ section.settings.padding }}">
+    <div class="container">
+      {% render 'section-header', heading: section.settings.heading %}
+      <div class="ks-grid" style="--ks-columns: {{ picked.size | at_most: 4 }}">
+        {%- for item in picked %}
+          {%- if from_blocks %}
+            {% render 'collection-tile', c: item.settings.collection, attrs: item.shopify_attributes %}
+          {%- else %}
+            {% render 'collection-tile', c: item, attrs: '' %}
+          {%- endif %}
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+{%- endif -%}

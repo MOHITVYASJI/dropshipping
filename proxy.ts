@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { handleDashboardRoutes, getAuthenticatedUser } from "@/features/dashboard/middleware";
 import { handleStorefrontRoutes } from "@/features/storefront/middleware";
 import { NextResponse } from "next/server";
+import { handleThemeRoutes } from "@/features/theme-engine/routing";
 import { isDashboardRoute } from "@/features/dashboard/lib/authFlow";
 
 const dashboardPath = "/dashboard";
@@ -21,6 +22,8 @@ export async function proxy(request: NextRequest) {
   
   // If dashboard handler didn't handle the route, pass to storefront
   if (!response) {
+    const theme = await handleThemeRoutes(request);
+    if (theme) return theme;
     return handleStorefrontRoutes(request, user);
   }
   
@@ -30,6 +33,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // oauth and .well-known (MCP OAuth screens and discovery) serve themselves.
-    "/((?!api|oauth|\\.well-known|_next/static|_next/image|favicon.svg|robots.txt|images|assets|png|svg|jpg|jpeg|gif|webp).*)",
+    "/((?!api|oauth|\\.well-known|_next/static|_next/image|favicon.svg|robots.txt|images|assets|shopnex|png|svg|jpg|jpeg|gif|webp).*)",
   ],
 };

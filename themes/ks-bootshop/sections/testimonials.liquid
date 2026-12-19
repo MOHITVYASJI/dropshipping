@@ -1,0 +1,23 @@
+{%- comment -%} Testimonials: one quote per block; blocks without a quote are skipped, and with none the section is not shown {%- endcomment -%}
+{%- capture items -%}
+  {%- for block in section.blocks %}
+    {%- if block.settings.quote != blank %}
+      <figure {{ block.shopify_attributes }} class="ks-quote">
+        <blockquote>{{ block.settings.quote }}</blockquote>
+        {%- if block.settings.author != blank %}
+          <figcaption>{{ block.settings.author }}</figcaption>
+        {%- endif %}
+      </figure>
+    {%- endif %}
+  {%- endfor %}
+{%- endcapture -%}
+{%- if items != blank -%}
+<section class="ks-section {{ section.settings.background }} {{ section.settings.padding }}">
+  <div class="container">
+    {% render 'section-header', heading: section.settings.heading %}
+    <div class="ks-grid" style="--ks-columns: 3">
+      {{ items }}
+    </div>
+  </div>
+</section>
+{%- endif -%}

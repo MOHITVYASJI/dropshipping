@@ -1147,6 +1147,32 @@ model ProductReview {
   @@index([userId])
 }
 
+model OnlineStore {
+  id            String   @id @default(cuid())
+  themeId       String   @default("")
+  enabled       Boolean  @default(false)
+  document      Json?
+  draftDocument Json?
+  files         Json?
+  draftFiles    Json?
+  filesVersion  Int?     @default(0)
+  menus         Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @updatedAt
+}
+
+model ContentPage {
+  id             String   @id @default(cuid())
+  handle         String   @unique @default("")
+  title          String   @default("")
+  body           String   @default("")
+  visible        Boolean  @default(true)
+  seoTitle       String   @default("")
+  seoDescription String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @default(now()) @updatedAt
+}
+
 model ProductTag {
   id                 String              @id @default(cuid())
   value              String              @default("")

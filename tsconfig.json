@@ -25,7 +25,9 @@
     "paths": {
       "@/*": [
         "./*"
-      ]
+      ],
+      "@shopnex/storefront-sdk": ["./features/theme-engine/sdk/index.ts"],
+      "@shopnex/storefront-sdk/*": ["./features/theme-engine/sdk/*"]
     }
   },
   "include": [

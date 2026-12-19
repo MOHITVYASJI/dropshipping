@@ -1,0 +1,982 @@
+{
+  "id": "ks-bootshop",
+  "name": "KS BootShop",
+  "version": "1.0.0",
+  "settings": [
+    {
+      "id": "logo",
+      "label": "Logo",
+      "info": "Image URL. Without one, the shop name is shown.",
+      "group": "Brand",
+      "type": "image"
+    },
+    {
+      "id": "logo_width",
+      "label": "Logo width",
+      "group": "Brand",
+      "show_if": "logo",
+      "type": "range",
+      "min": 60,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "id": "favicon",
+      "label": "Favicon",
+      "group": "Brand",
+      "type": "image",
+      "info": "The small icon in the browser tab. A square image, at least 32×32 pixels. Without one, the theme's own is used"
+    },
+    {
+      "id": "color_primary",
+      "label": "Primary color",
+      "group": "Colors",
+      "type": "color",
+      "default": "#198754",
+      "info": "Buttons, links and highlights"
+    },
+    {
+      "id": "color_body_bg",
+      "label": "Background color",
+      "group": "Colors",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "id": "color_body_color",
+      "label": "Text color",
+      "group": "Colors",
+      "type": "color",
+      "default": "#212529"
+    },
+    {
+      "id": "border_radius",
+      "label": "Corner radius",
+      "group": "Colors",
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.25,
+      "default": 0.375,
+      "unit": "rem"
+    },
+    {
+      "id": "font_headings",
+      "label": "Heading font",
+      "group": "Typography",
+      "type": "select",
+      "options": [
+        {
+          "value": "system",
+          "label": "System font"
+        },
+        {
+          "value": "Inter",
+          "label": "Inter"
+        },
+        {
+          "value": "Roboto",
+          "label": "Roboto"
+        },
+        {
+          "value": "Open Sans",
+          "label": "Open Sans"
+        },
+        {
+          "value": "Lato",
+          "label": "Lato"
+        },
+        {
+          "value": "Poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "Montserrat",
+          "label": "Montserrat"
+        },
+        {
+          "value": "Playfair Display",
+          "label": "Playfair Display"
+        }
+      ],
+      "default": "Montserrat"
+    },
+    {
+      "id": "font_body",
+      "label": "Body font",
+      "group": "Typography",
+      "type": "select",
+      "options": [
+        {
+          "value": "system",
+          "label": "System font"
+        },
+        {
+          "value": "Inter",
+          "label": "Inter"
+        },
+        {
+          "value": "Roboto",
+          "label": "Roboto"
+        },
+        {
+          "value": "Open Sans",
+          "label": "Open Sans"
+        },
+        {
+          "value": "Lato",
+          "label": "Lato"
+        },
+        {
+          "value": "Poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "Montserrat",
+          "label": "Montserrat"
+        },
+        {
+          "value": "Playfair Display",
+          "label": "Playfair Display"
+        }
+      ],
+      "default": "Open Sans"
+    },
+    {
+      "id": "show_language_selector",
+      "label": "Show language selector",
+      "info": "A picker in the header for the languages you publish (Settings → Languages). Shown only when you publish one besides your own.",
+      "group": "Header",
+      "type": "checkbox",
+      "default": false
+    },
+    {
+      "id": "footer_text",
+      "label": "Footer text",
+      "group": "Footer",
+      "type": "text",
+      "info": "Defaults to © year and the shop name"
+    },
+    {
+      "id": "instagram_url",
+      "label": "Instagram",
+      "group": "Social links",
+      "type": "url"
+    },
+    {
+      "id": "facebook_url",
+      "label": "Facebook",
+      "group": "Social links",
+      "type": "url"
+    },
+    {
+      "id": "x_url",
+      "label": "X (Twitter)",
+      "group": "Social links",
+      "type": "url"
+    },
+    {
+      "id": "tiktok_url",
+      "label": "TikTok",
+      "group": "Social links",
+      "type": "url"
+    },
+    {
+      "id": "youtube_url",
+      "label": "YouTube",
+      "group": "Social links",
+      "type": "url"
+    },
+    {
+      "id": "pinterest_url",
+      "label": "Pinterest",
+      "group": "Social links",
+      "type": "url"
+    },
+    {
+      "id": "custom_css",
+      "label": "Custom CSS",
+      "info": "Added after the theme styles on every page",
+      "group": "Advanced",
+      "type": "code",
+      "language": "css"
+    },
+    {
+      "id": "head_html",
+      "label": "Head code",
+      "info": "Added to the <head> of every page: analytics, pixels, site verification tags",
+      "group": "Advanced",
+      "type": "code",
+      "language": "html"
+    }
+  ],
+  "checkout": {
+    "logo": "logo",
+    "background": "color_body_bg",
+    "text": "color_body_color",
+    "accent": "color_primary",
+    "headingFont": "font_headings",
+    "bodyFont": "font_body"
+  },
+  "sections": {
+    "hero-carousel": {
+      "name": "Hero carousel",
+      "settings": [
+        {
+          "id": "height",
+          "label": "Height",
+          "type": "select",
+          "options": [
+            {
+              "value": "40vh",
+              "label": "Small"
+            },
+            {
+              "value": "60vh",
+              "label": "Medium"
+            },
+            {
+              "value": "80vh",
+              "label": "Large"
+            }
+          ],
+          "default": "60vh"
+        },
+        {
+          "id": "autoplay",
+          "label": "Autoplay",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "limit": 1,
+      "max_blocks": 8,
+      "blocks": {
+        "slide": {
+          "name": "Slide",
+          "settings": [
+            {
+              "id": "image",
+              "label": "Image",
+              "type": "image"
+            },
+            {
+              "id": "heading",
+              "label": "Heading",
+              "type": "text",
+              "default": "New slide"
+            },
+            {
+              "id": "text",
+              "label": "Text",
+              "type": "textarea"
+            },
+            {
+              "id": "button_label",
+              "label": "Button label",
+              "type": "text",
+              "default": "Shop now"
+            },
+            {
+              "id": "button_link",
+              "label": "Button link",
+              "type": "url",
+              "default": "/products"
+            }
+          ]
+        }
+      }
+    },
+    "featured-products": {
+      "name": "Featured products",
+      "settings": [
+        {
+          "id": "heading",
+          "label": "Heading",
+          "type": "text",
+          "default": "Featured products"
+        },
+        {
+          "id": "text",
+          "label": "Text",
+          "type": "textarea"
+        },
+        {
+          "id": "collection",
+          "label": "Collection",
+          "type": "collection",
+          "info": "Empty: the newest products"
+        },
+        {
+          "id": "limit",
+          "label": "Products shown",
+          "type": "range",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "id": "columns",
+          "label": "Columns on desktop",
+          "type": "range",
+          "min": 2,
+          "max": 5,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "id": "background",
+          "label": "Background",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-bg-body",
+              "label": "Page"
+            },
+            {
+              "value": "ks-bg-light",
+              "label": "Light"
+            },
+            {
+              "value": "ks-bg-primary",
+              "label": "Primary"
+            },
+            {
+              "value": "ks-bg-dark",
+              "label": "Dark"
+            }
+          ],
+          "default": "ks-bg-body"
+        },
+        {
+          "id": "padding",
+          "label": "Spacing",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-py-sm",
+              "label": "Small"
+            },
+            {
+              "value": "ks-py-md",
+              "label": "Medium"
+            },
+            {
+              "value": "ks-py-lg",
+              "label": "Large"
+            }
+          ],
+          "default": "ks-py-md"
+        }
+      ]
+    },
+    "featured-collections": {
+      "name": "Featured collections",
+      "settings": [
+        {
+          "id": "heading",
+          "label": "Heading",
+          "type": "text",
+          "default": "Shop by collection"
+        },
+        {
+          "id": "background",
+          "label": "Background",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-bg-body",
+              "label": "Page"
+            },
+            {
+              "value": "ks-bg-light",
+              "label": "Light"
+            },
+            {
+              "value": "ks-bg-primary",
+              "label": "Primary"
+            },
+            {
+              "value": "ks-bg-dark",
+              "label": "Dark"
+            }
+          ],
+          "default": "ks-bg-body"
+        },
+        {
+          "id": "padding",
+          "label": "Spacing",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-py-sm",
+              "label": "Small"
+            },
+            {
+              "value": "ks-py-md",
+              "label": "Medium"
+            },
+            {
+              "value": "ks-py-lg",
+              "label": "Large"
+            }
+          ],
+          "default": "ks-py-md"
+        }
+      ],
+      "max_blocks": 8,
+      "blocks": {
+        "collection": {
+          "name": "Collection",
+          "settings": [
+            {
+              "id": "collection",
+              "label": "Collection",
+              "type": "collection"
+            }
+          ]
+        }
+      }
+    },
+    "media-with-text": {
+      "name": "Media with text",
+      "settings": [
+        {
+          "id": "image",
+          "label": "Image",
+          "type": "image",
+          "default": "/shopnex/assets/ks-bootshop/media.jpg"
+        },
+        {
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "type": "text"
+        },
+        {
+          "id": "heading",
+          "label": "Heading",
+          "type": "text",
+          "default": "Talk about your brand"
+        },
+        {
+          "id": "text",
+          "label": "Text",
+          "type": "textarea",
+          "default": "Share information about your brand with your customers."
+        },
+        {
+          "id": "button_label",
+          "label": "Button label",
+          "type": "text"
+        },
+        {
+          "id": "button_link",
+          "label": "Button link",
+          "type": "url",
+          "default": "/products"
+        },
+        {
+          "id": "image_position",
+          "label": "Image position",
+          "type": "select",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "id": "background",
+          "label": "Background",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-bg-body",
+              "label": "Page"
+            },
+            {
+              "value": "ks-bg-light",
+              "label": "Light"
+            },
+            {
+              "value": "ks-bg-primary",
+              "label": "Primary"
+            },
+            {
+              "value": "ks-bg-dark",
+              "label": "Dark"
+            }
+          ],
+          "default": "ks-bg-body"
+        },
+        {
+          "id": "padding",
+          "label": "Spacing",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-py-sm",
+              "label": "Small"
+            },
+            {
+              "value": "ks-py-md",
+              "label": "Medium"
+            },
+            {
+              "value": "ks-py-lg",
+              "label": "Large"
+            }
+          ],
+          "default": "ks-py-md"
+        }
+      ]
+    },
+    "richtext": {
+      "name": "Rich text",
+      "settings": [
+        {
+          "id": "heading",
+          "label": "Heading",
+          "type": "text",
+          "default": "Talk about your brand"
+        },
+        {
+          "id": "text",
+          "label": "Text",
+          "type": "textarea",
+          "info": "A blank line starts a new paragraph",
+          "default": "Share information about your store with your customers."
+        },
+        {
+          "id": "button_label",
+          "label": "Button label",
+          "type": "text"
+        },
+        {
+          "id": "button_link",
+          "label": "Button link",
+          "type": "url"
+        },
+        {
+          "id": "align",
+          "label": "Alignment",
+          "type": "select",
+          "options": [
+            {
+              "value": "text-start",
+              "label": "Left"
+            },
+            {
+              "value": "text-center",
+              "label": "Center"
+            }
+          ],
+          "default": "text-center"
+        },
+        {
+          "id": "background",
+          "label": "Background",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-bg-body",
+              "label": "Page"
+            },
+            {
+              "value": "ks-bg-light",
+              "label": "Light"
+            },
+            {
+              "value": "ks-bg-primary",
+              "label": "Primary"
+            },
+            {
+              "value": "ks-bg-dark",
+              "label": "Dark"
+            }
+          ],
+          "default": "ks-bg-body"
+        },
+        {
+          "id": "padding",
+          "label": "Spacing",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-py-sm",
+              "label": "Small"
+            },
+            {
+              "value": "ks-py-md",
+              "label": "Medium"
+            },
+            {
+              "value": "ks-py-lg",
+              "label": "Large"
+            }
+          ],
+          "default": "ks-py-md"
+        }
+      ]
+    },
+    "testimonials": {
+      "name": "Testimonials",
+      "settings": [
+        {
+          "id": "heading",
+          "label": "Heading",
+          "type": "text",
+          "default": "What customers say"
+        },
+        {
+          "id": "background",
+          "label": "Background",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-bg-body",
+              "label": "Page"
+            },
+            {
+              "value": "ks-bg-light",
+              "label": "Light"
+            },
+            {
+              "value": "ks-bg-primary",
+              "label": "Primary"
+            },
+            {
+              "value": "ks-bg-dark",
+              "label": "Dark"
+            }
+          ],
+          "default": "ks-bg-body"
+        },
+        {
+          "id": "padding",
+          "label": "Spacing",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-py-sm",
+              "label": "Small"
+            },
+            {
+              "value": "ks-py-md",
+              "label": "Medium"
+            },
+            {
+              "value": "ks-py-lg",
+              "label": "Large"
+            }
+          ],
+          "default": "ks-py-md"
+        }
+      ],
+      "max_blocks": 12,
+      "blocks": {
+        "quote": {
+          "name": "Quote",
+          "settings": [
+            {
+              "id": "quote",
+              "label": "Quote",
+              "type": "textarea"
+            },
+            {
+              "id": "author",
+              "label": "Author",
+              "type": "text"
+            }
+          ]
+        }
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": [
+        {
+          "id": "heading",
+          "label": "Heading",
+          "type": "text",
+          "default": "Frequently asked questions"
+        },
+        {
+          "id": "background",
+          "label": "Background",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-bg-body",
+              "label": "Page"
+            },
+            {
+              "value": "ks-bg-light",
+              "label": "Light"
+            },
+            {
+              "value": "ks-bg-primary",
+              "label": "Primary"
+            },
+            {
+              "value": "ks-bg-dark",
+              "label": "Dark"
+            }
+          ],
+          "default": "ks-bg-body"
+        },
+        {
+          "id": "padding",
+          "label": "Spacing",
+          "type": "select",
+          "options": [
+            {
+              "value": "ks-py-sm",
+              "label": "Small"
+            },
+            {
+              "value": "ks-py-md",
+              "label": "Medium"
+            },
+            {
+              "value": "ks-py-lg",
+              "label": "Large"
+            }
+          ],
+          "default": "ks-py-md"
+        }
+      ],
+      "max_blocks": 20,
+      "blocks": {
+        "question": {
+          "name": "Question",
+          "settings": [
+            {
+              "id": "question",
+              "label": "Question",
+              "type": "text",
+              "default": "A question"
+            },
+            {
+              "id": "answer",
+              "label": "Answer",
+              "type": "textarea"
+            }
+          ]
+        }
+      }
+    },
+    "custom-html": {
+      "name": "Custom HTML",
+      "settings": [
+        {
+          "id": "html",
+          "label": "HTML",
+          "info": "Shown as is, scripts and styles included",
+          "type": "code",
+          "language": "html",
+          "default": "<p class=\"text-center\">Your HTML here</p>"
+        }
+      ]
+    },
+    "announcement-bar": {
+      "name": "Announcement bar",
+      "limit": 1,
+      "max_blocks": 12,
+      "settings": [
+        {
+          "id": "speed",
+          "label": "Seconds per announcement",
+          "info": "Only with two or more announcements",
+          "type": "range",
+          "min": 3,
+          "max": 10,
+          "step": 1,
+          "default": 5
+        }
+      ],
+      "blocks": {
+        "announcement": {
+          "name": "Announcement",
+          "settings": [
+            {
+              "id": "text",
+              "label": "Text",
+              "type": "text",
+              "default": "Welcome to our store"
+            },
+            {
+              "id": "link",
+              "label": "Link",
+              "type": "url"
+            }
+          ]
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "group": "footer",
+      "limit": 1,
+      "max_blocks": 8,
+      "settings": [],
+      "blocks": {
+        "text": {
+          "name": "Text",
+          "settings": [
+            {
+              "id": "heading",
+              "label": "Heading",
+              "type": "text",
+              "default": "About us"
+            },
+            {
+              "id": "text",
+              "label": "Text",
+              "type": "textarea"
+            }
+          ]
+        },
+        "menu": {
+          "name": "Menu",
+          "settings": [
+            {
+              "id": "heading",
+              "label": "Heading",
+              "type": "text",
+              "default": "Links"
+            },
+            {
+              "id": "menu",
+              "label": "Menu",
+              "type": "text",
+              "default": "footer",
+              "info": "The handle of a menu from Online store → Navigation"
+            }
+          ]
+        },
+        "social": {
+          "name": "Social links",
+          "limit": 1,
+          "settings": [
+            {
+              "id": "heading",
+              "label": "Heading",
+              "type": "text",
+              "default": "Follow us",
+              "info": "The links come from Theme settings → Social links"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "name": "Home page",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero-carousel",
+          "settings": {},
+          "blocks": [
+            {
+              "id": "slide-1",
+              "type": "slide",
+              "settings": {
+                "image": "/shopnex/assets/ks-bootshop/hero-1.jpg",
+                "heading": "Welcome to our store",
+                "button_label": "Shop now",
+                "button_link": "/products",
+                "text": ""
+              }
+            },
+            {
+              "id": "slide-2",
+              "type": "slide",
+              "settings": {
+                "image": "/shopnex/assets/ks-bootshop/hero-2.jpg",
+                "button_link": "",
+                "heading": "",
+                "text": "",
+                "button_label": ""
+              }
+            },
+            {
+              "id": "slide-3",
+              "type": "slide",
+              "settings": {
+                "image": "/shopnex/assets/ks-bootshop/hero-3.jpg",
+                "button_link": "",
+                "heading": "",
+                "text": "",
+                "button_label": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "featured",
+          "type": "featured-products",
+          "settings": {}
+        },
+        {
+          "id": "collections",
+          "type": "featured-collections",
+          "settings": {}
+        },
+        {
+          "id": "about",
+          "type": "media-with-text",
+          "settings": {}
+        }
+      ]
+    },
+    "static": {
+      "name": "Header",
+      "sections": [
+        {
+          "id": "announcement-bar",
+          "type": "announcement-bar",
+          "settings": {},
+          "blocks": []
+        },
+        {
+          "id": "footer",
+          "type": "footer",
+          "settings": {},
+          "blocks": []
+        }
+      ]
+    }
+  },
+  "presets": {
+    "bootshop": {
+      "name": "BootShop",
+      "description": "Pink accent, system fonts",
+      "settings": {
+        "color_primary": "#d63384",
+        "font_headings": "system",
+        "font_body": "system"
+      }
+    },
+    "ocean": {
+      "name": "Ocean",
+      "description": "Blue accent, Poppins headings",
+      "settings": {
+        "color_primary": "#0d6efd",
+        "font_headings": "Poppins",
+        "font_body": "Inter"
+      }
+    }
+  }
+}

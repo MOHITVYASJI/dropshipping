@@ -6828,6 +6828,147 @@ input ProductReviewCreateInput {
   updatedAt: DateTime
 }
 
+type OnlineStore {
+  id: ID!
+  themeId: String
+  enabled: Boolean
+  document: JSON
+  draftDocument: JSON
+  files: JSON
+  draftFiles: JSON
+  filesVersion: Int
+  menus: JSON
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input OnlineStoreWhereUniqueInput {
+  id: ID
+}
+
+input OnlineStoreWhereInput {
+  AND: [OnlineStoreWhereInput!]
+  OR: [OnlineStoreWhereInput!]
+  NOT: [OnlineStoreWhereInput!]
+  id: IDFilter
+  themeId: StringFilter
+  enabled: BooleanFilter
+  filesVersion: IntNullableFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input OnlineStoreOrderByInput {
+  id: OrderDirection
+  themeId: OrderDirection
+  enabled: OrderDirection
+  filesVersion: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input OnlineStoreUpdateInput {
+  themeId: String
+  enabled: Boolean
+  document: JSON
+  draftDocument: JSON
+  files: JSON
+  draftFiles: JSON
+  filesVersion: Int
+  menus: JSON
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input OnlineStoreUpdateArgs {
+  where: OnlineStoreWhereUniqueInput!
+  data: OnlineStoreUpdateInput!
+}
+
+input OnlineStoreCreateInput {
+  themeId: String
+  enabled: Boolean
+  document: JSON
+  draftDocument: JSON
+  files: JSON
+  draftFiles: JSON
+  filesVersion: Int
+  menus: JSON
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type ContentPage {
+  id: ID!
+  handle: String
+  title: String
+  body: String
+  visible: Boolean
+  seoTitle: String
+  seoDescription: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ContentPageWhereUniqueInput {
+  id: ID
+  handle: String
+}
+
+input ContentPageWhereInput {
+  AND: [ContentPageWhereInput!]
+  OR: [ContentPageWhereInput!]
+  NOT: [ContentPageWhereInput!]
+  id: IDFilter
+  handle: StringFilter
+  title: StringFilter
+  body: StringFilter
+  visible: BooleanFilter
+  seoTitle: StringFilter
+  seoDescription: StringFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input ContentPageOrderByInput {
+  id: OrderDirection
+  handle: OrderDirection
+  title: OrderDirection
+  body: OrderDirection
+  visible: OrderDirection
+  seoTitle: OrderDirection
+  seoDescription: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input ContentPageUpdateInput {
+  handle: String
+  title: String
+  body: String
+  visible: Boolean
+  seoTitle: String
+  seoDescription: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ContentPageUpdateArgs {
+  where: ContentPageWhereUniqueInput!
+  data: ContentPageUpdateInput!
+}
+
+input ContentPageCreateInput {
+  handle: String
+  title: String
+  body: String
+  visible: Boolean
+  seoTitle: String
+  seoDescription: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
 type ProductTag {
   id: ID!
   value: String
@@ -10230,6 +10371,18 @@ type Mutation {
   updateProductReviews(data: [ProductReviewUpdateArgs!]!): [ProductReview]
   deleteProductReview(where: ProductReviewWhereUniqueInput!): ProductReview
   deleteProductReviews(where: [ProductReviewWhereUniqueInput!]!): [ProductReview]
+  createOnlineStore(data: OnlineStoreCreateInput!): OnlineStore
+  createOnlineStores(data: [OnlineStoreCreateInput!]!): [OnlineStore]
+  updateOnlineStore(where: OnlineStoreWhereUniqueInput!, data: OnlineStoreUpdateInput!): OnlineStore
+  updateOnlineStores(data: [OnlineStoreUpdateArgs!]!): [OnlineStore]
+  deleteOnlineStore(where: OnlineStoreWhereUniqueInput!): OnlineStore
+  deleteOnlineStores(where: [OnlineStoreWhereUniqueInput!]!): [OnlineStore]
+  createContentPage(data: ContentPageCreateInput!): ContentPage
+  createContentPages(data: [ContentPageCreateInput!]!): [ContentPage]
+  updateContentPage(where: ContentPageWhereUniqueInput!, data: ContentPageUpdateInput!): ContentPage
+  updateContentPages(data: [ContentPageUpdateArgs!]!): [ContentPage]
+  deleteContentPage(where: ContentPageWhereUniqueInput!): ContentPage
+  deleteContentPages(where: [ContentPageWhereUniqueInput!]!): [ContentPage]
   createProductTag(data: ProductTagCreateInput!): ProductTag
   createProductTags(data: [ProductTagCreateInput!]!): [ProductTag]
   updateProductTag(where: ProductTagWhereUniqueInput!, data: ProductTagUpdateInput!): ProductTag
@@ -10656,6 +10809,12 @@ type Query {
   productReview(where: ProductReviewWhereUniqueInput!): ProductReview
   productReviews(where: ProductReviewWhereInput! = {}, orderBy: [ProductReviewOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ProductReviewWhereUniqueInput): [ProductReview!]
   productReviewsCount(where: ProductReviewWhereInput! = {}): Int
+  onlineStore(where: OnlineStoreWhereUniqueInput!): OnlineStore
+  onlineStores(where: OnlineStoreWhereInput! = {}, orderBy: [OnlineStoreOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: OnlineStoreWhereUniqueInput): [OnlineStore!]
+  onlineStoresCount(where: OnlineStoreWhereInput! = {}): Int
+  contentPage(where: ContentPageWhereUniqueInput!): ContentPage
+  contentPages(where: ContentPageWhereInput! = {}, orderBy: [ContentPageOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ContentPageWhereUniqueInput): [ContentPage!]
+  contentPagesCount(where: ContentPageWhereInput! = {}): Int
   productTag(where: ProductTagWhereUniqueInput!): ProductTag
   productTags(where: ProductTagWhereInput! = {}, orderBy: [ProductTagOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ProductTagWhereUniqueInput): [ProductTag!]
   productTagsCount(where: ProductTagWhereInput! = {}): Int

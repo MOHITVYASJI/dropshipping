@@ -57,6 +57,8 @@ import { ProductImage } from "./ProductImage";
 import { ProductOption } from "./ProductOption";
 import { ProductOptionValue } from "./ProductOptionValue";
 import { ProductReview } from "./ProductReview";
+import { OnlineStore } from "./OnlineStore";
+import { ContentPage } from "./ContentPage";
 import { ProductTag } from "./ProductTag";
 import { ProductType } from "./ProductType";
 import { ProductVariant } from "./ProductVariant";
@@ -145,6 +147,8 @@ export const models = {
   ProductOption,
   ProductOptionValue,
   ProductReview,
+  OnlineStore,
+  ContentPage,
   ProductTag,
   ProductType,
   ProductVariant,

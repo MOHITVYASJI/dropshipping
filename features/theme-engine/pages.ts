@@ -1,0 +1,35 @@
+import { loadCatalog } from './runtime/catalog'
+import { loadTheme, render, type ThemePage } from './runtime/theme'
+import { orNull, requestContext, shopnex } from './runtime/shopnex'
+
+const COUNTRY_PREFIX = /^\/[a-z]{2}(?=\/|$)/
+
+async function templateFor(url: URL): Promise<ThemePage> {
+  const path = url.pathname.replace(COUNTRY_PREFIX, '') || '/'
+  const [, section, handle] = path.split('/').map((s) => decodeURIComponent(s))
+  if (path === '/') return { template: 'index' }
+  if (section === 'products' && !handle) return (await loadCatalog(url))!
+  if (section === 'search') return (await loadCatalog(url, undefined, { search: true }))!
+  if (section === 'collections' && handle) {
+    return (handle === 'all' ? await loadCatalog(url) : await loadCatalog(url, handle)) ?? { template: '404' }
+  }
+  if (section === 'products' && handle) {
+    const product = await orNull(shopnex.products.getByHandle({ handle }))
+    return product ? { template: 'product', product } : { template: '404' }
+  }
+  if (section === 'pages' && handle) {
+    const page = await orNull(shopnex.pages.getByHandle({ handle }))
+    return page ? { template: 'page', page } : { template: '404' }
+  }
+  return { template: '404' }
+}
+
+/** The themed response for a storefront URL */
+export function pageForPath(url: URL, headers: Headers) {
+  const host = headers.get('x-forwarded-host') ?? headers.get('host') ?? url.host
+  const proto = headers.get('x-forwarded-proto') ?? url.protocol.replace(':', '')
+  return requestContext.run({ host, origin: `${proto}://${host}` }, async () => {
+    const [theme, page] = await Promise.all([loadTheme(url), templateFor(url)])
+    return render(theme, url, page)
+  })
+}
