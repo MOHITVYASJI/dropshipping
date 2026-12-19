@@ -1,0 +1,8 @@
+{%- comment -%} Phone bottom bar: Home, Play, Categories, Account, Cart (hidden on wide screens) {%- endcomment -%}
+<nav class="fk-bottom" aria-label="Quick navigation">
+  <a href="/" class="{% if request.path == '/' %}on{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
+  <a href="/play" class="{% if request.path == '/play' %}on{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Play</a>
+  <a href="/categories" class="{% if request.path == '/categories' %}on{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><rect x="14" y="14" width="7" height="7" rx="1.500"/></svg>Categories</a>
+  <a href="{{ routes.account_url | default: '/account' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/></svg>Account</a>
+  <button type="button" data-cart-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.500 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.200"/><circle cx="18" cy="20" r="1.200"/></svg>Cart<span class="fk-badge" data-cart-count hidden>0</span></button>
+</nav>

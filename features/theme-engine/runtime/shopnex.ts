@@ -1,7 +1,9 @@
 // The seam between the (vendored) ShopNex storefront runtime and this store: where ShopNex's runtime asked its Storefront
 // API over HTTP, we answer in-process from our own data (../api.ts). Everything else in runtime/ is ShopNex's, unchanged.
 import { AsyncLocalStorage } from 'node:async_hooks'
-import { ORPCError } from '../sdk'
+import { NotFound } from '../sdk'
+
+export { NotFound }
 import { storefrontApi } from '../api'
 
 export const requestContext = new AsyncLocalStorage<{
@@ -30,8 +32,3 @@ export async function orNull<T>(request: Promise<T>): Promise<T | null> {
   }
 }
 
-export class NotFound extends ORPCError {
-  constructor() {
-    super('NOT_FOUND')
-  }
-}

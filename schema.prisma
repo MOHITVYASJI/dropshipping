@@ -1025,32 +1025,33 @@ model PriceSet {
 }
 
 model Product {
-  id                 String              @id @default(cuid())
-  title              String              @default("")
-  description        Json                @default("[{\"type\":\"paragraph\",\"children\":[{\"text\":\"\"}]}]")
-  handle             String              @unique @default("")
-  subtitle           String              @default("")
-  isGiftcard         Boolean             @default(false)
-  metadata           Json?
-  discountable       Boolean             @default(true)
-  status             ProductStatusType   @default(draft)
-  externalId         String              @default("")
-  productCollections ProductCollection[] @relation("Product_productCollections")
-  productCategories  ProductCategory[]   @relation("Product_productCategories")
-  shippingProfile    ShippingProfile?    @relation("Product_shippingProfile", fields: [shippingProfileId], references: [id])
-  shippingProfileId  String?             @map("shippingProfile")
-  productType        ProductType?        @relation("Product_productType", fields: [productTypeId], references: [id])
-  productTypeId      String?             @map("productType")
-  discountConditions DiscountCondition[] @relation("DiscountCondition_products")
-  discountRules      DiscountRule[]      @relation("DiscountRule_products")
-  productImages      ProductImage[]      @relation("Product_productImages")
-  productOptions     ProductOption[]     @relation("ProductOption_product")
-  reviews            ProductReview[]     @relation("ProductReview_product")
-  productTags        ProductTag[]        @relation("Product_productTags")
-  taxRates           TaxRate[]           @relation("Product_taxRates")
-  productVariants    ProductVariant[]    @relation("ProductVariant_product")
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @default(now()) @updatedAt
+  id                        String              @id @default(cuid())
+  title                     String              @default("")
+  description               Json                @default("[{\"type\":\"paragraph\",\"children\":[{\"text\":\"\"}]}]")
+  handle                    String              @unique @default("")
+  subtitle                  String              @default("")
+  isGiftcard                Boolean             @default(false)
+  metadata                  Json?
+  discountable              Boolean             @default(true)
+  status                    ProductStatusType   @default(draft)
+  externalId                String              @default("")
+  productCollections        ProductCollection[] @relation("Product_productCollections")
+  productCategories         ProductCategory[]   @relation("Product_productCategories")
+  shippingProfile           ShippingProfile?    @relation("Product_shippingProfile", fields: [shippingProfileId], references: [id])
+  shippingProfileId         String?             @map("shippingProfile")
+  productType               ProductType?        @relation("Product_productType", fields: [productTypeId], references: [id])
+  productTypeId             String?             @map("productType")
+  discountConditions        DiscountCondition[] @relation("DiscountCondition_products")
+  discountRules             DiscountRule[]      @relation("DiscountRule_products")
+  productImages             ProductImage[]      @relation("Product_productImages")
+  productOptions            ProductOption[]     @relation("ProductOption_product")
+  reviews                   ProductReview[]     @relation("ProductReview_product")
+  productTags               ProductTag[]        @relation("Product_productTags")
+  taxRates                  TaxRate[]           @relation("Product_taxRates")
+  productVariants           ProductVariant[]    @relation("ProductVariant_product")
+  createdAt                 DateTime            @default(now())
+  updatedAt                 DateTime            @default(now()) @updatedAt
+  from_WishlistItem_product WishlistItem[]      @relation("WishlistItem_product")
 
   @@index([shippingProfileId])
   @@index([productTypeId])
@@ -1171,6 +1172,66 @@ model ContentPage {
   seoDescription String   @default("")
   createdAt      DateTime @default(now())
   updatedAt      DateTime @default(now()) @updatedAt
+}
+
+model Reel {
+  id             String        @id @default(cuid())
+  title          String        @default("")
+  videoUrl       String        @default("")
+  thumbnail      String        @default("")
+  productUrl     String        @default("")
+  caption        String        @default("")
+  instagramLikes Int?          @default(0)
+  facebookLikes  Int?          @default(0)
+  youtubeLikes   Int?          @default(0)
+  sortOrder      Int?          @default(0)
+  visible        Boolean       @default(true)
+  likes          ReelLike[]    @relation("ReelLike_reel")
+  comments       ReelComment[] @relation("ReelComment_reel")
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @default(now()) @updatedAt
+}
+
+model ReelLike {
+  id        String   @id @default(cuid())
+  reel      Reel?    @relation("ReelLike_reel", fields: [reelId], references: [id])
+  reelId    String?  @map("reel")
+  user      User?    @relation("ReelLike_user", fields: [userId], references: [id])
+  userId    String?  @map("user")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([reelId])
+  @@index([userId])
+}
+
+model ReelComment {
+  id         String   @id @default(cuid())
+  text       String   @default("")
+  authorName String   @default("")
+  visible    Boolean  @default(true)
+  reel       Reel?    @relation("ReelComment_reel", fields: [reelId], references: [id])
+  reelId     String?  @map("reel")
+  user       User?    @relation("ReelComment_user", fields: [userId], references: [id])
+  userId     String?  @map("user")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@index([reelId])
+  @@index([userId])
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  user      User?    @relation("WishlistItem_user", fields: [userId], references: [id])
+  userId    String?  @map("user")
+  product   Product? @relation("WishlistItem_product", fields: [productId], references: [id])
+  productId String?  @map("product")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([userId])
+  @@index([productId])
 }
 
 model ProductTag {
@@ -1680,6 +1741,9 @@ model User {
   from_OAuthToken_user                   OAuthToken[]             @relation("OAuthToken_user")
   from_OrderEvent_createdBy              OrderEvent[]             @relation("OrderEvent_createdBy")
   from_ProductReview_user                ProductReview[]          @relation("ProductReview_user")
+  from_ReelLike_user                     ReelLike[]               @relation("ReelLike_user")
+  from_ReelComment_user                  ReelComment[]            @relation("ReelComment_user")
+  from_WishlistItem_user                 WishlistItem[]           @relation("WishlistItem_user")
 
   @@index([roleId])
   @@index([teamId])

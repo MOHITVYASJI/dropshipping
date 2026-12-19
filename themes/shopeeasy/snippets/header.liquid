@@ -1,0 +1,41 @@
+{%- comment -%}
+  Mobile-first marketplace header: logo with wishlist and cart, a search bar, and a scrolling row of category tabs
+  (Online store → Navigation, "main-menu"). Play and Categories join the tab row on wide screens, where there is no bottom bar.
+{%- endcomment -%}
+{%- assign menu = linklists['main-menu'] -%}
+<header class="fk-header">
+  <div class="fk-wrap">
+    <div class="fk-top">
+      <a class="fk-logo" href="/">
+        {%- if settings.logo != blank -%}
+          <img src="{{ settings.logo }}" alt="{{ shop.name }}" style="height: {{ settings.logo_width | divided_by: 4.5 | at_least: 26 }}px">
+        {%- else -%}
+          {{ shop.name }}
+        {%- endif -%}
+      </a>
+      <a class="fk-icon" href="/wishlist" aria-label="Wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.700 1.100 5.100 3 1.400-1.900 3.100-3 5.100-3 3.300 0 5.500 3.100 4.200 6.700-1.800 4.700-9.300 9.300-9.300 9.300z"/></svg></a>
+      <button type="button" class="fk-icon" data-cart-open aria-label="{{ 'general.open_cart' | t }}">
+        {% render 'icon-cart' %}
+        <span class="fk-badge" data-cart-count hidden>0</span>
+      </button>
+    </div>
+    <form class="fk-search" action="/search" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>
+      <input type="search" name="q" placeholder="{{ 'general.search' | t }}" aria-label="{{ 'general.search' | t }}" autocomplete="off">
+    </form>
+    <nav class="fk-tabs" aria-label="{{ 'general.main_navigation' | t }}">
+      <a href="/" class="fk-tab{% if request.path == '/' %} active{% endif %}">For You</a>
+      {%- if menu and menu.links.size > 0 -%}
+        {%- for link in menu.links %}
+          {%- if link.url == '/' %}{% continue %}{% endif %}
+          <a href="{{ link.url }}" class="fk-tab{% if link.active or link.child_active %} active{% endif %}">{{ link.title }}</a>
+        {%- endfor %}
+      {%- else -%}
+        <a href="/products" class="fk-tab{% if request.path == '/products' %} active{% endif %}">{{ 'general.shop' | t }}</a>
+      {%- endif %}
+      <a href="/play" class="fk-tab fk-desk{% if request.path == '/play' %} active{% endif %}">Play</a>
+      <a href="/categories" class="fk-tab fk-desk{% if request.path == '/categories' %} active{% endif %}">Categories</a>
+      {%- if routes.account_url != blank %}<a href="{{ routes.account_url }}" class="fk-tab fk-desk">{{ 'general.account' | t }}</a>{% endif %}
+    </nav>
+  </div>
+</header>

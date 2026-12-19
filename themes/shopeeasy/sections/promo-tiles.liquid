@@ -1,0 +1,22 @@
+{%- comment -%} A grid of image tiles (deal rows): each tile an image, a label and a link, or a collection {%- endcomment -%}
+{%- assign tiles = '' | split: ',' -%}
+{%- for block in section.blocks -%}
+  {%- if block.settings.image != blank or block.settings.collection != blank -%}{%- assign tiles = tiles | push: block -%}{%- endif -%}
+{%- endfor -%}
+{%- if tiles.size > 0 -%}
+  <section class="fk-block">
+    {%- if section.settings.heading != blank %}<div class="fk-block-head"><h2 class="fk-h">{{ section.settings.heading }}</h2></div>{% endif %}
+    <div class="fk-tiles" style="--fk-cols: {{ section.settings.columns }}">
+      {%- for tile in tiles %}
+        {%- assign c = tile.settings.collection -%}
+        {%- assign img = tile.settings.image -%}
+        {%- if img == blank and c != blank %}{% assign img = c.products.first.featured_image | image_url: width: 400 %}{% endif -%}
+        <a class="fk-tile" href="{{ tile.settings.link | default: c.url | default: '/products' }}" {{ tile.shopify_attributes }}>
+          {%- if img != blank %}<img src="{{ img }}" alt="" loading="lazy">{% else %}<span class="fk-tile-ph"></span>{% endif %}
+          <span>{{ tile.settings.label | default: c.title }}</span>
+          {%- if tile.settings.caption != blank %}<small>{{ tile.settings.caption }}</small>{% endif %}
+        </a>
+      {%- endfor %}
+    </div>
+  </section>
+{%- endif -%}

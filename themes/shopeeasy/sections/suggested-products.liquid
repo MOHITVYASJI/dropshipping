@@ -1,0 +1,11 @@
+{%- comment -%} "Suggested for you": products from the collections the visitor has been looking at; until then, the chosen collection or the newest {%- endcomment -%}
+{%- assign source = section.settings.collection | default: collections.all -%}
+{%- assign products = source.products | slice: 0, section.settings.limit -%}
+{%- if products.size > 0 -%}
+  <section class="fk-block" data-fk-suggested data-limit="{{ section.settings.limit }}">
+    <div class="fk-block-head"><h2 class="fk-h">{{ section.settings.heading }}</h2><a class="fk-arrow" href="{{ source.url }}" aria-label="View all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="fk-grid3" data-fk-suggested-list>
+      {%- for product in products %}{% render 'product-card', product: product %}{% endfor %}
+    </div>
+  </section>
+{%- endif -%}

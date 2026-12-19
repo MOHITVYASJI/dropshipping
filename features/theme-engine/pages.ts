@@ -1,5 +1,6 @@
 import { loadCatalog } from './runtime/catalog'
 import { loadTheme, render, type ThemePage } from './runtime/theme'
+import { categoriesPage, playPage, wishlistPage } from './play'
 import { orNull, requestContext, shopnex } from './runtime/shopnex'
 
 const COUNTRY_PREFIX = /^\/[a-z]{2}(?=\/|$)/
@@ -8,6 +9,12 @@ async function templateFor(url: URL): Promise<ThemePage> {
   const path = url.pathname.replace(COUNTRY_PREFIX, '') || '/'
   const [, section, handle] = path.split('/').map((s) => decodeURIComponent(s))
   if (path === '/') return { template: 'index' }
+  const own = path === '/play' ? playPage : path === '/wishlist' ? wishlistPage : section === 'categories' || (section === 'collections' && !handle) ? categoriesPage : null
+  // pages the storefront builds itself (the theme only styles them), shown inside the theme's layout
+  if (own) {
+    const built = await own()
+    return { template: 'account', build: () => built }
+  }
   if (section === 'products' && !handle) return (await loadCatalog(url))!
   if (section === 'search') return (await loadCatalog(url, undefined, { search: true }))!
   if (section === 'collections' && handle) {

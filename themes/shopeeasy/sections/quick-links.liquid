@@ -1,0 +1,11 @@
+{%- if section.blocks.size > 0 -%}
+  <section class="fk-block fk-quick">
+    <div class="fk-hscroll">
+      {%- for block in section.blocks %}
+        <a href="{{ block.settings.link }}" class="fk-quick-item" {{ block.shopify_attributes }}>
+          <span class="fk-quick-icon">{% if block.settings.image != blank %}<img src="{{ block.settings.image }}" alt="" loading="lazy">{% endif %}</span>{{ block.settings.label }}
+        </a>
+      {%- endfor %}
+    </div>
+  </section>
+{%- endif -%}

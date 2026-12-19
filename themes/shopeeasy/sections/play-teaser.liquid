@@ -1,0 +1,13 @@
+{%- comment -%} A row of Play videos (Dashboard → Play reels) leading to the full-screen feed {%- endcomment -%}
+{%- if reels.size > 0 -%}
+  <section class="fk-block">
+    <div class="fk-block-head"><h2 class="fk-h">{{ section.settings.heading }}</h2><a class="fk-arrow" href="/play" aria-label="Open Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="fk-hscroll">
+      {%- for reel in reels limit: section.settings.limit %}
+        <a class="fk-reel-thumb" href="{{ reel.url }}"{% if reel.poster != blank %} style="background-image:url('{{ reel.poster }}')"{% endif %}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>{{ reel.title }}</span>
+        </a>
+      {%- endfor %}
+    </div>
+  </section>
+{%- endif -%}

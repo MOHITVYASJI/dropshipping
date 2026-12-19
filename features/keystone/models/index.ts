@@ -59,6 +59,10 @@ import { ProductOptionValue } from "./ProductOptionValue";
 import { ProductReview } from "./ProductReview";
 import { OnlineStore } from "./OnlineStore";
 import { ContentPage } from "./ContentPage";
+import { Reel } from "./Reel";
+import { ReelLike } from "./ReelLike";
+import { ReelComment } from "./ReelComment";
+import { WishlistItem } from "./WishlistItem";
 import { ProductTag } from "./ProductTag";
 import { ProductType } from "./ProductType";
 import { ProductVariant } from "./ProductVariant";
@@ -149,6 +153,10 @@ export const models = {
   ProductReview,
   OnlineStore,
   ContentPage,
+  Reel,
+  ReelLike,
+  ReelComment,
+  WishlistItem,
   ProductTag,
   ProductType,
   ProductVariant,

@@ -6969,6 +6969,312 @@ input ContentPageCreateInput {
   updatedAt: DateTime
 }
 
+type Reel {
+  id: ID!
+  title: String
+  videoUrl: String
+  thumbnail: String
+  productUrl: String
+  caption: String
+  instagramLikes: Int
+  facebookLikes: Int
+  youtubeLikes: Int
+  sortOrder: Int
+  visible: Boolean
+  likes(where: ReelLikeWhereInput! = {}, orderBy: [ReelLikeOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelLikeWhereUniqueInput): [ReelLike!]
+  likesCount(where: ReelLikeWhereInput! = {}): Int
+  comments(where: ReelCommentWhereInput! = {}, orderBy: [ReelCommentOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelCommentWhereUniqueInput): [ReelComment!]
+  commentsCount(where: ReelCommentWhereInput! = {}): Int
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ReelWhereUniqueInput {
+  id: ID
+}
+
+input ReelWhereInput {
+  AND: [ReelWhereInput!]
+  OR: [ReelWhereInput!]
+  NOT: [ReelWhereInput!]
+  id: IDFilter
+  title: StringFilter
+  videoUrl: StringFilter
+  thumbnail: StringFilter
+  productUrl: StringFilter
+  caption: StringFilter
+  instagramLikes: IntNullableFilter
+  facebookLikes: IntNullableFilter
+  youtubeLikes: IntNullableFilter
+  sortOrder: IntNullableFilter
+  visible: BooleanFilter
+  likes: ReelLikeManyRelationFilter
+  comments: ReelCommentManyRelationFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input ReelLikeManyRelationFilter {
+  every: ReelLikeWhereInput
+  some: ReelLikeWhereInput
+  none: ReelLikeWhereInput
+}
+
+input ReelCommentManyRelationFilter {
+  every: ReelCommentWhereInput
+  some: ReelCommentWhereInput
+  none: ReelCommentWhereInput
+}
+
+input ReelOrderByInput {
+  id: OrderDirection
+  title: OrderDirection
+  videoUrl: OrderDirection
+  thumbnail: OrderDirection
+  productUrl: OrderDirection
+  caption: OrderDirection
+  instagramLikes: OrderDirection
+  facebookLikes: OrderDirection
+  youtubeLikes: OrderDirection
+  sortOrder: OrderDirection
+  visible: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input ReelUpdateInput {
+  title: String
+  videoUrl: String
+  thumbnail: String
+  productUrl: String
+  caption: String
+  instagramLikes: Int
+  facebookLikes: Int
+  youtubeLikes: Int
+  sortOrder: Int
+  visible: Boolean
+  likes: ReelLikeRelateToManyForUpdateInput
+  comments: ReelCommentRelateToManyForUpdateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ReelLikeRelateToManyForUpdateInput {
+  disconnect: [ReelLikeWhereUniqueInput!]
+  set: [ReelLikeWhereUniqueInput!]
+  create: [ReelLikeCreateInput!]
+  connect: [ReelLikeWhereUniqueInput!]
+}
+
+input ReelCommentRelateToManyForUpdateInput {
+  disconnect: [ReelCommentWhereUniqueInput!]
+  set: [ReelCommentWhereUniqueInput!]
+  create: [ReelCommentCreateInput!]
+  connect: [ReelCommentWhereUniqueInput!]
+}
+
+input ReelUpdateArgs {
+  where: ReelWhereUniqueInput!
+  data: ReelUpdateInput!
+}
+
+input ReelCreateInput {
+  title: String
+  videoUrl: String
+  thumbnail: String
+  productUrl: String
+  caption: String
+  instagramLikes: Int
+  facebookLikes: Int
+  youtubeLikes: Int
+  sortOrder: Int
+  visible: Boolean
+  likes: ReelLikeRelateToManyForCreateInput
+  comments: ReelCommentRelateToManyForCreateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ReelLikeRelateToManyForCreateInput {
+  create: [ReelLikeCreateInput!]
+  connect: [ReelLikeWhereUniqueInput!]
+}
+
+input ReelCommentRelateToManyForCreateInput {
+  create: [ReelCommentCreateInput!]
+  connect: [ReelCommentWhereUniqueInput!]
+}
+
+type ReelLike {
+  id: ID!
+  reel: Reel
+  user: User
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ReelLikeWhereUniqueInput {
+  id: ID
+}
+
+input ReelLikeWhereInput {
+  AND: [ReelLikeWhereInput!]
+  OR: [ReelLikeWhereInput!]
+  NOT: [ReelLikeWhereInput!]
+  id: IDFilter
+  reel: ReelWhereInput
+  user: UserWhereInput
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input ReelLikeOrderByInput {
+  id: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input ReelLikeUpdateInput {
+  reel: ReelRelateToOneForUpdateInput
+  user: UserRelateToOneForUpdateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ReelRelateToOneForUpdateInput {
+  create: ReelCreateInput
+  connect: ReelWhereUniqueInput
+  disconnect: Boolean
+}
+
+input ReelLikeUpdateArgs {
+  where: ReelLikeWhereUniqueInput!
+  data: ReelLikeUpdateInput!
+}
+
+input ReelLikeCreateInput {
+  reel: ReelRelateToOneForCreateInput
+  user: UserRelateToOneForCreateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ReelRelateToOneForCreateInput {
+  create: ReelCreateInput
+  connect: ReelWhereUniqueInput
+}
+
+type ReelComment {
+  id: ID!
+  text: String
+  authorName: String
+  visible: Boolean
+  reel: Reel
+  user: User
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ReelCommentWhereUniqueInput {
+  id: ID
+}
+
+input ReelCommentWhereInput {
+  AND: [ReelCommentWhereInput!]
+  OR: [ReelCommentWhereInput!]
+  NOT: [ReelCommentWhereInput!]
+  id: IDFilter
+  text: StringFilter
+  authorName: StringFilter
+  visible: BooleanFilter
+  reel: ReelWhereInput
+  user: UserWhereInput
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input ReelCommentOrderByInput {
+  id: OrderDirection
+  text: OrderDirection
+  authorName: OrderDirection
+  visible: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input ReelCommentUpdateInput {
+  text: String
+  authorName: String
+  visible: Boolean
+  reel: ReelRelateToOneForUpdateInput
+  user: UserRelateToOneForUpdateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ReelCommentUpdateArgs {
+  where: ReelCommentWhereUniqueInput!
+  data: ReelCommentUpdateInput!
+}
+
+input ReelCommentCreateInput {
+  text: String
+  authorName: String
+  visible: Boolean
+  reel: ReelRelateToOneForCreateInput
+  user: UserRelateToOneForCreateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type WishlistItem {
+  id: ID!
+  user: User
+  product: Product
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input WishlistItemWhereUniqueInput {
+  id: ID
+}
+
+input WishlistItemWhereInput {
+  AND: [WishlistItemWhereInput!]
+  OR: [WishlistItemWhereInput!]
+  NOT: [WishlistItemWhereInput!]
+  id: IDFilter
+  user: UserWhereInput
+  product: ProductWhereInput
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input WishlistItemOrderByInput {
+  id: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input WishlistItemUpdateInput {
+  user: UserRelateToOneForUpdateInput
+  product: ProductRelateToOneForUpdateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input WishlistItemUpdateArgs {
+  where: WishlistItemWhereUniqueInput!
+  data: WishlistItemUpdateInput!
+}
+
+input WishlistItemCreateInput {
+  user: UserRelateToOneForCreateInput
+  product: ProductRelateToOneForCreateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
 type ProductTag {
   id: ID!
   value: String
@@ -10383,6 +10689,30 @@ type Mutation {
   updateContentPages(data: [ContentPageUpdateArgs!]!): [ContentPage]
   deleteContentPage(where: ContentPageWhereUniqueInput!): ContentPage
   deleteContentPages(where: [ContentPageWhereUniqueInput!]!): [ContentPage]
+  createReel(data: ReelCreateInput!): Reel
+  createReels(data: [ReelCreateInput!]!): [Reel]
+  updateReel(where: ReelWhereUniqueInput!, data: ReelUpdateInput!): Reel
+  updateReels(data: [ReelUpdateArgs!]!): [Reel]
+  deleteReel(where: ReelWhereUniqueInput!): Reel
+  deleteReels(where: [ReelWhereUniqueInput!]!): [Reel]
+  createReelLike(data: ReelLikeCreateInput!): ReelLike
+  createReelLikes(data: [ReelLikeCreateInput!]!): [ReelLike]
+  updateReelLike(where: ReelLikeWhereUniqueInput!, data: ReelLikeUpdateInput!): ReelLike
+  updateReelLikes(data: [ReelLikeUpdateArgs!]!): [ReelLike]
+  deleteReelLike(where: ReelLikeWhereUniqueInput!): ReelLike
+  deleteReelLikes(where: [ReelLikeWhereUniqueInput!]!): [ReelLike]
+  createReelComment(data: ReelCommentCreateInput!): ReelComment
+  createReelComments(data: [ReelCommentCreateInput!]!): [ReelComment]
+  updateReelComment(where: ReelCommentWhereUniqueInput!, data: ReelCommentUpdateInput!): ReelComment
+  updateReelComments(data: [ReelCommentUpdateArgs!]!): [ReelComment]
+  deleteReelComment(where: ReelCommentWhereUniqueInput!): ReelComment
+  deleteReelComments(where: [ReelCommentWhereUniqueInput!]!): [ReelComment]
+  createWishlistItem(data: WishlistItemCreateInput!): WishlistItem
+  createWishlistItems(data: [WishlistItemCreateInput!]!): [WishlistItem]
+  updateWishlistItem(where: WishlistItemWhereUniqueInput!, data: WishlistItemUpdateInput!): WishlistItem
+  updateWishlistItems(data: [WishlistItemUpdateArgs!]!): [WishlistItem]
+  deleteWishlistItem(where: WishlistItemWhereUniqueInput!): WishlistItem
+  deleteWishlistItems(where: [WishlistItemWhereUniqueInput!]!): [WishlistItem]
   createProductTag(data: ProductTagCreateInput!): ProductTag
   createProductTags(data: [ProductTagCreateInput!]!): [ProductTag]
   updateProductTag(where: ProductTagWhereUniqueInput!, data: ProductTagUpdateInput!): ProductTag
@@ -10592,6 +10922,9 @@ type Mutation {
   requestOrderReturn(orderId: ID!, secretKey: String, items: [ReturnRequestItemInput!]!, reason: String!, note: String): JSON!
   markCodPaymentReceived(paymentId: ID!): Boolean!
   submitProductReview(productId: ID!, rating: Int!, title: String!, comment: String): Boolean!
+  toggleReelLike(reelId: ID!): JSON!
+  addReelComment(reelId: ID!, text: String!): JSON!
+  toggleWishlist(productId: ID!): Boolean!
   refundOrderPayment(orderId: ID!, paymentId: ID!, amount: Int!, reason: String!, idempotencyKey: String!, restock: Boolean): Refund
   retryWebhookDeliveries(limit: Int): Int!
   startGiftCardPurchase(countryCode: String!, amount: Int!, purchaserName: String!, purchaserEmail: String!, recipientName: String, recipientEmail: String, message: String): GiftCardCheckout!
@@ -10815,6 +11148,18 @@ type Query {
   contentPage(where: ContentPageWhereUniqueInput!): ContentPage
   contentPages(where: ContentPageWhereInput! = {}, orderBy: [ContentPageOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ContentPageWhereUniqueInput): [ContentPage!]
   contentPagesCount(where: ContentPageWhereInput! = {}): Int
+  reel(where: ReelWhereUniqueInput!): Reel
+  reels(where: ReelWhereInput! = {}, orderBy: [ReelOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelWhereUniqueInput): [Reel!]
+  reelsCount(where: ReelWhereInput! = {}): Int
+  reelLike(where: ReelLikeWhereUniqueInput!): ReelLike
+  reelLikes(where: ReelLikeWhereInput! = {}, orderBy: [ReelLikeOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelLikeWhereUniqueInput): [ReelLike!]
+  reelLikesCount(where: ReelLikeWhereInput! = {}): Int
+  reelComment(where: ReelCommentWhereUniqueInput!): ReelComment
+  reelComments(where: ReelCommentWhereInput! = {}, orderBy: [ReelCommentOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelCommentWhereUniqueInput): [ReelComment!]
+  reelCommentsCount(where: ReelCommentWhereInput! = {}): Int
+  wishlistItem(where: WishlistItemWhereUniqueInput!): WishlistItem
+  wishlistItems(where: WishlistItemWhereInput! = {}, orderBy: [WishlistItemOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: WishlistItemWhereUniqueInput): [WishlistItem!]
+  wishlistItemsCount(where: WishlistItemWhereInput! = {}): Int
   productTag(where: ProductTagWhereUniqueInput!): ProductTag
   productTags(where: ProductTagWhereInput! = {}, orderBy: [ProductTagOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ProductTagWhereUniqueInput): [ProductTag!]
   productTagsCount(where: ProductTagWhereInput! = {}): Int
@@ -10909,6 +11254,7 @@ type Query {
   activeCartPaymentProviders(regionId: ID!): [PaymentProvider!]
   activeCartRegion(countryCode: String!): Region
   getCustomerOrder(orderId: ID!, secretKey: String): JSON
+  myPlayState(reelIds: [ID!]): JSON!
   getCustomerOrders(limit: Int, offset: Int): JSON
   getCustomerAccount(accountId: ID!): JSON
   getCustomerAccounts(limit: Int, offset: Int): JSON

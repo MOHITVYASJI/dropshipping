@@ -12,3 +12,9 @@ export class ORPCError extends Error {
 }
 
 export type StorefrontClient = typeof import('../api').storefrontApi
+
+export class NotFound extends ORPCError {
+  constructor() {
+    super('NOT_FOUND')
+  }
+}

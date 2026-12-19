@@ -52,6 +52,7 @@ import requestOrderReturn from './requestOrderReturn';
 import refundOrderPayment from './refundOrderPayment';
 import markCodPaymentReceived from './markCodPaymentReceived';
 import submitProductReview from './submitProductReview';
+import { addReelComment, myPlayState, toggleReelLike, toggleWishlist } from './play';
 import retryWebhookDeliveries from './retryWebhookDeliveries';
 import {
   giftCardOptions,
@@ -98,6 +99,7 @@ export const extendGraphqlSchema = (schema: GraphQLSchema) =>
         activeCartPaymentProviders(regionId: ID!): [PaymentProvider!]
         activeCartRegion(countryCode: String!): Region
         getCustomerOrder(orderId: ID!, secretKey: String): JSON
+        myPlayState(reelIds: [ID!]): JSON!
         getCustomerOrders(limit: Int, offset: Int): JSON
         getCustomerAccount(accountId: ID!): JSON
         getCustomerAccounts(limit: Int, offset: Int): JSON
@@ -315,6 +317,9 @@ export const extendGraphqlSchema = (schema: GraphQLSchema) =>
         requestOrderReturn(orderId: ID!, secretKey: String, items: [ReturnRequestItemInput!]!, reason: String!, note: String): JSON!
         markCodPaymentReceived(paymentId: ID!): Boolean!
         submitProductReview(productId: ID!, rating: Int!, title: String!, comment: String): Boolean!
+        toggleReelLike(reelId: ID!): JSON!
+        addReelComment(reelId: ID!, text: String!): JSON!
+        toggleWishlist(productId: ID!): Boolean!
         refundOrderPayment(orderId: ID!, paymentId: ID!, amount: Int!, reason: String!, idempotencyKey: String!, restock: Boolean): Refund
         retryWebhookDeliveries(limit: Int): Int!
         ${giftCardMutationDefs}
@@ -331,6 +336,7 @@ export const extendGraphqlSchema = (schema: GraphQLSchema) =>
     `,
     resolvers: {
       Query: {
+        myPlayState,
         giftCardOptions,
         redirectToInit,
         activeCart,
@@ -395,6 +401,9 @@ export const extendGraphqlSchema = (schema: GraphQLSchema) =>
         refundOrderPayment,
         markCodPaymentReceived,
         submitProductReview,
+        toggleReelLike,
+        addReelComment,
+        toggleWishlist,
         retryWebhookDeliveries,
         registerWebhookEndpoint,
         updatePrivacyPreferences,

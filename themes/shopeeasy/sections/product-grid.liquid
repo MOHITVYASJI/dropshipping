@@ -1,0 +1,10 @@
+{%- assign source = section.settings.collection | default: collections.all -%}
+{%- assign products = source.products | slice: 0, section.settings.limit -%}
+{%- if products.size > 0 -%}
+  <section class="fk-block">
+    {%- if section.settings.heading != blank %}<div class="fk-block-head"><h2 class="fk-h">{{ section.settings.heading }}</h2></div>{% endif %}
+    <div class="fk-grid2">
+      {%- for product in products %}{% render 'product-card', product: product %}{% endfor %}
+    </div>
+  </section>
+{%- endif -%}

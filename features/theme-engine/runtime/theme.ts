@@ -55,6 +55,7 @@ import { appHeaderTags } from './app-scripts'
 import { localizationObject } from './localization'
 import { messagesFor, scriptMessages, translateKey } from './locales'
 import type { Messages } from '@shopnex/storefront-sdk/i18n'
+import { loadReels } from '../play'
 import { accountText, type Say as AccountSay } from './account-text'
 import { browserBaseUrl, browserConfig, publicOrigin, requestContext, shopnex } from './shopnex'
 
@@ -460,6 +461,8 @@ async function renderPage(loaded: LoadedTheme, url: URL, page: ThemePage): Promi
     localization,
     settings: settingsObject(theme.definition.settings, loaded.settings, loader),
     collections: collectionsObject(loader),
+    // The Play reels (Dashboard → Play reels) for sections like play-teaser
+    reels: await loadReels(),
     linklists: new LinklistsDrop(loader),
     // Where the storefront's own pages live, for links in themes ({{ routes.account_url }})
     // With customer accounts off these are empty, and themes show no Account link

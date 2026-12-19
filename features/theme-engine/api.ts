@@ -1,8 +1,7 @@
 // The Storefront API the vendored ShopNex runtime expects (shop, products, collections, pages, menu, theme), answered
 // from this store's GraphQL. The catalog of a small shop is read whole (cached 20 s) and filtered, sorted and paged here.
 import { openfrontClient } from '@/features/storefront/lib/config'
-import type { Collection, Menu, MenuItem, Page, Product, ProductVariant, Shop, ThemeDocument } from './sdk'
-import { NotFound } from './runtime/shopnex'
+import { NotFound, type Collection, type Menu, type MenuItem, type Page, type Product, type ProductVariant, type Shop, type ThemeDocument } from './sdk'
 
 const REGION = (process.env.NEXT_PUBLIC_DEFAULT_REGION || 'in').toLowerCase()
 const FALLBACK_CURRENCY = 'INR'
