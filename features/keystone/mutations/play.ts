@@ -68,3 +68,16 @@ export async function myPlayState(_: any, { reelIds }: { reelIds?: string[] | nu
     wishlist: saved.map((s: any) => s.product).filter(Boolean),
   };
 }
+
+/** Average rating and number of approved reviews per product: {productId: {avg, count}} */
+export async function productRatings(_: any, __: any, context: any) {
+  const rows = await context.sudo().prisma.productReview.groupBy({
+    by: ["productId"],
+    where: { status: "approved" },
+    _avg: { rating: true },
+    _count: { _all: true },
+  });
+  return Object.fromEntries(
+    rows.filter((r: any) => r.productId).map((r: any) => [r.productId, { avg: Math.round((r._avg.rating ?? 0) * 10) / 10, count: r._count._all }]),
+  );
+}

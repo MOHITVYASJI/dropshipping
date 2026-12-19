@@ -1,5 +1,5 @@
 // Play: one reel per screen. Only the reel on screen holds a player, so a long feed stays light.
-import { compact, esc, gql } from './gql'
+import { compact, esc, gql, signIn } from './gql'
 import { getState } from './wishlist'
 
 const root = document.querySelector<HTMLElement>('[data-play]')
@@ -20,7 +20,8 @@ if (root) {
       v.play().catch(() => {})
     } else {
       const f = document.createElement('iframe')
-      f.src = r.dataset.kind === 'youtube' ? `${src}&autoplay=1&mute=1` : src
+      // YouTube and Facebook start muted by themselves; Instagram's player only starts when the visitor taps it
+      f.src = r.dataset.kind === 'youtube' ? `${src}&autoplay=1&mute=1` : r.dataset.kind === 'facebook' ? `${src}&autoplay=true&muted=true` : src
       f.allow = 'autoplay; encrypted-media; picture-in-picture; clipboard-write'
       f.allowFullscreen = true
       f.title = r.dataset.title || 'Video'
@@ -47,7 +48,7 @@ if (root) {
 
   const signedIn = async () => {
     if ((await getState()).signedIn) return true
-    location.href = '/account'
+    signIn()
     return false
   }
 

@@ -130,8 +130,10 @@ export async function playPage(): Promise<{ title: string; html: string }> {
     ${
       r.productUrl
         ? `<a class="fk-buy" href="${esc(r.productUrl)}">${
-            p ? `${p.featuredImage ? `<img src="${esc(p.featuredImage.url)}" alt="">` : ''}<span><b>${esc(p.title)}</b><i>${esc(priceOf(p))}</i></span>` : '<span></span>'
-          }<em>Buy now</em></a>`
+            p
+              ? `<div class="fk-buy-info">${p.featuredImage ? `<img src="${esc(p.featuredImage.url)}" alt="">` : ''}<span><b>${esc(p.title)}</b><i>${esc(priceOf(p))}</i></span></div>`
+              : ''
+          }<div class="fk-buy-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5zM9 7a3 3 0 0 1 6 0"/></svg>Buy now</div></a>`
         : ''
     }
   </div>

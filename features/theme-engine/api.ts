@@ -55,7 +55,7 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' 
 const CATALOG_QUERY = `
   query ThemeCatalog($cc: String!, $take: Int!) {
     products(where: { status: { equals: published }, isGiftcard: { equals: false } }, take: $take, orderBy: [{ createdAt: desc }]) {
-      id handle title thumbnail createdAt updatedAt
+      id handle title thumbnail createdAt updatedAt brand tagLabel specialPrice
       description { document }
       productCollections { handle }
       productTags { value }
@@ -70,6 +70,7 @@ const CATALOG_QUERY = `
         }
       }
     }
+    productRatings
     productCollections(take: 100, orderBy: [{ createdAt: asc }]) { id handle title updatedAt productsCount(where: { status: { equals: published } }) }
   }
 `
@@ -80,7 +81,7 @@ let catalogCache: { at: number; value: Promise<Catalog> } | undefined
 const image = (url: string | null | undefined, id: string | null = null, alt: string | null = null) =>
   url ? { id, url, altText: alt, width: null, height: null } : null
 
-function mapProduct(raw: any): Product | null {
+function mapProduct(raw: any, ratings: Record<string, { avg: number; count: number }> = {}): Product | null {
   const variants: ProductVariant[] = (raw.productVariants ?? []).flatMap((v: any): ProductVariant[] => {
     const price = v.prices?.[0]
     if (!price) return []
@@ -131,7 +132,7 @@ function mapProduct(raw: any): Product | null {
     title: raw.title,
     description: plain(descriptionHtml),
     descriptionHtml,
-    vendor: '',
+    vendor: raw.brand ?? '',
     productType: '',
     tags: (raw.productTags ?? []).map((t: any) => t.value),
     availableForSale: variants.some((v) => v.availableForSale),
@@ -151,7 +152,12 @@ function mapProduct(raw: any): Product | null {
     images: images.length ? images : featuredImage ? [featuredImage] : [],
     collectionHandles: (raw.productCollections ?? []).map((c: any) => c.handle),
     seo: { title: null, description: null },
-    customFields: {},
+    // What cards show: the real average of approved reviews, how many rated, the admin's tag and special-price switch
+    customFields: {
+      ...(ratings[raw.id]?.count ? { _rating: ratings[raw.id]!.avg, _rating_count: ratings[raw.id]!.count } : {}),
+      ...(raw.tagLabel ? { _badge: raw.tagLabel } : {}),
+      ...(raw.specialPrice ? { _special_price: true } : {}),
+    },
     createdAt: new Date(raw.createdAt).toISOString(),
     updatedAt: new Date(raw.updatedAt).toISOString(),
   }
@@ -162,7 +168,7 @@ function catalog(): Promise<Catalog> {
   const value = openfrontClient
     .request(CATALOG_QUERY, { cc: REGION, take: CATALOG_LIMIT })
     .then((data: any): Catalog => {
-      const products = (data.products as any[]).flatMap((p) => mapProduct(p) ?? [])
+      const products = (data.products as any[]).flatMap((p) => mapProduct(p, data.productRatings) ?? [])
       const collections: Collection[] = (data.productCollections as any[]).map((c) => ({
         id: c.id,
         handle: c.handle,

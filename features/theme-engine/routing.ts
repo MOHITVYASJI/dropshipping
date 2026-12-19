@@ -31,6 +31,7 @@ export async function handleThemeRoutes(request: NextRequest) {
   const preview = request.nextUrl.searchParams.has(THEME_PREVIEW_PARAM)
   const bare = pathname.replace(COUNTRY_PREFIX, '') || '/'
   if (!THEME_PATH.test(bare)) return null
+  if (!preview && request.cookies.has('fk_react')) return null // theme render failed a moment ago: built-in store (app/theme-render)
   if (!preview && !(await themeIsLive())) return null
   // /in/products/x is the same page as /products/x: one address for search engines
   if (bare !== pathname) return NextResponse.redirect(new URL(bare + search, request.url), 308)

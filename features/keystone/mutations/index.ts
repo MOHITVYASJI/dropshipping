@@ -52,7 +52,7 @@ import requestOrderReturn from './requestOrderReturn';
 import refundOrderPayment from './refundOrderPayment';
 import markCodPaymentReceived from './markCodPaymentReceived';
 import submitProductReview from './submitProductReview';
-import { addReelComment, myPlayState, toggleReelLike, toggleWishlist } from './play';
+import { addReelComment, myPlayState, productRatings, toggleReelLike, toggleWishlist } from './play';
 import retryWebhookDeliveries from './retryWebhookDeliveries';
 import {
   giftCardOptions,
@@ -100,6 +100,7 @@ export const extendGraphqlSchema = (schema: GraphQLSchema) =>
         activeCartRegion(countryCode: String!): Region
         getCustomerOrder(orderId: ID!, secretKey: String): JSON
         myPlayState(reelIds: [ID!]): JSON!
+        productRatings: JSON!
         getCustomerOrders(limit: Int, offset: Int): JSON
         getCustomerAccount(accountId: ID!): JSON
         getCustomerAccounts(limit: Int, offset: Int): JSON
@@ -337,6 +338,7 @@ export const extendGraphqlSchema = (schema: GraphQLSchema) =>
     resolvers: {
       Query: {
         myPlayState,
+        productRatings,
         giftCardOptions,
         redirectToInit,
         activeCart,

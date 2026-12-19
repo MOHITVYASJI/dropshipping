@@ -6087,6 +6087,9 @@ type Product {
   description: Product_description_Document
   handle: String
   subtitle: String
+  brand: String
+  tagLabel: String
+  specialPrice: Boolean
   isGiftcard: Boolean
   thumbnail: String
   dimensionsRange: JSON
@@ -6145,6 +6148,9 @@ input ProductWhereInput {
   title: StringFilter
   handle: StringFilter
   subtitle: StringFilter
+  brand: StringFilter
+  tagLabel: StringFilter
+  specialPrice: BooleanFilter
   isGiftcard: BooleanFilter
   discountable: BooleanFilter
   status: ProductStatusTypeNullableFilter
@@ -6207,6 +6213,9 @@ input ProductOrderByInput {
   title: OrderDirection
   handle: OrderDirection
   subtitle: OrderDirection
+  brand: OrderDirection
+  tagLabel: OrderDirection
+  specialPrice: OrderDirection
   isGiftcard: OrderDirection
   discountable: OrderDirection
   status: OrderDirection
@@ -6220,6 +6229,9 @@ input ProductUpdateInput {
   description: JSON
   handle: String
   subtitle: String
+  brand: String
+  tagLabel: String
+  specialPrice: Boolean
   isGiftcard: Boolean
   metadata: JSON
   discountable: Boolean
@@ -6298,6 +6310,9 @@ input ProductCreateInput {
   description: JSON
   handle: String
   subtitle: String
+  brand: String
+  tagLabel: String
+  specialPrice: Boolean
   isGiftcard: Boolean
   metadata: JSON
   discountable: Boolean
@@ -7103,6 +7118,76 @@ input ReelLikeRelateToManyForCreateInput {
 input ReelCommentRelateToManyForCreateInput {
   create: [ReelCommentCreateInput!]
   connect: [ReelCommentWhereUniqueInput!]
+}
+
+type SpinOffer {
+  id: ID!
+  label: String
+  code: String
+  weight: Int
+  color: String
+  sortOrder: Int
+  visible: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input SpinOfferWhereUniqueInput {
+  id: ID
+}
+
+input SpinOfferWhereInput {
+  AND: [SpinOfferWhereInput!]
+  OR: [SpinOfferWhereInput!]
+  NOT: [SpinOfferWhereInput!]
+  id: IDFilter
+  label: StringFilter
+  code: StringFilter
+  weight: IntNullableFilter
+  color: StringFilter
+  sortOrder: IntNullableFilter
+  visible: BooleanFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input SpinOfferOrderByInput {
+  id: OrderDirection
+  label: OrderDirection
+  code: OrderDirection
+  weight: OrderDirection
+  color: OrderDirection
+  sortOrder: OrderDirection
+  visible: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input SpinOfferUpdateInput {
+  label: String
+  code: String
+  weight: Int
+  color: String
+  sortOrder: Int
+  visible: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input SpinOfferUpdateArgs {
+  where: SpinOfferWhereUniqueInput!
+  data: SpinOfferUpdateInput!
+}
+
+input SpinOfferCreateInput {
+  label: String
+  code: String
+  weight: Int
+  color: String
+  sortOrder: Int
+  visible: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
 }
 
 type ReelLike {
@@ -10695,6 +10780,12 @@ type Mutation {
   updateReels(data: [ReelUpdateArgs!]!): [Reel]
   deleteReel(where: ReelWhereUniqueInput!): Reel
   deleteReels(where: [ReelWhereUniqueInput!]!): [Reel]
+  createSpinOffer(data: SpinOfferCreateInput!): SpinOffer
+  createSpinOffers(data: [SpinOfferCreateInput!]!): [SpinOffer]
+  updateSpinOffer(where: SpinOfferWhereUniqueInput!, data: SpinOfferUpdateInput!): SpinOffer
+  updateSpinOffers(data: [SpinOfferUpdateArgs!]!): [SpinOffer]
+  deleteSpinOffer(where: SpinOfferWhereUniqueInput!): SpinOffer
+  deleteSpinOffers(where: [SpinOfferWhereUniqueInput!]!): [SpinOffer]
   createReelLike(data: ReelLikeCreateInput!): ReelLike
   createReelLikes(data: [ReelLikeCreateInput!]!): [ReelLike]
   updateReelLike(where: ReelLikeWhereUniqueInput!, data: ReelLikeUpdateInput!): ReelLike
@@ -11151,6 +11242,9 @@ type Query {
   reel(where: ReelWhereUniqueInput!): Reel
   reels(where: ReelWhereInput! = {}, orderBy: [ReelOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelWhereUniqueInput): [Reel!]
   reelsCount(where: ReelWhereInput! = {}): Int
+  spinOffer(where: SpinOfferWhereUniqueInput!): SpinOffer
+  spinOffers(where: SpinOfferWhereInput! = {}, orderBy: [SpinOfferOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: SpinOfferWhereUniqueInput): [SpinOffer!]
+  spinOffersCount(where: SpinOfferWhereInput! = {}): Int
   reelLike(where: ReelLikeWhereUniqueInput!): ReelLike
   reelLikes(where: ReelLikeWhereInput! = {}, orderBy: [ReelLikeOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelLikeWhereUniqueInput): [ReelLike!]
   reelLikesCount(where: ReelLikeWhereInput! = {}): Int
@@ -11255,6 +11349,7 @@ type Query {
   activeCartRegion(countryCode: String!): Region
   getCustomerOrder(orderId: ID!, secretKey: String): JSON
   myPlayState(reelIds: [ID!]): JSON!
+  productRatings: JSON!
   getCustomerOrders(limit: Int, offset: Int): JSON
   getCustomerAccount(accountId: ID!): JSON
   getCustomerAccounts(limit: Int, offset: Int): JSON

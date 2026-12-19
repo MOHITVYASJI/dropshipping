@@ -1030,6 +1030,9 @@ model Product {
   description               Json                @default("[{\"type\":\"paragraph\",\"children\":[{\"text\":\"\"}]}]")
   handle                    String              @unique @default("")
   subtitle                  String              @default("")
+  brand                     String              @default("")
+  tagLabel                  String              @default("")
+  specialPrice              Boolean             @default(false)
   isGiftcard                Boolean             @default(false)
   metadata                  Json?
   discountable              Boolean             @default(true)
@@ -1190,6 +1193,18 @@ model Reel {
   comments       ReelComment[] @relation("ReelComment_reel")
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @default(now()) @updatedAt
+}
+
+model SpinOffer {
+  id        String   @id @default(cuid())
+  label     String   @default("")
+  code      String   @default("")
+  weight    Int?     @default(1)
+  color     String   @default("#2874f0")
+  sortOrder Int?     @default(0)
+  visible   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
 }
 
 model ReelLike {

@@ -1,11 +1,13 @@
 {%- comment -%}
   The custom fields the shop shows on the storefront (Settings → Custom fields, "Show on the storefront"), as a list:
-  the label is the key ("care_guide" → "Care guide"), booleans read Yes / No, a value that is a link (an uploaded
+  keys starting with _ are the theme's own (rating, tag) and never listed; the label is the key ("care_guide" → "Care guide"), booleans read Yes / No, a value that is a link (an uploaded
   file) becomes one. Fields without a value are not listed; nothing is printed when there is none.
   Use: {% render 'custom-fields', fields: product.custom_fields %}
 {%- endcomment -%}
 {%- capture rows -%}
   {%- for field in fields -%}
+    {%- assign key_start = field[0] | slice: 0, 1 -%}
+    {%- if key_start == '_' %}{% continue %}{% endif -%}
     {%- assign value = field[1] -%}
     {%- capture shown -%}
       {%- if value == true -%}

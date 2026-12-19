@@ -13,3 +13,13 @@ export async function gql<T = any>(query: string, variables?: Record<string, unk
 
 export const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 export const compact = (n: number) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n)
+
+/** Send the buyer to sign in and bring them back here afterwards (the account page returns them: see ReturnAfterLogin) */
+export function signIn() {
+  try {
+    sessionStorage.setItem('fk_return', location.pathname + location.search + location.hash)
+  } catch {
+    /* no storage: they just land on the account page */
+  }
+  location.href = '/account'
+}

@@ -1,0 +1,23 @@
+{%- comment -%} A category icon picked from the words in its name. {% render 'tab-icon', title: link.title %} {%- endcomment -%}
+{%- assign t = title | downcase -%}
+<svg class="fk-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+  {%- if t contains 'for you' -%}<path d="M12 3l2.2 5.600 5.800.5-4.400 3.800 1.400 5.800L12 15.700 7 18.700l1.400-5.800L4 9.100l5.800-.5z"/>
+  {%- elsif t contains 'mobile' or t contains 'phone' -%}<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/>
+  {%- elsif t contains 'electro' or t contains 'laptop' or t contains 'gadget' or t contains 'computer' -%}<rect x="4" y="5" width="16" height="11" rx="1.500"/><path d="M2 19.500h20"/>
+  {%- elsif t contains 'beauty' or t contains 'makeup' or t contains 'care' or t contains 'cosmetic' -%}<rect x="9" y="11" width="6" height="10" rx="1"/><path d="M10 11V7l2-4 2 4v4"/>
+  {%- elsif t contains 'appliance' or t contains 'kitchen' or t contains 'cook' -%}<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13.500" r="4"/><path d="M8 6.500h.01M11 6.500h.01"/>
+  {%- elsif t contains 'home' or t contains 'furniture' or t contains 'decor' or t contains 'living' -%}<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>
+  {%- elsif t contains 'girl' or t contains 'women' or t contains 'woman' or t contains 'ladies' or t contains 'kurti' or t contains 'saree' or t contains 'dress' -%}<path d="M9 3h6l-1 6 4 12H6l4-12z"/><path d="M9 9h6"/>
+  {%- elsif t contains 'kid' or t contains 'baby' or t contains 'toy' -%}<circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/><path d="M10.500 8h.01M13.500 8h.01"/>
+  {%- elsif t contains 'shoe' or t contains 'footwear' or t contains 'sneaker' -%}<path d="M3 16c0-2 1-3 3-3l4-3 3 2c2 .8 6 1 8 3v3H3z"/>
+  {%- elsif t contains 'watch' or t contains 'wearable' -%}<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l.5-3h5l.5 3M9 18l.5 3h5l.5-3M12 10v3l1.500 1"/>
+  {%- elsif t contains 'jewel' or t contains 'ring' or t contains 'accessor' -%}<path d="M7 4h10l3 5-8 11L4 9z"/><path d="M4 9h16M10 4l-2 5 4 11 4-11-2-5"/>
+  {%- elsif t contains 'gift' or t contains 'mug' or t contains 'print' or t contains 'custom' -%}<rect x="3" y="9" width="18" height="12" rx="1.500"/><path d="M12 9v12M3 13h18M12 9C9 9 7 7.500 8 5.500S11.500 5 12 9c.5-4 3-5 4-3.500S15 9 12 9z"/>
+  {%- elsif t contains 'grocer' or t contains 'food' or t contains 'snack' -%}<path d="M3 9h18l-2 11H5z"/><path d="M8 9l3-6M16 9l-3-6"/>
+  {%- elsif t contains 'sport' or t contains 'fitness' or t contains 'gym' -%}<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>
+  {%- elsif t contains 'book' or t contains 'stationery' -%}<path d="M4 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4z"/><path d="M20 4h-6v14h6z"/>
+  {%- elsif t contains 'bag' or t contains 'luggage' or t contains 'travel' -%}<rect x="4" y="8" width="16" height="13" rx="2"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/>
+  {%- elsif t contains 'men' or t contains 'shirt' or t contains 'fashion' or t contains 'cloth' or t contains 'wear' or t contains 'tee' or t contains 'jacket' -%}<path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/>
+  {%- else -%}<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/>
+  {%- endif -%}
+</svg>

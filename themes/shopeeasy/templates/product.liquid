@@ -56,7 +56,13 @@
         {%- if product.vendor != blank %}
           <span class="ks-eyebrow">{{ product.vendor }}</span>
         {%- endif %}
-        <h1 class="mb-3">{{ product.title }}</h1>
+        <div class="d-flex align-items-start gap-2 mb-2">
+          <h1 class="mb-0 flex-grow-1">{{ product.title }}</h1>
+          <button type="button" class="fk-heart fk-heart-inline" data-wish="{{ product.id }}" aria-label="Save to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-9.300-9.300C1.400 7.600 3.600 4.500 6.900 4.500c2 0 3.700 1.100 5.100 3 1.400-1.900 3.100-3 5.100-3 3.300 0 5.500 3.100 4.200 6.700-1.800 4.700-9.300 9.300-9.300 9.300z"/></svg></button>
+        </div>
+        {%- if product.custom_fields._rating_count > 0 %}
+          <p class="mb-3"><a href="#reviews" class="fk-rate-line"><b>{{ product.custom_fields._rating }} ★</b> {{ product.custom_fields._rating_count }} ratings</a></p>
+        {%- endif %}
         <p class="ks-product-price mb-3">
           <span data-price>{{ variant.price | money }}</span>
           <s class="ks-price-was{% unless variant.compare_at_price > variant.price %} d-none{% endunless %}" data-compare-at>
@@ -110,6 +116,11 @@
       </div>
     </div>
   </div>
+</section>
+
+<section class="fk-reviews" id="reviews" data-fk-reviews data-product="{{ product.id }}">
+  <h2>Ratings &amp; reviews</h2>
+  <div data-fk-reviews-body><p class="fk-note">Loading…</p></div>
 </section>
 
 {%- if recommendations.products.size > 0 %}

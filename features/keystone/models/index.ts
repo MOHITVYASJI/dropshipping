@@ -60,6 +60,7 @@ import { ProductReview } from "./ProductReview";
 import { OnlineStore } from "./OnlineStore";
 import { ContentPage } from "./ContentPage";
 import { Reel } from "./Reel";
+import { SpinOffer } from "./SpinOffer";
 import { ReelLike } from "./ReelLike";
 import { ReelComment } from "./ReelComment";
 import { WishlistItem } from "./WishlistItem";
@@ -154,6 +155,7 @@ export const models = {
   OnlineStore,
   ContentPage,
   Reel,
+  SpinOffer,
   ReelLike,
   ReelComment,
   WishlistItem,

@@ -53,6 +53,9 @@ export const Product = list({
       isIndexed: "unique",
     }),
     subtitle: text(),
+    brand: text({ ui: { description: "Shown in bold before the product name on the store, e.g. The Modern Soul" } }),
+    tagLabel: text({ ui: { description: "Small tag on the product picture, e.g. Value 365, Best seller, New" } }),
+    specialPrice: checkbox({ defaultValue: false, ui: { description: "Show the price as a highlighted special-price pill" } }),
     isGiftcard: checkbox(),
     thumbnail: virtual({
       field: graphql.field({
