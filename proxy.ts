@@ -8,9 +8,14 @@ import { isDashboardRoute } from "@/features/dashboard/lib/authFlow";
 const dashboardPath = "/dashboard";
 
 // Main middleware function that handles all routes
+// The sign-in check is a GraphQL call into this same server. Only the dashboard needs it, plus a visitor with a session
+// cookie, plus the very first requests (an empty database sends everyone to the setup page). After that, shop visitors skip it.
+let shopIsSetUp = false;
+
 export async function proxy(request: NextRequest) {
-  // Get authenticated user once
-  const { user, redirectToInit } = await getAuthenticatedUser(request);
+  const needsAuth = !shopIsSetUp || request.nextUrl.pathname.startsWith(dashboardPath) || (request.headers.get("cookie") ?? "").includes("keystonejs-session");
+  const { user, redirectToInit } = needsAuth ? await getAuthenticatedUser(request) : { user: null, redirectToInit: false };
+  if (needsAuth && !redirectToInit && !shopIsSetUp) shopIsSetUp = true;
 
   // If redirectToInit is true (no users exist) and user is on storefront, redirect to dashboard init
   if (redirectToInit && !isDashboardRoute(request.nextUrl.pathname, "init")) {
