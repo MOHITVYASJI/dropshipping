@@ -10,6 +10,7 @@ if (form) {
   const q = <T extends HTMLElement = HTMLElement>(s: string) => form.querySelector<T>(s)
   const mainImage = q<HTMLImageElement>('[data-main-image]')
   const addButton = q<HTMLButtonElement>('[data-add-to-cart]')!
+  const buyButton = q<HTMLButtonElement>('[data-buy-now]')
   const optionButtons = [...form.querySelectorAll<HTMLButtonElement>('[data-option]')]
   const selection: Record<string, string> = {}
   for (const b of optionButtons)
@@ -42,8 +43,10 @@ if (form) {
         ? tr('js.product.add_to_cart')
         : tr('js.product.sold_out')
     addButton.disabled = !variant?.availableForSale
+    if (buyButton) buyButton.disabled = addButton.disabled
     if (!variant) return
     addButton.dataset.addToCart = variant.id
+    if (buyButton) buyButton.dataset.buyNow = variant.id
     q('[data-price]')!.textContent = formatMoney(variant.price)
     const compareAt =
       variant.compareAtPrice && variant.compareAtPrice.amountMinor > variant.price.amountMinor
@@ -52,6 +55,12 @@ if (form) {
     const compareAtEl = q('[data-compare-at]')!
     compareAtEl.textContent = compareAt ?? ''
     compareAtEl.classList.toggle('d-none', !compareAt)
+    const offEl = q('[data-off]')
+    if (offEl) {
+      const pct = compareAt ? Math.round(((variant.compareAtPrice!.amountMinor - variant.price.amountMinor) / variant.compareAtPrice!.amountMinor) * 100) : 0
+      offEl.textContent = pct ? `${pct}% off` : ''
+      offEl.classList.toggle('d-none', !pct)
+    }
     q('[data-spec="sku"]')!.textContent = variant.sku ?? ''
     q('[data-spec-row="sku"]')!.hidden = !variant.sku
     if (variant.image) showImage(new URL(variant.image.url, location.href).href)

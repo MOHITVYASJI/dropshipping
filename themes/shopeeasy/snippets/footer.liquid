@@ -1,19 +1,53 @@
-{%- comment -%} The footer. Links come from Online store → Navigation ("footer"). {%- endcomment -%}
+{%- comment -%}
+  The default footer: about + social, shop links, policies (Online store → Navigation → "footer"), contact (Theme settings →
+  Footer) and a copyright bar. Used while the Footer section has no blocks.
+{%- endcomment -%}
 {%- assign footer_text = settings.footer_text | strip -%}
 {%- if footer_text == blank -%}
-  {%- capture footer_text %}© {{ 'now' | date: '%Y' }} {{ shop.name }}{% endcapture -%}
+  {%- capture footer_text %}© {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.{% endcapture -%}
 {%- endif -%}
 {%- assign menu = linklists['footer'] -%}
-<footer class="ks-footer mt-auto">
-  <div class="container ks-footer-inner">
-    <span>{{ footer_text }}</span>
-    {%- render 'social-links', class: 'ks-footer-social', link_class: 'ks-footer-social-link' %}
-    {%- if menu and menu.links.size > 0 %}
-      <ul class="ks-footer-links">
-        {%- for link in menu.links %}
-          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
-        {%- endfor %}
+<footer class="fk-footer">
+  <div class="fk-wrap fk-foot-grid">
+    <div class="fk-foot-col fk-foot-about">
+      <a class="fk-foot-logo" href="/">{{ shop.name }}</a>
+      {%- if settings.footer_about != blank %}<p>{{ settings.footer_about }}</p>{% endif %}
+      {%- render 'social-links', class: 'fk-foot-social', link_class: 'fk-foot-social-link' %}
+    </div>
+    <div class="fk-foot-col">
+      <h2>Shop</h2>
+      <ul>
+        <li><a href="/products">All products</a></li>
+        <li><a href="/categories">Categories</a></li>
+        <li><a href="/play">Play</a></li>
+        <li><a href="/wishlist">Wishlist</a></li>
+        <li><a href="{{ routes.account_url | default: '/account' }}">My account</a></li>
       </ul>
+    </div>
+    {%- if menu and menu.links.size > 0 %}
+      <div class="fk-foot-col">
+        <h2>Policies</h2>
+        <ul>
+          {%- for link in menu.links %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+        </ul>
+      </div>
     {%- endif %}
+    <div class="fk-foot-col fk-foot-contact">
+      <h2>Contact us</h2>
+      <ul>
+        {%- assign phones = settings.store_phone | append: '|' | append: settings.store_phone2 | split: '|' -%}
+        {%- for phone in phones %}
+          {%- if phone != blank %}<li><a href="https://wa.me/{{ phone | remove: ' ' | remove: '+' | remove: '-' }}" rel="noopener" target="_blank">WhatsApp {{ phone }}</a></li>{% endif %}
+        {%- endfor %}
+        {%- if settings.store_email != blank %}<li><a href="mailto:{{ settings.store_email }}">{{ settings.store_email }}</a></li>{% endif %}
+        {%- if settings.store_address != blank %}<li class="fk-foot-addr">{{ settings.store_address }}</li>{% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="fk-foot-bar">
+    <div class="fk-wrap">
+      <span>{{ footer_text }}</span>
+      <span class="fk-foot-pills"><i>Cash on Delivery</i><i>Safe checkout</i></span>
+    </div>
   </div>
 </footer>

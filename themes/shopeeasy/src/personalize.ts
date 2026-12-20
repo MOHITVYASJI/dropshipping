@@ -35,11 +35,13 @@ export async function fetchCards(query: string): Promise<Card[]> {
 // Same markup as snippets/product-card.liquid
 export const cardHtml = (p: Card) => `
 <article class="fk-card">
-  <a href="/products/${encodeURIComponent(p.handle)}" class="fk-card-media">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ''}${p.badge ? `<span class="fk-tag">${esc(p.badge)}</span>` : ''}${p.ratingCount ? `<span class="fk-rate">${p.rating} <i>★</i> <small>(${p.ratingCount})</small></span>` : ''}</a>
+  <a href="/products/${encodeURIComponent(p.handle)}" class="fk-card-media">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ''}${p.badge ? `<span class="fk-tag">${esc(p.badge)}</span>` : ''}</a>
   <button type="button" class="fk-heart" data-wish="${esc(p.id)}" aria-label="Save to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-9.300-9.300C1.400 7.600 3.600 4.500 6.900 4.500c2 0 3.700 1.100 5.100 3 1.400-1.900 3.100-3 5.100-3 3.300 0 5.500 3.100 4.200 6.700-1.800 4.700-9.300 9.300-9.300 9.300z"/></svg></button>
   <a href="/products/${encodeURIComponent(p.handle)}" class="fk-card-body">
-    <h3 class="fk-card-title">${p.brand ? `<b>${esc(p.brand)}</b> ` : ''}${esc(p.title)}</h3>
-    <p class="fk-price">${p.was ? `<s>${esc(p.was)}</s>` : ''}<b${p.special ? ' class="fk-special"' : ''}>${esc(p.price)}</b>${p.was ? `<span class="fk-off">${p.off}% off</span>` : ''}</p>
+    ${p.brand ? `<span class="fk-brand">${esc(p.brand)}</span>` : ''}
+    <h3 class="fk-card-title">${esc(p.title)}</h3>
+    ${p.ratingCount ? `<span class="fk-rate"><b>${p.rating} <i>★</i></b><small>(${p.ratingCount})</small></span>` : ''}
+    <p class="fk-price"><b${p.special ? ' class="fk-special"' : ''}>${esc(p.price)}</b>${p.was ? `<s>${esc(p.was)}</s><span class="fk-off">${p.off}% off</span>` : ''}</p>
   </a>
 </article>`
 

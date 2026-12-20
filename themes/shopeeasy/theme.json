@@ -308,6 +308,78 @@
       "info": "Defaults to © year and the shop name"
     },
     {
+      "id": "store_phone",
+      "label": "Phone / WhatsApp 1",
+      "group": "Footer",
+      "type": "text",
+      "default": "+91 89895 49544",
+      "info": "Shown in the footer and on the product page. Empty: hidden"
+    },
+    {
+      "id": "store_phone2",
+      "label": "Phone / WhatsApp 2",
+      "group": "Footer",
+      "type": "text",
+      "default": "+91 83493 47763"
+    },
+    {
+      "id": "store_email",
+      "label": "Support email",
+      "group": "Footer",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "store_address",
+      "label": "Address",
+      "group": "Footer",
+      "type": "text",
+      "default": "Indore, Madhya Pradesh, India"
+    },
+    {
+      "id": "footer_about",
+      "label": "About text",
+      "group": "Footer",
+      "type": "textarea",
+      "default": "Printed T-shirts, mugs, gifts and trending products from small businesses, delivered across India."
+    },
+    {
+      "id": "show_assurance",
+      "label": "Show delivery, COD and returns notes on the product page",
+      "group": "Product page",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "assure_delivery",
+      "label": "Delivery note",
+      "group": "Product page",
+      "type": "text",
+      "default": "Delivery across India"
+    },
+    {
+      "id": "assure_cod",
+      "label": "Cash on delivery note",
+      "group": "Product page",
+      "type": "text",
+      "default": "Cash on Delivery available"
+    },
+    {
+      "id": "assure_returns",
+      "label": "Returns note",
+      "group": "Product page",
+      "type": "text",
+      "default": "Easy returns as per our returns policy"
+    },
+    {
+      "id": "seller_name",
+      "label": "Seller name",
+      "group": "Product page",
+      "type": "text",
+      "default": "",
+      "info": "Empty: the shop name"
+    },
+    {
       "id": "instagram_url",
       "label": "Instagram",
       "group": "Social links",
@@ -409,6 +481,13 @@
               "id": "image",
               "label": "Image",
               "type": "image"
+            },
+            {
+              "id": "color",
+              "label": "Background color",
+              "type": "color",
+              "default": "#2874f0",
+              "info": "Used when the slide has no image"
             },
             {
               "id": "heading",
@@ -1196,12 +1275,101 @@
           "default": 8
         }
       ]
+    },
+    "trust-strip": {
+      "name": "Trust strip",
+      "max_blocks": 6,
+      "settings": [],
+      "blocks": {
+        "item": {
+          "name": "Point",
+          "settings": [
+            {
+              "id": "icon",
+              "label": "Icon",
+              "type": "select",
+              "options": [
+                {
+                  "value": "truck",
+                  "label": "Delivery"
+                },
+                {
+                  "value": "cod",
+                  "label": "Cash on delivery"
+                },
+                {
+                  "value": "return",
+                  "label": "Returns"
+                },
+                {
+                  "value": "shield",
+                  "label": "Secure"
+                },
+                {
+                  "value": "gift",
+                  "label": "Gift"
+                },
+                {
+                  "value": "star",
+                  "label": "Quality"
+                }
+              ],
+              "default": "truck"
+            },
+            {
+              "id": "title",
+              "label": "Title",
+              "type": "text",
+              "default": "Delivery across India"
+            },
+            {
+              "id": "text",
+              "label": "Text",
+              "type": "text",
+              "default": ""
+            }
+          ]
+        }
+      }
+    },
+    "product-row": {
+      "name": "Product row",
+      "limit": 4,
+      "settings": [
+        {
+          "id": "heading",
+          "label": "Heading",
+          "type": "text",
+          "default": "Best of Shopeeasy"
+        },
+        {
+          "id": "collection",
+          "label": "Collection",
+          "type": "collection",
+          "info": "Empty: the newest products"
+        },
+        {
+          "id": "limit",
+          "label": "Products shown",
+          "type": "range",
+          "min": 4,
+          "max": 16,
+          "step": 1,
+          "default": 10
+        }
+      ]
     }
   },
   "pages": {
     "home": {
       "name": "Home page",
       "sections": [
+        {
+          "id": "links",
+          "type": "quick-links",
+          "settings": {},
+          "blocks": []
+        },
         {
           "id": "hero",
           "type": "hero-carousel",
@@ -1213,33 +1381,79 @@
               "id": "slide-1",
               "type": "slide",
               "settings": {
-                "image": "/shopnex/assets/shopeeasy/hero-1.jpg",
-                "heading": "Welcome to our store",
+                "image": "",
+                "heading": "Printed T-shirts and mugs",
                 "button_label": "Shop now",
                 "button_link": "/products",
-                "text": ""
+                "text": "Custom prints, made for you",
+                "color": "#2874f0"
               }
             },
             {
               "id": "slide-2",
               "type": "slide",
               "settings": {
-                "image": "/shopnex/assets/shopeeasy/hero-2.jpg",
-                "button_link": "",
-                "heading": "",
-                "text": "",
-                "button_label": ""
+                "image": "",
+                "button_link": "/products",
+                "heading": "Gifts for every occasion",
+                "text": "Surprise someone today",
+                "button_label": "Shop now",
+                "color": "#c2185b"
               }
             },
             {
               "id": "slide-3",
               "type": "slide",
               "settings": {
-                "image": "/shopnex/assets/shopeeasy/hero-3.jpg",
-                "button_link": "",
-                "heading": "",
-                "text": "",
-                "button_label": ""
+                "image": "",
+                "button_link": "/products",
+                "heading": "Trending picks, small prices",
+                "text": "Products from small businesses",
+                "button_label": "Shop now",
+                "color": "#0f8a5f"
+              }
+            }
+          ]
+        },
+        {
+          "id": "trust",
+          "type": "trust-strip",
+          "settings": {},
+          "blocks": [
+            {
+              "id": "t1",
+              "type": "item",
+              "settings": {
+                "icon": "cod",
+                "title": "Cash on Delivery",
+                "text": "Pay when it arrives"
+              }
+            },
+            {
+              "id": "t2",
+              "type": "item",
+              "settings": {
+                "icon": "return",
+                "title": "Easy returns",
+                "text": "As per our policy"
+              }
+            },
+            {
+              "id": "t3",
+              "type": "item",
+              "settings": {
+                "icon": "shield",
+                "title": "Safe checkout",
+                "text": "Your data stays protected"
+              }
+            },
+            {
+              "id": "t4",
+              "type": "item",
+              "settings": {
+                "icon": "truck",
+                "title": "Delivery across India",
+                "text": "To your doorstep"
               }
             }
           ]
@@ -1251,6 +1465,14 @@
           "blocks": []
         },
         {
+          "id": "best",
+          "type": "product-row",
+          "settings": {
+            "heading": "Best of Shopeeasy"
+          },
+          "blocks": []
+        },
+        {
           "id": "suggested",
           "type": "suggested-products",
           "settings": {},
@@ -1259,12 +1481,6 @@
         {
           "id": "promos",
           "type": "promo-tiles",
-          "settings": {},
-          "blocks": []
-        },
-        {
-          "id": "links",
-          "type": "quick-links",
           "settings": {},
           "blocks": []
         },

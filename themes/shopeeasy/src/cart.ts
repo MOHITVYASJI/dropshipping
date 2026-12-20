@@ -111,6 +111,20 @@ document.addEventListener('click', async (e) => {
     return
   }
 
+  const buy = t.closest<HTMLButtonElement>('[data-buy-now]')
+  if (buy && !buy.disabled) {
+    buy.disabled = true
+    try {
+      await addToCart(buy.dataset.buyNow!)
+      const url = $cart.get()?.checkoutUrl
+      if (url) return void (location.href = url)
+    } catch (error) {
+      reportCartError(error)
+    }
+    buy.disabled = false
+    return
+  }
+
   const qty = t.closest<HTMLElement>('[data-line-qty]')
   if (qty) {
     const id = qty.dataset.lineQty!

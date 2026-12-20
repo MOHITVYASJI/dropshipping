@@ -8,20 +8,19 @@
   {%- endif -%}
 {%- endif -%}
 {%- assign description = collection.description | strip_html | strip -%}
-<section class="ks-section ks-py-md border-bottom ks-bg-light">
-  <div class="container">
-    <nav aria-label="{{ 'general.breadcrumb' | t }}" class="small mb-2">
-      <a href="/">{{ 'general.home' | t }}</a> <span class="text-body-secondary">/</span>
-      {% if search.performed %}{{ heading }}{% elsif collection.handle == 'all' %}{{ 'collection.all_products' | t }}{% else %}{{ collection.title }}{% endif %}
+<section class="fk-listhead">
+  <div class="fk-wrap">
+    <nav aria-label="{{ 'general.breadcrumb' | t }}" class="fk-crumbs">
+      <a href="/">{{ 'general.home' | t }}</a><i>›</i><span>{% if search.performed %}{{ heading }}{% elsif collection.handle == 'all' %}{{ 'collection.all_products' | t }}{% else %}{{ collection.title }}{% endif %}</span>
     </nav>
-    <h1 class="mb-0">{% if search.performed %}{{ heading }}{% elsif collection.handle == 'all' %}{{ 'collection.all_products' | t }}{% else %}{{ collection.title }}{% endif %}</h1>
+    <h1>{% if search.performed %}{{ heading }}{% elsif collection.handle == 'all' %}{{ 'collection.all_products' | t }}{% else %}{{ collection.title }}{% endif %}</h1>
     {%- if description != blank %}
-      <p class="lead mt-2 mb-0 ks-narrow-left">{{ description }}</p>
+      <p>{{ description }}</p>
     {%- endif %}
   </div>
 </section>
-<section class="ks-section ks-py-md">
-  <div class="container">
+<section class="fk-list">
+  <div>
     {% render 'filters', collection: collection, search: search %}
     <div class="ks-toolbar">
       <span class="text-body-secondary">{{ collection.products.size }} {{ collection.products.size | pluralize: 'product', 'products' }}</span>
@@ -46,7 +45,7 @@
         {%- if collection.clear_filters_url %}<a href="{{ collection.clear_filters_url }}" class="btn btn-primary">{{ 'collection.clear_filters' | t }}</a>{% elsif collection.handle != 'all' %}<a href="/products" class="btn btn-primary">{{ 'collection.see_all_products' | t }}</a>{% endif %}
       </div>
     {%- else %}
-      <div class="ks-grid" style="--ks-columns: 4">
+      <div class="ks-grid" style="--ks-columns: 5">
         {%- for product in collection.products %}
           {% render 'product-card', product: product %}
         {%- endfor %}

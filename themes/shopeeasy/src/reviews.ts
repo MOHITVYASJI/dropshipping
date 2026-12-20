@@ -7,21 +7,23 @@ const box = document.querySelector<HTMLElement>('[data-fk-reviews]')
 if (box) {
   const body = box.querySelector<HTMLElement>('[data-fk-reviews-body]')!
   const product = box.dataset.product!
-  const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n)
 
   async function load() {
     const [{ productReviews, count }, state] = await Promise.all([
       gql(
-        `query($p:ID!){productReviews(where:{product:{id:{equals:$p}},status:{equals:approved}},orderBy:[{createdAt:desc}],take:20){id rating title comment authorName}
+        `query($p:ID!){productReviews(where:{product:{id:{equals:$p}},status:{equals:approved}},orderBy:[{createdAt:desc}],take:200){id rating title comment authorName}
           count: productReviewsCount(where:{product:{id:{equals:$p}},status:{equals:approved}})}`,
         { p: product },
       ).then((d) => ({ productReviews: d.productReviews as any[], count: d.count as number })),
       getState(),
     ])
+    // shortcut: the histogram and average use the newest 200 approved reviews, enough until a product has more
     const avg = productReviews.length ? productReviews.reduce((n, r) => n + r.rating, 0) / productReviews.length : 0
+    const per = [5, 4, 3, 2, 1].map((s) => productReviews.filter((r) => r.rating === s).length)
+    const shown = productReviews.slice(0, 20)
     body.innerHTML = `
-      ${count ? `<div class="fk-reviews-sum"><b>${avg.toFixed(1)} ★</b><span>${count} rating${count > 1 ? 's' : ''}</span></div>` : '<p class="fk-note">No reviews yet. Be the first to rate this product.</p>'}
-      ${productReviews.map((r) => `<div class="fk-review"><span class="fk-stars">${stars(r.rating)}</span> <b>${esc(r.title)}</b>${r.comment ? `<p>${esc(r.comment)}</p>` : ''}<small>${esc(r.authorName)}</small></div>`).join('')}
+      ${count ? `<div class="fk-reviews-sum"><div class="fk-avg"><strong>${avg.toFixed(1)} ★</strong><span>${count} rating${count > 1 ? 's' : ''}</span></div><div class="fk-hist">${per.map((n, i) => `<div><span>${5 - i} ★</span><i><u style="width:${Math.round((n / productReviews.length) * 100)}%"></u></i><small>${n}</small></div>`).join('')}</div></div>` : '<p class="fk-note">No reviews yet. Be the first to rate this product.</p>'}
+      ${shown.map((r) => `<div class="fk-review"><span class="fk-rv-badge">${r.rating} ★</span> <b>${esc(r.title)}</b>${r.comment ? `<p>${esc(r.comment)}</p>` : ''}<small>${esc(r.authorName)}</small></div>`).join('')}
       ${
         state.signedIn
           ? `<form class="fk-review-form" data-form>

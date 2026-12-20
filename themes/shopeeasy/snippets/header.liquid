@@ -1,36 +1,43 @@
 {%- comment -%}
-  Mobile-first marketplace header: back button (inside pages), logo, spin-wheel offers, wishlist, a search bar and a
-  scrolling row of category tabs with icons (Online store → Navigation, "main-menu"). Wide screens also get the cart
-  here (phones have it in the bottom bar) and Play / Categories in the tab row.
+  Marketplace header. Phones: back button, logo, spin-wheel offers, wishlist, then the search bar and a scrolling row of
+  category tabs. Wide screens: one row (logo, wide search, account, wishlist, cart) and a white category strip below.
+  Tabs come from Online store → Navigation ("main-menu").
 {%- endcomment -%}
 {%- assign menu = linklists['main-menu'] -%}
 <header class="fk-header">
-  <div class="fk-wrap">
-    <div class="fk-top">
+  <div class="fk-main">
+    <div class="fk-wrap fk-top">
       {%- unless request.path == '/' %}
-        <button type="button" class="fk-icon fk-back" data-back aria-label="Go back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="fk-icon fk-back" data-back aria-label="Go back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       {%- endunless %}
       <a class="fk-logo" href="/">
         {%- if settings.logo != blank -%}
           <img src="{{ settings.logo }}" alt="{{ shop.name }}" style="height: {{ settings.logo_width | divided_by: 4.5 | at_least: 26 }}px">
         {%- else -%}
-          {{ shop.name }}
+          <span class="fk-logo-mark" aria-hidden="true">{{ shop.name | slice: 0, 1 }}</span><span class="fk-logo-name">{{ shop.name }}</span>
         {%- endif -%}
       </a>
-      <button type="button" class="fk-icon fk-wheel" data-spin-open aria-label="Spin and win offers" hidden>
-        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><g class="fk-wheel-spin"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.200"/><circle cx="12" cy="12" r="2.200" fill="currentColor"/></g></svg>
-      </button>
-      <a class="fk-icon" href="/wishlist" aria-label="Wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-9.300-9.300C1.400 7.600 3.600 4.500 6.900 4.500c2 0 3.700 1.100 5.100 3 1.400-1.900 3.100-3 5.100-3 3.300 0 5.500 3.100 4.200 6.700-1.800 4.700-9.300 9.300-9.300 9.300z"/></svg></a>
-      <button type="button" class="fk-icon fk-cart-desk" data-cart-open aria-label="{{ 'general.open_cart' | t }}">
-        {% render 'icon-cart' %}
-        <span class="fk-badge" data-cart-count hidden>0</span>
-      </button>
+      <form class="fk-search" action="/search" role="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" name="q" placeholder="Search for products, brands and more" aria-label="{{ 'general.search' | t }}" autocomplete="off">
+        <button type="submit" class="fk-search-go" aria-label="{{ 'general.search' | t }}">Search</button>
+      </form>
+      <div class="fk-actions">
+        <button type="button" class="fk-icon fk-wheel" data-spin-open aria-label="Spin and win offers" hidden>
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><g class="fk-wheel-spin"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></g></svg>
+          <span class="fk-lbl">Offers</span>
+        </button>
+        <a class="fk-icon fk-account" href="{{ routes.account_url | default: '/account' }}" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="fk-lbl">Account</span></a>
+        <a class="fk-icon" href="/wishlist" aria-label="Wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.7 1.1 5.1 3 1.4-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg><span class="fk-lbl">Wishlist</span></a>
+        <button type="button" class="fk-icon fk-cart-desk" data-cart-open aria-label="{{ 'general.open_cart' | t }}">
+          {% render 'icon-cart' %}<span class="fk-lbl">Cart</span>
+          <span class="fk-badge" data-cart-count hidden>0</span>
+        </button>
+      </div>
     </div>
-    <form class="fk-search" action="/search" role="search">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>
-      <input type="search" name="q" placeholder="{{ 'general.search' | t }}" aria-label="{{ 'general.search' | t }}" autocomplete="off">
-    </form>
-    <nav class="fk-tabs" aria-label="{{ 'general.main_navigation' | t }}">
+  </div>
+  <nav class="fk-tabs-bar" aria-label="{{ 'general.main_navigation' | t }}">
+    <div class="fk-wrap fk-tabs">
       <a href="/" class="fk-tab{% if request.path == '/' %} active{% endif %}">{% render 'tab-icon', title: 'for you' %}<span>For You</span></a>
       {%- if menu and menu.links.size > 0 -%}
         {%- for link in menu.links %}
@@ -41,7 +48,7 @@
         <a href="/products" class="fk-tab{% if request.path == '/products' %} active{% endif %}">{% render 'tab-icon', title: 'all' %}<span>{{ 'general.shop' | t }}</span></a>
       {%- endif %}
       <a href="/play" class="fk-tab fk-desk{% if request.path == '/play' %} active{% endif %}"><svg class="fk-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Play</span></a>
-      <a href="/categories" class="fk-tab fk-desk{% if request.path == '/categories' %} active{% endif %}"><svg class="fk-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><rect x="14" y="14" width="7" height="7" rx="1.500"/></svg><span>Categories</span></a>
-    </nav>
-  </div>
+      <a href="/categories" class="fk-tab fk-desk{% if request.path == '/categories' %} active{% endif %}"><svg class="fk-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Categories</span></a>
+    </div>
+  </nav>
 </header>

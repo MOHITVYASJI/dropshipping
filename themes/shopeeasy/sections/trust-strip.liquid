@@ -1,0 +1,13 @@
+{%- comment -%} A row of reassurance points (delivery, COD, returns…): one block each {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <section class="fk-trust">
+    <div class="fk-wrap fk-trust-row">
+      {%- for block in section.blocks %}
+        <div class="fk-trust-item" {{ block.shopify_attributes }}>
+          {% render 'trust-icon', icon: block.settings.icon %}
+          <span><b>{{ block.settings.title }}</b>{% if block.settings.text != blank %}<small>{{ block.settings.text }}</small>{% endif %}</span>
+        </div>
+      {%- endfor %}
+    </div>
+  </section>
+{%- endif -%}

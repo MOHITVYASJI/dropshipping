@@ -32,6 +32,7 @@
       {%- for slide in slides %}
         {% render 'hero-slide',
           image: slide.settings.image,
+          color: slide.settings.color,
           heading: slide.settings.heading,
           text: slide.settings.text,
           label: slide.settings.button_label,

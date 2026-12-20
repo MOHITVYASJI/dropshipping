@@ -1,0 +1,11 @@
+{%- comment -%} A heading and one scrolling row of product cards, from one collection (or the newest) {%- endcomment -%}
+{%- assign source = section.settings.collection | default: collections.all -%}
+{%- assign products = source.products | slice: 0, section.settings.limit -%}
+{%- if products.size > 0 -%}
+  <section class="fk-block">
+    <div class="fk-block-head"><h2 class="fk-h">{{ section.settings.heading }}</h2><a class="fk-more" href="{{ source.url }}">View all</a></div>
+    <div class="fk-hscroll fk-row">
+      {%- for product in products %}{% render 'product-card', product: product %}{% endfor %}
+    </div>
+  </section>
+{%- endif -%}

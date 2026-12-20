@@ -11,112 +11,102 @@
 {%- assign main_image = variant.image -%}
 {%- unless main_image -%}{%- assign main_image = images.first -%}{%- endunless -%}
 {%- assign excerpt = product.description | strip_html | strip -%}
-<section class="ks-section ks-py-md">
-  <div class="container">
-    <nav aria-label="{{ 'general.breadcrumb' | t }}" class="small mb-4">
-      <a href="/">{{ 'general.home' | t }}</a> <span class="text-body-secondary">/</span>
-      {%- assign crumb = product.collections.first %}
-      {%- if crumb %}
-        <a href="{{ crumb.url }}">{{ crumb.title }}</a>
-      {%- else %}
-        <a href="/products">{{ 'general.shop' | t }}</a>
+{%- assign off = 0 -%}
+{%- if variant.compare_at_price > variant.price -%}
+  {%- assign off = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price | round -%}
+{%- endif -%}
+<div class="fk-wrap fk-pdp-wrap">
+  <nav aria-label="{{ 'general.breadcrumb' | t }}" class="fk-crumbs">
+    <a href="/">{{ 'general.home' | t }}</a><i>›</i>
+    {%- assign crumb = product.collections.first %}
+    {%- if crumb %}<a href="{{ crumb.url }}">{{ crumb.title }}</a>{% else %}<a href="/products">{{ 'general.shop' | t }}</a>{% endif %}<i>›</i><span>{{ product.title }}</span>
+  </nav>
+
+  <div class="fk-pdp" data-product-form>
+    <script type="application/json" data-product-json>
+      {{ product | json | raw }}
+    </script>
+
+    <div class="fk-gallery">
+      {%- if images.size > 1 %}
+        <div class="fk-thumbs">
+          {%- for image in images %}
+            <button type="button" class="ks-thumb{% if image.src == main_image.src %} active{% endif %}" data-thumb="{{ image | image_url }}" aria-label="Show {{ image.alt | default: 'image' }}"><img src="{{ image | image_url }}" alt="" loading="lazy"></button>
+          {%- endfor %}
+        </div>
       {%- endif %}
-      <span class="text-body-secondary">/</span>
-      {{ product.title }}
-    </nav>
-
-    <div class="ks-product" data-product-form>
-      <script type="application/json" data-product-json>
-        {{ product | json | raw }}
-      </script>
-
-      <div class="ks-gallery">
-        <div class="ks-gallery-main">
-          {%- if main_image %}
-            <img data-main-image src="{{ main_image | image_url }}" alt="{{ main_image.alt | default: product.title }}">
-          {%- endif %}
-        </div>
-        {%- if images.size > 1 %}
-          <div class="ks-gallery-thumbs">
-            {%- for image in images %}
-              <button
-                type="button"
-                class="ks-thumb{% if image.src == main_image.src %} active{% endif %}"
-                data-thumb="{{ image | image_url }}"
-                aria-label="Show {{ image.alt | default: 'image' }}"
-              >
-                <img src="{{ image | image_url }}" alt="" loading="lazy">
-              </button>
-            {%- endfor %}
-          </div>
-        {%- endif %}
-      </div>
-
-      <div class="ks-product-info">
-        {%- if product.vendor != blank %}
-          <span class="ks-eyebrow">{{ product.vendor }}</span>
-        {%- endif %}
-        <div class="d-flex align-items-start gap-2 mb-2">
-          <h1 class="mb-0 flex-grow-1">{{ product.title }}</h1>
-          <button type="button" class="fk-heart fk-heart-inline" data-wish="{{ product.id }}" aria-label="Save to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-9.300-9.300C1.400 7.600 3.600 4.500 6.900 4.500c2 0 3.700 1.100 5.100 3 1.400-1.900 3.100-3 5.100-3 3.300 0 5.500 3.100 4.200 6.700-1.800 4.700-9.300 9.300-9.300 9.300z"/></svg></button>
-        </div>
-        {%- if product.custom_fields._rating_count > 0 %}
-          <p class="mb-3"><a href="#reviews" class="fk-rate-line"><b>{{ product.custom_fields._rating }} ★</b> {{ product.custom_fields._rating_count }} ratings</a></p>
-        {%- endif %}
-        <p class="ks-product-price mb-3">
-          <span data-price>{{ variant.price | money }}</span>
-          <s class="ks-price-was{% unless variant.compare_at_price > variant.price %} d-none{% endunless %}" data-compare-at>
-            {%- if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif -%}
-          </s>
-        </p>
-
-        {%- for option in product.options_with_values %}
-          <fieldset class="ks-option">
-            <legend class="ks-option-name">{{ option.name }}</legend>
-            <div class="ks-option-values">
-              {%- for value in option.values %}
-                <button
-                  type="button"
-                  class="btn btn-outline-secondary btn-sm ks-option-value"
-                  data-option="{{ option.name }}"
-                  data-value="{{ value.name }}"
-                  aria-pressed="{{ value.selected }}"
-                  {% unless value.available %}data-unavailable{% endunless %}
-                >
-                  {{- value.name -}}
-                </button>
-              {%- endfor %}
-            </div>
-          </fieldset>
-        {%- endfor %}
-
-        <button
-          type="button"
-          class="btn btn-primary btn-lg w-100 my-3"
-          data-add-to-cart="{{ variant.id }}"
-          {% unless variant.available %}disabled{% endunless %}
-        >
-          <span data-add-label>{% if variant.available %}{{ 'product.add_to_cart' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</span>
-        </button>
-
-        <ul class="ks-specs list-unstyled small text-body-secondary">
-          <li data-spec-row="sku"{% if variant.sku == blank %} hidden{% endif %}>{{ 'product.sku' | t }} <span data-spec="sku">{{ variant.sku }}</span></li>
-          {%- if product.type != blank %}<li>{{ 'product.type_colon' | t }} {{ product.type }}</li>{% endif %}
-        </ul>
-
-        {%- if product.description != blank %}
-          <div class="ks-rte mt-4">{{ product.description }}</div>
-        {%- endif %}
-        {%- render 'custom-fields', fields: product.custom_fields -%}
-        {%- if product.tags.size > 0 %}
-          <div class="d-flex flex-wrap gap-2 mt-4">
-            {%- for tag in product.tags %}<span class="badge text-bg-light border">{{ tag }}</span>{% endfor %}
-          </div>
-        {%- endif %}
+      <div class="fk-gallery-main">
+        {%- if main_image %}<img data-main-image src="{{ main_image | image_url }}" alt="{{ main_image.alt | default: product.title }}">{% endif %}
+        {%- if product.custom_fields._badge != blank %}<span class="fk-tag">{{ product.custom_fields._badge }}</span>{% endif %}
+        <button type="button" class="fk-heart" data-wish="{{ product.id }}" aria-label="Save to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.7 1.1 5.1 3 1.4-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg></button>
       </div>
     </div>
+
+    <div class="fk-info">
+      {%- if product.vendor != blank %}<a class="fk-brand-link" href="/search?q={{ product.vendor | url_encode }}">{{ product.vendor }}</a>{% endif %}
+      <h1 class="fk-title">{{ product.title }}</h1>
+      {%- if product.custom_fields._rating_count > 0 %}
+        <a href="#reviews" class="fk-rate-line"><b>{{ product.custom_fields._rating }} ★</b><span>{{ product.custom_fields._rating_count }} {{ product.custom_fields._rating_count | pluralize: 'rating', 'ratings' }}</span></a>
+      {%- endif %}
+      <div class="fk-pricebox">
+        <span class="fk-now" data-price>{{ variant.price | money }}</span>
+        <s class="ks-price-was{% unless variant.compare_at_price > variant.price %} d-none{% endunless %}" data-compare-at>
+          {%- if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif -%}
+        </s>
+        <span class="fk-off{% if off == 0 %} d-none{% endif %}" data-off>{% if off > 0 %}{{ off }}% off{% endif %}</span>
+      </div>
+      <p class="fk-taxnote">Inclusive of all taxes</p>
+
+      {%- for option in product.options_with_values %}
+        <fieldset class="ks-option">
+          <legend class="ks-option-name">{{ option.name }}</legend>
+          <div class="ks-option-values">
+            {%- for value in option.values %}
+              <button type="button" class="ks-option-value" data-option="{{ option.name }}" data-value="{{ value.name }}" aria-pressed="{{ value.selected }}" {% unless value.available %}data-unavailable{% endunless %}>{{ value.name }}</button>
+            {%- endfor %}
+          </div>
+        </fieldset>
+      {%- endfor %}
+
+      <div class="fk-cta">
+        <button type="button" class="fk-btn fk-btn-cart" data-add-to-cart="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+          <span data-add-label>{% if variant.available %}{{ 'product.add_to_cart' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</span>
+        </button>
+        <button type="button" class="fk-btn fk-btn-buy" data-buy-now="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Buy now
+        </button>
+      </div>
+
+      {%- if settings.show_assurance %}
+        <ul class="fk-assure">
+          {%- if settings.assure_delivery != blank %}<li>{% render 'trust-icon', icon: 'truck' %}<span>{{ settings.assure_delivery }}</span></li>{% endif %}
+          {%- if settings.assure_cod != blank %}<li>{% render 'trust-icon', icon: 'cod' %}<span>{{ settings.assure_cod }}</span></li>{% endif %}
+          {%- if settings.assure_returns != blank %}<li>{% render 'trust-icon', icon: 'return' %}<span><a href="/policies/returns">{{ settings.assure_returns }}</a></span></li>{% endif %}
+          <li>{% render 'trust-icon', icon: 'shield' %}<span>Safe and secure checkout</span></li>
+        </ul>
+        <p class="fk-seller">Sold by <b>{{ settings.seller_name | default: shop.name }}</b></p>
+      {%- endif %}
+
+      <ul class="ks-specs list-unstyled small text-body-secondary mt-3">
+        <li data-spec-row="sku"{% if variant.sku == blank %} hidden{% endif %}>{{ 'product.sku' | t }} <span data-spec="sku">{{ variant.sku }}</span></li>
+        {%- if product.type != blank %}<li>{{ 'product.type_colon' | t }} {{ product.type }}</li>{% endif %}
+      </ul>
+    </div>
   </div>
-</section>
+
+  {%- capture extra_fields %}{% render 'custom-fields', fields: product.custom_fields %}{% endcapture -%}
+  {%- if product.description != blank or extra_fields != blank %}
+    <section class="fk-panel">
+      <h2>Product details</h2>
+      {%- if product.description != blank %}<div class="ks-rte">{{ product.description }}</div>{% endif %}
+      {{ extra_fields | raw }}
+      {%- if product.tags.size > 0 %}
+        <div class="fk-taglist">{%- for tag in product.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+      {%- endif %}
+    </section>
+  {%- endif %}
+</div>
 
 <section class="fk-reviews" id="reviews" data-fk-reviews data-product="{{ product.id }}">
   <h2>Ratings &amp; reviews</h2>
@@ -124,14 +114,10 @@
 </section>
 
 {%- if recommendations.products.size > 0 %}
-  <section class="ks-section ks-py-md ks-bg-light">
-    <div class="container">
-      {% render 'section-header', heading: 'You may also like' %}
-      <div class="ks-grid" style="--ks-columns: 4">
-        {%- for p in recommendations.products %}
-          {% render 'product-card', product: p %}
-        {%- endfor %}
-      </div>
+  <section class="fk-block">
+    <div class="fk-block-head"><h2 class="fk-h">You may also like</h2></div>
+    <div class="fk-hscroll fk-row">
+      {%- for p in recommendations.products %}{% render 'product-card', product: p %}{% endfor %}
     </div>
   </section>
 {%- endif %}

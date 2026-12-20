@@ -1,22 +1,23 @@
 {%- comment -%}
-  A product tile: image with the admin's tag and the rating pill, heart (wishlist), brand + title, price. A special-price
-  product shows its price in a coloured pill. Keep the markup in step with cardHtml() in src/personalize.ts.
+  A product tile: image with the admin's tag, heart (wishlist), brand + title, rating pill, price with the saving.
+  A special-price product shows its price in a coloured pill. Keep the markup in step with cardHtml() in src/personalize.ts.
   {% render 'product-card', product: product %}
 {%- endcomment -%}
 <article class="fk-card">
   <a href="{{ product.url }}" class="fk-card-media">
     {%- if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.featured_image.alt | default: product.title }}" loading="lazy">{% endif %}
     {%- if product.custom_fields._badge != blank %}<span class="fk-tag">{{ product.custom_fields._badge }}</span>{% endif %}
-    {%- if product.custom_fields._rating_count > 0 %}<span class="fk-rate">{{ product.custom_fields._rating }} <i>★</i> <small>({{ product.custom_fields._rating_count }})</small></span>{% endif %}
   </a>
-  <button type="button" class="fk-heart" data-wish="{{ product.id }}" aria-label="Save to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-9.300-9.300C1.400 7.600 3.600 4.500 6.900 4.500c2 0 3.700 1.100 5.100 3 1.400-1.900 3.100-3 5.100-3 3.300 0 5.500 3.100 4.200 6.700-1.800 4.700-9.300 9.300-9.300 9.300z"/></svg></button>
+  <button type="button" class="fk-heart" data-wish="{{ product.id }}" aria-label="Save to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.7 1.1 5.1 3 1.4-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg></button>
   <a href="{{ product.url }}" class="fk-card-body">
-    <h3 class="fk-card-title">{% if product.vendor != blank %}<b>{{ product.vendor }}</b> {% endif %}{{ product.title }}</h3>
+    {%- if product.vendor != blank %}<span class="fk-brand">{{ product.vendor }}</span>{% endif %}
+    <h3 class="fk-card-title">{{ product.title }}</h3>
+    {%- if product.custom_fields._rating_count > 0 %}<span class="fk-rate"><b>{{ product.custom_fields._rating }} <i>★</i></b><small>({{ product.custom_fields._rating_count }})</small></span>{% endif %}
     <p class="fk-price">
-      {%- if product.compare_at_price_max > product.price_min %}<s>{{ product.compare_at_price_max | money }}</s>{% endif %}
       <b{% if product.custom_fields._special_price %} class="fk-special"{% endif %}>{% if product.price_varies %}{{ 'product.from' | t }} {% endif %}{{ product.price_min | money }}</b>
       {%- if product.compare_at_price_max > product.price_min %}
-        <span class="fk-off">{{ product.compare_at_price_max | minus: product.price_min | times: 100 | divided_by: product.compare_at_price_max }}% off</span>
+        <s>{{ product.compare_at_price_max | money }}</s>
+        <span class="fk-off">{{ product.compare_at_price_max | minus: product.price_min | times: 100 | divided_by: product.compare_at_price_max | round }}% off</span>
       {%- endif %}
     </p>
     {%- if product.available == false %}<p class="fk-soldout">{{ 'product.sold_out' | t }}</p>{% endif %}
