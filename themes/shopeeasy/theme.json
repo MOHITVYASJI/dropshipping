@@ -161,6 +161,146 @@
       "default": false
     },
     {
+      "id": "color_header",
+      "label": "Header color",
+      "group": "Header",
+      "type": "color",
+      "default": "#2874f0",
+      "info": "The bar at the top with the search box and tabs"
+    },
+    {
+      "id": "color_header_text",
+      "label": "Header text and icons",
+      "group": "Header",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "id": "show_header_tabs",
+      "label": "Show category tabs under the search",
+      "group": "Header",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "show_spin_wheel",
+      "label": "Show the offers wheel",
+      "group": "Header",
+      "type": "checkbox",
+      "default": true,
+      "info": "Appears only when you have Spin offers"
+    },
+    {
+      "id": "show_bottom_nav",
+      "label": "Show the bottom bar on mobile",
+      "group": "Header",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "card_radius",
+      "label": "Product card corners",
+      "group": "Product cards",
+      "type": "range",
+      "min": 0,
+      "max": 1.5,
+      "step": 0.25,
+      "default": 0.625,
+      "unit": "rem"
+    },
+    {
+      "id": "card_shadow",
+      "label": "Product card shadow",
+      "group": "Product cards",
+      "type": "select",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        },
+        {
+          "value": "strong",
+          "label": "Strong"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "id": "card_show_rating",
+      "label": "Show rating on cards",
+      "group": "Product cards",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "card_show_brand",
+      "label": "Show brand name on cards",
+      "group": "Product cards",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "card_show_tag",
+      "label": "Show tag (like Value 365) on cards",
+      "group": "Product cards",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "color_tag_start",
+      "label": "Tag and special price: from",
+      "group": "Product cards",
+      "type": "color",
+      "default": "#c2185b"
+    },
+    {
+      "id": "color_tag_end",
+      "label": "Tag and special price: to",
+      "group": "Product cards",
+      "type": "color",
+      "default": "#e65100"
+    },
+    {
+      "id": "color_buy_start",
+      "label": "Buy now button: from",
+      "group": "Buttons",
+      "type": "color",
+      "default": "#ff9f00"
+    },
+    {
+      "id": "color_buy_end",
+      "label": "Buy now button: to",
+      "group": "Buttons",
+      "type": "color",
+      "default": "#fb641b"
+    },
+    {
+      "id": "button_radius",
+      "label": "Button corners",
+      "group": "Buttons",
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.25,
+      "default": 0.75,
+      "unit": "rem"
+    },
+    {
+      "id": "font_scale",
+      "label": "Text size",
+      "group": "Typography",
+      "type": "range",
+      "min": 85,
+      "max": 120,
+      "step": 5,
+      "default": 100,
+      "unit": "%"
+    },
+    {
       "id": "footer_text",
       "label": "Footer text",
       "group": "Footer",

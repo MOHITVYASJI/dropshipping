@@ -3,6 +3,20 @@
 type Field = { id: string; label: string; info?: string; type: string; options?: { value: string; label: string }[]; min?: number; max?: number; step?: number; unit?: string; default?: any; language?: string; placeholder?: string; show_if?: string; group?: string };
 export type Collections = { handle: string; title: string }[];
 
+/** Saves the file as a product image (the media library) and returns a link that never expires */
+async function uploadImage(file: File): Promise<string> {
+  if (file.size > 5 * 1024 * 1024) throw new Error("Pick an image under 5 MB");
+  const form = new FormData();
+  form.append("operations", JSON.stringify({ query: "mutation($f: Upload!){ createProductImage(data:{ altText: \"Store image\", image:{ upload: $f } }){ id } }", variables: { f: null } }));
+  form.append("map", JSON.stringify({ "0": ["variables.f"] }));
+  form.append("0", file);
+  const res = await fetch("/api/graphql", { method: "POST", body: form, credentials: "same-origin", headers: { "apollo-require-preflight": "true" } });
+  const json = await res.json().catch(() => ({}));
+  const id = json?.data?.createProductImage?.id;
+  if (!id) throw new Error(json?.errors?.[0]?.message ?? "Upload failed");
+  return `/api/theme/media/${id}`;
+}
+
 const box = "w-full rounded-md border bg-background px-2 py-1.5 text-sm";
 
 export function SettingField({ field, value, onChange, collections }: { field: Field; value: any; onChange: (v: any) => void; collections: Collections }) {
@@ -47,7 +61,25 @@ export function SettingField({ field, value, onChange, collections }: { field: F
         </select>
       );
       break;
-    default: // text, url, image (shortcut: image is a URL box; upload the file under Files first and paste its link)
+    case "image":
+      control = (
+        <div>
+          {v && <img src={v} alt="" className="mb-1 h-16 rounded border object-contain" />}
+          <div className="flex gap-2">
+            <input className={box} placeholder="Paste a link or upload" value={v} onChange={(e) => onChange(e.target.value)} />
+            <label className="cursor-pointer whitespace-nowrap rounded-md border px-2 py-1.5 text-sm hover:bg-muted">
+              Upload
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" className="hidden" onChange={async (e) => {
+                const file = e.target.files?.[0]; e.target.value = "";
+                if (!file) return;
+                try { onChange(await uploadImage(file)); } catch (err) { alert((err as Error).message); }
+              }} />
+            </label>
+          </div>
+        </div>
+      );
+      break;
+    default: // text, url
       control = <input className={box} placeholder={field.placeholder} value={v} onChange={(e) => onChange(e.target.value)} />;
   }
   return (

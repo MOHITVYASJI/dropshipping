@@ -19,6 +19,19 @@
   --bs-body-bg:{{ settings.color_body_bg }};
   --bs-body-color:{{ settings.color_body_color }};
   --bs-border-radius:{{ settings.border_radius }}rem;
+  --ks-accent:{{ settings.color_accent }};
+  --ks-header:{{ settings.color_header }};
+  --ks-header-text:{{ settings.color_header_text }};
+  --ks-buy1:{{ settings.color_buy_start }};
+  --ks-buy2:{{ settings.color_buy_end }};
+  --ks-tag1:{{ settings.color_tag_start }};
+  --ks-tag2:{{ settings.color_tag_end }};
+  --ks-card-radius:{{ settings.card_radius }}rem;
+  --ks-btn-radius:{{ settings.button_radius }}rem;
+  {%- case settings.card_shadow -%}
+    {%- when 'soft' -%}--ks-card-shadow:0 2px 10px rgba(0,0,0,.08);
+    {%- when 'strong' -%}--ks-card-shadow:0 6px 20px rgba(0,0,0,.18);
+  {%- endcase -%}
   {%- if settings.font_headings != 'system' -%}
     --ks-font-headings:'{{ settings.font_headings }}', system-ui, sans-serif;
   {%- endif -%}
@@ -64,7 +77,7 @@
     {{ 'vendor-bootstrap.min.css' | asset_url | stylesheet_tag }}
     {{ 'shopnex.css' | asset_url | stylesheet_tag }}
     {{ 'fk.css' | asset_url | stylesheet_tag }}
-    <style>:root{ {{- theme_style -}} }</style>
+    <style>:root{ {{- theme_style -}} }html{font-size:{{ settings.font_scale }}%}</style>
     {%- if settings.custom_css != blank %}
     {%- comment %} Code settings are output as is (only staff can edit them); `</style` can't end the tag early {% endcomment %}
     <style>{{ settings.custom_css | replace: '</style', '<\/style' | raw }}</style>
@@ -72,7 +85,7 @@
     {{ content_for_header }}
     {{ settings.head_html }}
   </head>
-  <body class="ks-page-{{ request.page_type }}">
+  <body class="ks-page-{{ request.page_type }}{% unless settings.card_show_rating %} fk-hide-rating{% endunless %}{% unless settings.card_show_brand %} fk-hide-brand{% endunless %}{% unless settings.card_show_tag %} fk-hide-tag{% endunless %}{% unless settings.show_bottom_nav %} fk-no-bottom{% endunless %}{% unless settings.show_spin_wheel %} fk-no-wheel{% endunless %}{% unless settings.show_header_tabs %} fk-no-tabs{% endunless %}">
     <a class="visually-hidden-focusable" href="#main">{{ 'general.skip_to_content' | t }}</a>
     {% section 'announcement-bar' %}
     {% render 'header' %}
