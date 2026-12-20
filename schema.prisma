@@ -1207,6 +1207,39 @@ model SpinOffer {
   updatedAt DateTime @default(now()) @updatedAt
 }
 
+model Automation {
+  id            String          @id @default(cuid())
+  name          String          @default("")
+  enabled       Boolean         @default(false)
+  trigger       String          @default("")
+  triggerConfig Json?
+  conditions    Json?
+  actions       Json?
+  delayMinutes  Int?            @default(0)
+  cursor        DateTime?
+  runCount      Int?            @default(0)
+  lastRunAt     DateTime?
+  runs          AutomationRun[] @relation("AutomationRun_automation")
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @default(now()) @updatedAt
+}
+
+model AutomationRun {
+  id           String      @id @default(cuid())
+  automation   Automation? @relation("AutomationRun_automation", fields: [automationId], references: [id])
+  automationId String?     @map("automation")
+  dedupe       String      @unique @default("")
+  entityId     String      @default("")
+  runAt        DateTime    @default(now())
+  status       String      @default("pending")
+  detail       String      @default("")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @default(now()) @updatedAt
+
+  @@index([automationId])
+  @@index([status])
+}
+
 model ReelLike {
   id        String   @id @default(cuid())
   reel      Reel?    @relation("ReelLike_reel", fields: [reelId], references: [id])

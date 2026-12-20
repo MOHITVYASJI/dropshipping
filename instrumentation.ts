@@ -5,6 +5,15 @@ const INTERVAL_MS = 15 * 60_000
 export async function register() {
   if (process.env.NEXT_RUNTIME !== 'nodejs' || process.env.NODE_ENV !== 'production') return
   warmUp()
+  // Automations (Dashboard → Automations): once a minute, ask our own tick route to look for events and run due actions.
+  // A request instead of an import: this file is also bundled for the edge runtime, which cannot load the database code.
+  const automations = globalThis as unknown as { automationLoop?: boolean }
+  if (!automations.automationLoop && process.env.PORT && process.env.SESSION_SECRET) {
+    automations.automationLoop = true
+    const automationPass = () =>
+      fetch(`http://127.0.0.1:${process.env.PORT}/api/automations/tick`, { headers: { 'x-automation-loop': process.env.SESSION_SECRET! }, signal: AbortSignal.timeout(55_000) }).catch(() => {})
+    setInterval(() => { void automationPass() }, 60_000).unref?.()
+  }
   if (!process.env.SMTP_HOST || !process.env.SMTP_FROM) return
   const globalState = globalThis as unknown as { abandonedCartLoop?: boolean }
   if (globalState.abandonedCartLoop) return
@@ -56,3 +65,4 @@ function warmUp() {
   }
   setTimeout(() => { void attempt(12) }, 3_000).unref?.()
 }
+

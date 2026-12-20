@@ -1,0 +1,31 @@
+// Ready-made automations: "Use" fills the builder, nothing is saved until the owner presses Save.
+export type Draft = { name: string; trigger: string; triggerConfig: Record<string, any>; conditions: { field: string; op: string; value: string }[]; actions: any[]; delayMinutes: number };
+
+export const TEMPLATES: { title: string; note: string; rule: Draft }[] = [
+  { title: "New order → Telegram alert", note: "Instant message to you for every order", rule: { name: "New order alert", trigger: "order.placed", triggerConfig: {}, conditions: [], delayMinutes: 0,
+    actions: [{ type: "telegram", text: "New order #{{order.number}} — {{order.total}}\n{{order.items}}\n{{customer.name}}, {{customer.city}} {{customer.phone}}\n{{order.payment}}" }] } },
+  { title: "COD order → confirm on WhatsApp", note: "A tap-to-send link reaches you for each cash-on-delivery order", rule: { name: "Confirm COD orders on WhatsApp", trigger: "order.placed", triggerConfig: {}, delayMinutes: 0,
+    conditions: [{ field: "order.payment", op: "contains", value: "Cash" }],
+    actions: [{ type: "whatsapp", to: "customer", text: "Hi {{customer.firstName}}, thanks for ordering from {{store.name}}! Your order #{{order.number}} ({{order.total}}) is on cash on delivery. Please reply YES to confirm." }] } },
+  { title: "Order shipped → WhatsApp update", note: "Tell the customer it is on the way", rule: { name: "Shipped update", trigger: "order.shipped", triggerConfig: {}, conditions: [], delayMinutes: 0,
+    actions: [{ type: "whatsapp", to: "customer", text: "Hi {{customer.firstName}}, your order #{{order.number}} from {{store.name}} has been shipped. It should reach you soon!" }] } },
+  { title: "5 days after shipping → ask for a review", note: "Emails the customer a review request", rule: { name: "Review request", trigger: "order.shipped", triggerConfig: {}, conditions: [], delayMinutes: 5 * 1440,
+    actions: [{ type: "email", to: "customer", subject: "How was your order from {{store.name}}?", body: "Hi {{customer.firstName}},\n\nYour order #{{order.number}} should have reached you. Please rate the products on {{store.url}} — it helps other shoppers a lot.\n\nThank you!" }] } },
+  { title: "Big order → alert", note: "Only orders of ₹2,000 or more", rule: { name: "Big order", trigger: "order.placed", triggerConfig: {}, delayMinutes: 0,
+    conditions: [{ field: "order.totalNumber", op: "gte", value: "2000" }],
+    actions: [{ type: "telegram", text: "Big order #{{order.number}}: {{order.total}} from {{customer.name}}" }] } },
+  { title: "Abandoned cart → email", note: "After 10 hours. The built-in reminder does this too, use one of them", rule: { name: "Abandoned cart email", trigger: "cart.abandoned", triggerConfig: { hours: 10 }, conditions: [], delayMinutes: 0,
+    actions: [{ type: "email", to: "customer", subject: "You left something in your cart", body: "{{cart.items}}\n\nPick up where you left off: {{cart.resumeUrl}}" }] } },
+  { title: "Low stock → Telegram", note: "When a variant has 5 or fewer left", rule: { name: "Low stock alert", trigger: "stock.low", triggerConfig: { threshold: 5 }, conditions: [], delayMinutes: 0,
+    actions: [{ type: "telegram", text: "Low stock: {{product.title}} ({{variant.title}}) has {{variant.quantity}} left" }] } },
+  { title: "Out of stock → hide product", note: "Hides it from the store at 0 and tells you", rule: { name: "Hide sold-out products", trigger: "stock.low", triggerConfig: { threshold: 0 }, conditions: [], delayMinutes: 0,
+    actions: [{ type: "product_hide" }, { type: "telegram", text: "{{product.title}} sold out and was hidden" }] } },
+  { title: "Good review → auto-approve", note: "4★ and 5★ reviews go live by themselves", rule: { name: "Auto-approve good reviews", trigger: "review.submitted", triggerConfig: {}, delayMinutes: 0,
+    conditions: [{ field: "review.rating", op: "gte", value: "4" }], actions: [{ type: "review_approve" }] } },
+  { title: "Bad review → alert me", note: "3★ or less: you see it first", rule: { name: "Low rating alert", trigger: "review.submitted", triggerConfig: {}, delayMinutes: 0,
+    conditions: [{ field: "review.rating", op: "lte", value: "3" }], actions: [{ type: "telegram", text: "{{review.rating}}★ review on {{product.title}}: {{review.comment}}" }] } },
+  { title: "New signup → WhatsApp welcome", note: "Say hello and share an offer", rule: { name: "Welcome message", trigger: "customer.signup", triggerConfig: {}, conditions: [], delayMinutes: 0,
+    actions: [{ type: "whatsapp", to: "customer", text: "Welcome to {{store.name}}, {{customer.firstName}}! Visit {{store.url}} and spin the wheel for a discount." }] } },
+  { title: "Every order → Google Sheet or Zapier", note: "Sends the order to any web address (webhook)", rule: { name: "Send orders to a webhook", trigger: "order.placed", triggerConfig: {}, conditions: [], delayMinutes: 0,
+    actions: [{ type: "webhook", url: "https://" }] } },
+];

@@ -61,6 +61,8 @@ import { OnlineStore } from "./OnlineStore";
 import { ContentPage } from "./ContentPage";
 import { Reel } from "./Reel";
 import { SpinOffer } from "./SpinOffer";
+import { Automation } from "./Automation";
+import { AutomationRun } from "./AutomationRun";
 import { ReelLike } from "./ReelLike";
 import { ReelComment } from "./ReelComment";
 import { WishlistItem } from "./WishlistItem";
@@ -156,6 +158,8 @@ export const models = {
   ContentPage,
   Reel,
   SpinOffer,
+  Automation,
+  AutomationRun,
   ReelLike,
   ReelComment,
   WishlistItem,

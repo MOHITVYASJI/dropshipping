@@ -7190,6 +7190,194 @@ input SpinOfferCreateInput {
   updatedAt: DateTime
 }
 
+type Automation {
+  id: ID!
+  name: String
+  enabled: Boolean
+  trigger: String
+  triggerConfig: JSON
+  conditions: JSON
+  actions: JSON
+  delayMinutes: Int
+  cursor: DateTime
+  runCount: Int
+  lastRunAt: DateTime
+  runs(where: AutomationRunWhereInput! = {}, orderBy: [AutomationRunOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: AutomationRunWhereUniqueInput): [AutomationRun!]
+  runsCount(where: AutomationRunWhereInput! = {}): Int
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input AutomationWhereUniqueInput {
+  id: ID
+}
+
+input AutomationWhereInput {
+  AND: [AutomationWhereInput!]
+  OR: [AutomationWhereInput!]
+  NOT: [AutomationWhereInput!]
+  id: IDFilter
+  name: StringFilter
+  enabled: BooleanFilter
+  trigger: StringFilter
+  delayMinutes: IntNullableFilter
+  cursor: DateTimeNullableFilter
+  runCount: IntNullableFilter
+  lastRunAt: DateTimeNullableFilter
+  runs: AutomationRunManyRelationFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input AutomationRunManyRelationFilter {
+  every: AutomationRunWhereInput
+  some: AutomationRunWhereInput
+  none: AutomationRunWhereInput
+}
+
+input AutomationOrderByInput {
+  id: OrderDirection
+  name: OrderDirection
+  enabled: OrderDirection
+  trigger: OrderDirection
+  delayMinutes: OrderDirection
+  cursor: OrderDirection
+  runCount: OrderDirection
+  lastRunAt: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input AutomationUpdateInput {
+  name: String
+  enabled: Boolean
+  trigger: String
+  triggerConfig: JSON
+  conditions: JSON
+  actions: JSON
+  delayMinutes: Int
+  cursor: DateTime
+  runCount: Int
+  lastRunAt: DateTime
+  runs: AutomationRunRelateToManyForUpdateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input AutomationRunRelateToManyForUpdateInput {
+  disconnect: [AutomationRunWhereUniqueInput!]
+  set: [AutomationRunWhereUniqueInput!]
+  create: [AutomationRunCreateInput!]
+  connect: [AutomationRunWhereUniqueInput!]
+}
+
+input AutomationUpdateArgs {
+  where: AutomationWhereUniqueInput!
+  data: AutomationUpdateInput!
+}
+
+input AutomationCreateInput {
+  name: String
+  enabled: Boolean
+  trigger: String
+  triggerConfig: JSON
+  conditions: JSON
+  actions: JSON
+  delayMinutes: Int
+  cursor: DateTime
+  runCount: Int
+  lastRunAt: DateTime
+  runs: AutomationRunRelateToManyForCreateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input AutomationRunRelateToManyForCreateInput {
+  create: [AutomationRunCreateInput!]
+  connect: [AutomationRunWhereUniqueInput!]
+}
+
+type AutomationRun {
+  id: ID!
+  automation: Automation
+  dedupe: String
+  entityId: String
+  runAt: DateTime
+  status: String
+  detail: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input AutomationRunWhereUniqueInput {
+  id: ID
+  dedupe: String
+}
+
+input AutomationRunWhereInput {
+  AND: [AutomationRunWhereInput!]
+  OR: [AutomationRunWhereInput!]
+  NOT: [AutomationRunWhereInput!]
+  id: IDFilter
+  automation: AutomationWhereInput
+  dedupe: StringFilter
+  entityId: StringFilter
+  runAt: DateTimeFilter
+  status: StringFilter
+  detail: StringFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input AutomationRunOrderByInput {
+  id: OrderDirection
+  dedupe: OrderDirection
+  entityId: OrderDirection
+  runAt: OrderDirection
+  status: OrderDirection
+  detail: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input AutomationRunUpdateInput {
+  automation: AutomationRelateToOneForUpdateInput
+  dedupe: String
+  entityId: String
+  runAt: DateTime
+  status: String
+  detail: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input AutomationRelateToOneForUpdateInput {
+  create: AutomationCreateInput
+  connect: AutomationWhereUniqueInput
+  disconnect: Boolean
+}
+
+input AutomationRunUpdateArgs {
+  where: AutomationRunWhereUniqueInput!
+  data: AutomationRunUpdateInput!
+}
+
+input AutomationRunCreateInput {
+  automation: AutomationRelateToOneForCreateInput
+  dedupe: String
+  entityId: String
+  runAt: DateTime
+  status: String
+  detail: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input AutomationRelateToOneForCreateInput {
+  create: AutomationCreateInput
+  connect: AutomationWhereUniqueInput
+}
+
 type ReelLike {
   id: ID!
   reel: Reel
@@ -10786,6 +10974,18 @@ type Mutation {
   updateSpinOffers(data: [SpinOfferUpdateArgs!]!): [SpinOffer]
   deleteSpinOffer(where: SpinOfferWhereUniqueInput!): SpinOffer
   deleteSpinOffers(where: [SpinOfferWhereUniqueInput!]!): [SpinOffer]
+  createAutomation(data: AutomationCreateInput!): Automation
+  createAutomations(data: [AutomationCreateInput!]!): [Automation]
+  updateAutomation(where: AutomationWhereUniqueInput!, data: AutomationUpdateInput!): Automation
+  updateAutomations(data: [AutomationUpdateArgs!]!): [Automation]
+  deleteAutomation(where: AutomationWhereUniqueInput!): Automation
+  deleteAutomations(where: [AutomationWhereUniqueInput!]!): [Automation]
+  createAutomationRun(data: AutomationRunCreateInput!): AutomationRun
+  createAutomationRuns(data: [AutomationRunCreateInput!]!): [AutomationRun]
+  updateAutomationRun(where: AutomationRunWhereUniqueInput!, data: AutomationRunUpdateInput!): AutomationRun
+  updateAutomationRuns(data: [AutomationRunUpdateArgs!]!): [AutomationRun]
+  deleteAutomationRun(where: AutomationRunWhereUniqueInput!): AutomationRun
+  deleteAutomationRuns(where: [AutomationRunWhereUniqueInput!]!): [AutomationRun]
   createReelLike(data: ReelLikeCreateInput!): ReelLike
   createReelLikes(data: [ReelLikeCreateInput!]!): [ReelLike]
   updateReelLike(where: ReelLikeWhereUniqueInput!, data: ReelLikeUpdateInput!): ReelLike
@@ -11245,6 +11445,12 @@ type Query {
   spinOffer(where: SpinOfferWhereUniqueInput!): SpinOffer
   spinOffers(where: SpinOfferWhereInput! = {}, orderBy: [SpinOfferOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: SpinOfferWhereUniqueInput): [SpinOffer!]
   spinOffersCount(where: SpinOfferWhereInput! = {}): Int
+  automation(where: AutomationWhereUniqueInput!): Automation
+  automations(where: AutomationWhereInput! = {}, orderBy: [AutomationOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: AutomationWhereUniqueInput): [Automation!]
+  automationsCount(where: AutomationWhereInput! = {}): Int
+  automationRun(where: AutomationRunWhereUniqueInput!): AutomationRun
+  automationRuns(where: AutomationRunWhereInput! = {}, orderBy: [AutomationRunOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: AutomationRunWhereUniqueInput): [AutomationRun!]
+  automationRunsCount(where: AutomationRunWhereInput! = {}): Int
   reelLike(where: ReelLikeWhereUniqueInput!): ReelLike
   reelLikes(where: ReelLikeWhereInput! = {}, orderBy: [ReelLikeOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelLikeWhereUniqueInput): [ReelLike!]
   reelLikesCount(where: ReelLikeWhereInput! = {}): Int

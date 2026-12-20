@@ -26,7 +26,8 @@ import {
   Key,
   Receipt,
   FileText,
-  Palette
+  Palette,
+  Zap
 } from 'lucide-react';
 
 export interface PlatformNavItem {
@@ -94,6 +95,14 @@ export const platformNavItems: PlatformNavItem[] = [
     color: 'purple',
     description: 'Customize the storefront theme, menus and code, then publish.',
     icon: Palette,
+    group: 'standalone'
+  },
+  {
+    title: 'Automations',
+    href: '/platform/automations',
+    color: 'amber',
+    description: 'Set up "when this happens, do that" rules: alerts, WhatsApp, email, stock and reviews.',
+    icon: Zap,
     group: 'standalone'
   },
   {
