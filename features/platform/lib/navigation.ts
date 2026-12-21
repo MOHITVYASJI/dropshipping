@@ -90,6 +90,14 @@ export const platformNavItems: PlatformNavItem[] = [
     group: 'standalone'
   },
   {
+    title: 'Trends',
+    href: '/platform/trends',
+    color: 'indigo',
+    description: 'Trending search phrases in India and product ideas you do not sell yet.',
+    icon: BarChart3,
+    group: 'standalone'
+  },
+  {
     title: 'Markets',
     href: '/platform/markets',
     color: 'blue',

@@ -372,6 +372,14 @@
       "default": "Easy returns as per our returns policy"
     },
     {
+      "id": "google_verification",
+      "label": "Google Search Console code",
+      "group": "Footer",
+      "type": "text",
+      "default": "",
+      "info": "Only the code from the Google verification tag (content=...), so Google can show your site's search numbers"
+    },
+    {
       "id": "seller_name",
       "label": "Seller name",
       "group": "Product page",

@@ -56,6 +56,9 @@
     {%- if page_description != blank %}
     <meta name="description" content="{{ page_description }}">
     {%- endif %}
+    {%- if settings.google_verification != blank %}
+    <meta name="google-site-verification" content="{{ settings.google_verification | escape }}">
+    {%- endif %}
     <meta property="og:site_name" content="{{ shop.name }}">
     <meta property="og:title" content="{{ title }}">
     {%- if page_description != blank %}

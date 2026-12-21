@@ -46,6 +46,10 @@ function productData(product: Product, canonical: string, origin: string) {
     description: product.description || undefined,
     image: product.images.length ? product.images.map((i) => new URL(i.url, origin).href) : undefined,
     brand: product.vendor ? { '@type': 'Brand', name: product.vendor } : undefined,
+    // Stars in search results: only from real, approved reviews (the card's `_rating` fields)
+    aggregateRating: product.customFields?._rating_count
+      ? { '@type': 'AggregateRating', ratingValue: product.customFields._rating, reviewCount: product.customFields._rating_count }
+      : undefined,
     sku: product.variants.length === 1 ? (product.variants[0]!.sku ?? undefined) : undefined,
     offers: product.variants.map((v) => ({
       '@type': 'Offer',
@@ -124,6 +128,7 @@ export function seoTags(
     // Google's site name in search results
     tags.push(
       jsonLd({ '@context': 'https://schema.org', '@type': 'WebSite', name: shop.name, url: `${publicOrigin(url)}/` }),
+      jsonLd({ '@context': 'https://schema.org', '@type': 'Organization', name: shop.name, url: `${publicOrigin(url)}/` }),
     )
   }
   return tags.filter((t): t is string => !!t)
