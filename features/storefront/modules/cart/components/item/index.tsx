@@ -54,7 +54,7 @@ const Item = ({ item, region, type = "full" }: CartItemProps) => {
 
   const quantityControls = (
     <>
-      <div className="flex gap-2 items-center w-28">
+      <div className="flex gap-2 items-center w-32">
         <CartItemSelect
           value={item.quantity}
           onChange={(e) => changeQuantity(parseInt(e.target.value))}

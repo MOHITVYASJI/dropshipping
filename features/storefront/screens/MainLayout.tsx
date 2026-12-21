@@ -1,12 +1,11 @@
 import Footer from "@/features/storefront/modules/layout/templates/footer"
-import Nav from "@/features/storefront/modules/layout/templates/nav"
+import ShopHeader from "@/features/storefront/modules/layout/templates/shop-header"
 import OpenfrontCTA from "@/features/storefront/modules/layout/components/openfront-cta"
 import FloatingOutsideCart from "@/features/storefront/modules/layout/components/openfront-cta/floating"
 import { Metadata } from "next"
 import InteractiveLink from "@/features/storefront/modules/common/components/interactive-link"
 import StorefrontServer from "./StorefrontServer"
 import StoreTheme from "@/features/storefront/modules/layout/components/store-theme"
-import AnnouncementBar from "@/features/storefront/modules/layout/components/announcement-bar"
 import WhatsAppButton from "@/features/storefront/modules/layout/components/whatsapp-button"
 
 export async function MainLayout({ children }: { children: React.ReactNode }) {
@@ -20,9 +19,8 @@ export async function MainLayout({ children }: { children: React.ReactNode }) {
       prefetchCategories={true}
     >
       <StoreTheme />
-      <AnnouncementBar />
-      <Nav />
-      {children}
+      <ShopHeader />
+      <div className="min-h-[70vh] bg-[#f1f3f6]" style={{ "--primary": "var(--ks-header, #2874f0)" } as React.CSSProperties}>{children}</div>
       <Footer />
       <FloatingOutsideCart>
         <WhatsAppButton />

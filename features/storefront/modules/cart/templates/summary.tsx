@@ -44,7 +44,7 @@ const Summary = ({ cart }: SummaryProps) => {
   return (
     <div className="flex flex-col gap-y-4">
       {/* Replace Heading with h2 and Tailwind classes */}
-      <h2 className="text-3xl leading-tight font-medium">Summary</h2>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-500">Price details</h2>
       {/* Add null check and type assertion for DiscountCode */}
       {cart && <DiscountCode cart={cart} />}
       <Divider />
@@ -55,11 +55,12 @@ const Summary = ({ cart }: SummaryProps) => {
         href={`/checkout?step=${cart?.checkoutStep ?? 'address'}`} // Default to 'address' step if null/missing
         data-testid="checkout-button"
       >
-        <Button className="w-full h-10">
+        <Button className="h-12 w-full !bg-none !bg-[#fb641b] text-base font-semibold text-white shadow-none hover:!bg-[#e85a15]">
           <LinkStatus />
-          Go to checkout
+          Place order
         </Button>
       </LocalizedClientLink>
+      <p className="text-center text-xs text-neutral-500">Cash on delivery and online payment available. Easy returns.</p>
     </div>
   )
 }

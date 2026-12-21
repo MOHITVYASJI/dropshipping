@@ -15,7 +15,7 @@ const ItemsTemplate = ({
   return (
     <div>
       <div className="pb-3 flex items-center">
-        <h1 className="text-[2rem] leading-[2.75rem] font-medium">Cart</h1>
+        <h1 className="text-lg font-semibold">My Cart ({items?.length ?? 0})</h1>
       </div>
       <Table>
         <TableHeader className="border-t-0">

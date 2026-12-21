@@ -1,64 +1,24 @@
 import React from "react"
 
-import UnderlineLink from "@/features/storefront/modules/common/components/interactive-link"
-
 import AccountNav from "../components/account-nav"
-// Removed HttpTypes import
 
-// Define inline type based on GraphQL User schema
-type CustomerInfoForLayout = {
-  id: string;
-  firstName?: string | null;
-  lastName?: string | null;
-  // Add other fields if needed by AccountNav or children
-};
+type CustomerInfoForLayout = { id: string; firstName?: string | null; lastName?: string | null }
 
-interface AccountLayoutProps {
-  customer: CustomerInfoForLayout | null;
-  children: React.ReactNode;
-}
-
-const AccountLayout: React.FC<AccountLayoutProps> = ({
-  customer,
-  children,
-}) => {
-  // If there's no customer, we're in the login/register view
-  const isAuthView = !customer;
-
-  return (
-    <div className="flex-1 sm:py-12" data-testid="account-page">
-      <div className="flex-1 w-full px-6 h-full max-w-5xl mx-auto bg-background flex flex-col">
-        {isAuthView ? (
-          // Login/Register view - centered layout
-          <div className="flex-1 flex items-center justify-center py-12">
-            {children}
-          </div>
-        ) : (
-          // Dashboard view - grid layout with nav
-          <div className="grid grid-cols-1 sm:grid-cols-[240px_1fr] py-12">
-            <div>
-              <AccountNav customer={customer} />
-            </div>
-            <div className="flex-1">{children}</div>
-          </div>
-        )}
-        <div className="flex flex-col sm:flex-row items-end justify-between lg:border-t py-12 gap-8">
-          <div>
-            <h3 className="text-2xl leading-[36px] font-semibold mb-4">Got questions?</h3>
-            <span className="text-sm leading-6 font-normal">
-              You can find frequently asked questions and answers on our
-              customer service page.
-            </span>
-          </div>
-          <div>
-            <UnderlineLink href="/customer-service">
-              Customer Service
-            </UnderlineLink>
-          </div>
-        </div>
+// Sign-in is a centred card; the signed-in area is a menu card beside the page (tabs on a phone).
+const AccountLayout: React.FC<{ customer: CustomerInfoForLayout | null; children: React.ReactNode }> = ({ customer, children }) => (
+  <div className="mx-auto w-full max-w-[1100px] px-3 py-4 sm:px-6 sm:py-8" data-testid="account-page">
+    {customer ? (
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-[250px_1fr]">
+        <AccountNav customer={customer} />
+        <div className="min-w-0 rounded-lg bg-white p-4 shadow-sm sm:p-6">{children}</div>
       </div>
-    </div>
-  )
-}
+    ) : (
+      <div className="mx-auto max-w-md rounded-lg bg-white p-6 shadow-sm">{children}</div>
+    )}
+    <p className="mt-6 text-center text-sm text-neutral-500">
+      Need help? <a className="font-medium text-[var(--ks-header,#2874f0)]" href="/customer-service">Customer service</a>
+    </p>
+  </div>
+)
 
 export default AccountLayout

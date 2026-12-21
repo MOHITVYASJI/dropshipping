@@ -3,7 +3,6 @@ import Summary from "./summary"
 import EmptyCartMessage from "../components/empty-cart-message"
 import SignInPrompt from "../components/sign-in-prompt"
 import Divider from "@/features/storefront/modules/common/components/divider"
-import OpenfrontCTA from "@/features/storefront/modules/layout/components/openfront-cta"
 
 interface CartTemplateProps {
   cart?: {
@@ -16,11 +15,11 @@ interface CartTemplateProps {
 
 const CartTemplate = ({ cart, user }: CartTemplateProps) => {
   return (
-    <div className="py-12">
-      <div className="max-w-[1440px] w-full mx-auto px-6" data-testid="cart-container">
+    <div className="py-4 sm:py-8">
+      <div className="max-w-[1100px] w-full mx-auto px-3 sm:px-6" data-testid="cart-container">
         {cart?.lineItems?.length ? (
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-y-8 lg:gap-x-12 xl:gap-x-40">
-            <div className="flex flex-col bg-background py-6 gap-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4 items-start">
+            <div className="flex flex-col rounded-lg bg-white p-4 shadow-sm sm:p-6 gap-y-4">
               {!user && (
                 <>
                   <SignInPrompt />
@@ -30,10 +29,10 @@ const CartTemplate = ({ cart, user }: CartTemplateProps) => {
               <ItemsTemplate items={cart.lineItems} region={cart.region} />
             </div>
             <div className="relative">
-              <div className="flex flex-col gap-y-8 sticky top-12">
+              <div className="flex flex-col gap-y-4 lg:sticky lg:top-24">
                 {cart && cart.region && (
                   <>
-                    <div className="bg-background py-6">
+                    <div className="rounded-lg bg-white p-4 shadow-sm sm:p-6">
                       <Summary cart={cart} />
                     </div>
                   </>
@@ -44,11 +43,6 @@ const CartTemplate = ({ cart, user }: CartTemplateProps) => {
         ) : (
           <div>
             <EmptyCartMessage />
-          </div>
-        )}
-        {process.env.HIDE_OPENFRONT_BRANDING !== "true" && (
-          <div className="pt-10">
-            <OpenfrontCTA inline />
           </div>
         )}
       </div>
