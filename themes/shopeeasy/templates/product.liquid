@@ -85,7 +85,7 @@
           {%- if settings.assure_returns != blank %}<li>{% render 'trust-icon', icon: 'return' %}<span><a href="/policies/returns">{{ settings.assure_returns }}</a></span></li>{% endif %}
           <li>{% render 'trust-icon', icon: 'shield' %}<span>Safe and secure checkout</span></li>
         </ul>
-        <p class="fk-seller">Sold by <b>{{ settings.seller_name | default: shop.name }}</b></p>
+        <p class="fk-seller">Sold by <b>{{ product.custom_fields._seller | default: settings.seller_name | default: shop.name }}</b></p>
       {%- endif %}
 
       <ul class="ks-specs list-unstyled small text-body-secondary mt-3">

@@ -6088,6 +6088,8 @@ type Product {
   handle: String
   subtitle: String
   brand: String
+  sellerName: String
+  seller: Seller
   tagLabel: String
   specialPrice: Boolean
   isGiftcard: Boolean
@@ -6149,6 +6151,8 @@ input ProductWhereInput {
   handle: StringFilter
   subtitle: StringFilter
   brand: StringFilter
+  sellerName: StringFilter
+  seller: SellerWhereInput
   tagLabel: StringFilter
   specialPrice: BooleanFilter
   isGiftcard: BooleanFilter
@@ -6214,6 +6218,7 @@ input ProductOrderByInput {
   handle: OrderDirection
   subtitle: OrderDirection
   brand: OrderDirection
+  sellerName: OrderDirection
   tagLabel: OrderDirection
   specialPrice: OrderDirection
   isGiftcard: OrderDirection
@@ -6230,6 +6235,8 @@ input ProductUpdateInput {
   handle: String
   subtitle: String
   brand: String
+  sellerName: String
+  seller: SellerRelateToOneForUpdateInput
   tagLabel: String
   specialPrice: Boolean
   isGiftcard: Boolean
@@ -6251,6 +6258,12 @@ input ProductUpdateInput {
   productVariants: ProductVariantRelateToManyForUpdateInput
   createdAt: DateTime
   updatedAt: DateTime
+}
+
+input SellerRelateToOneForUpdateInput {
+  create: SellerCreateInput
+  connect: SellerWhereUniqueInput
+  disconnect: Boolean
 }
 
 input ShippingProfileRelateToOneForUpdateInput {
@@ -6311,6 +6324,8 @@ input ProductCreateInput {
   handle: String
   subtitle: String
   brand: String
+  sellerName: String
+  seller: SellerRelateToOneForCreateInput
   tagLabel: String
   specialPrice: Boolean
   isGiftcard: Boolean
@@ -6332,6 +6347,11 @@ input ProductCreateInput {
   productVariants: ProductVariantRelateToManyForCreateInput
   createdAt: DateTime
   updatedAt: DateTime
+}
+
+input SellerRelateToOneForCreateInput {
+  create: SellerCreateInput
+  connect: SellerWhereUniqueInput
 }
 
 input ShippingProfileRelateToOneForCreateInput {
@@ -7376,6 +7396,258 @@ input AutomationRunCreateInput {
 input AutomationRelateToOneForCreateInput {
   create: AutomationCreateInput
   connect: AutomationWhereUniqueInput
+}
+
+type Seller {
+  id: ID!
+  displayName: String
+  user: User
+  status: SellerStatusType
+  commissionPercent: Int
+  bio: String
+  phone: String
+  upiId: String
+  products(where: ProductWhereInput! = {}, orderBy: [ProductOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ProductWhereUniqueInput): [Product!]
+  productsCount(where: ProductWhereInput! = {}): Int
+  payouts(where: SellerPayoutWhereInput! = {}, orderBy: [SellerPayoutOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: SellerPayoutWhereUniqueInput): [SellerPayout!]
+  payoutsCount(where: SellerPayoutWhereInput! = {}): Int
+  shipments(where: SellerShipmentWhereInput! = {}, orderBy: [SellerShipmentOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: SellerShipmentWhereUniqueInput): [SellerShipment!]
+  shipmentsCount(where: SellerShipmentWhereInput! = {}): Int
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+enum SellerStatusType {
+  pending
+  approved
+  suspended
+}
+
+input SellerWhereUniqueInput {
+  id: ID
+}
+
+input SellerWhereInput {
+  AND: [SellerWhereInput!]
+  OR: [SellerWhereInput!]
+  NOT: [SellerWhereInput!]
+  id: IDFilter
+  displayName: StringFilter
+  user: UserWhereInput
+  status: SellerStatusTypeNullableFilter
+  commissionPercent: IntFilter
+  bio: StringFilter
+  phone: StringFilter
+  upiId: StringFilter
+  products: ProductManyRelationFilter
+  payouts: SellerPayoutManyRelationFilter
+  shipments: SellerShipmentManyRelationFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input SellerStatusTypeNullableFilter {
+  equals: SellerStatusType
+  in: [SellerStatusType!]
+  notIn: [SellerStatusType!]
+  not: SellerStatusTypeNullableFilter
+}
+
+input SellerPayoutManyRelationFilter {
+  every: SellerPayoutWhereInput
+  some: SellerPayoutWhereInput
+  none: SellerPayoutWhereInput
+}
+
+input SellerShipmentManyRelationFilter {
+  every: SellerShipmentWhereInput
+  some: SellerShipmentWhereInput
+  none: SellerShipmentWhereInput
+}
+
+input SellerOrderByInput {
+  id: OrderDirection
+  displayName: OrderDirection
+  status: OrderDirection
+  commissionPercent: OrderDirection
+  bio: OrderDirection
+  phone: OrderDirection
+  upiId: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input SellerUpdateInput {
+  displayName: String
+  user: UserRelateToOneForUpdateInput
+  status: SellerStatusType
+  commissionPercent: Int
+  bio: String
+  phone: String
+  upiId: String
+  products: ProductRelateToManyForUpdateInput
+  payouts: SellerPayoutRelateToManyForUpdateInput
+  shipments: SellerShipmentRelateToManyForUpdateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input SellerPayoutRelateToManyForUpdateInput {
+  disconnect: [SellerPayoutWhereUniqueInput!]
+  set: [SellerPayoutWhereUniqueInput!]
+  create: [SellerPayoutCreateInput!]
+  connect: [SellerPayoutWhereUniqueInput!]
+}
+
+input SellerShipmentRelateToManyForUpdateInput {
+  disconnect: [SellerShipmentWhereUniqueInput!]
+  set: [SellerShipmentWhereUniqueInput!]
+  create: [SellerShipmentCreateInput!]
+  connect: [SellerShipmentWhereUniqueInput!]
+}
+
+input SellerUpdateArgs {
+  where: SellerWhereUniqueInput!
+  data: SellerUpdateInput!
+}
+
+input SellerCreateInput {
+  displayName: String
+  user: UserRelateToOneForCreateInput
+  status: SellerStatusType
+  commissionPercent: Int
+  bio: String
+  phone: String
+  upiId: String
+  products: ProductRelateToManyForCreateInput
+  payouts: SellerPayoutRelateToManyForCreateInput
+  shipments: SellerShipmentRelateToManyForCreateInput
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input SellerPayoutRelateToManyForCreateInput {
+  create: [SellerPayoutCreateInput!]
+  connect: [SellerPayoutWhereUniqueInput!]
+}
+
+input SellerShipmentRelateToManyForCreateInput {
+  create: [SellerShipmentCreateInput!]
+  connect: [SellerShipmentWhereUniqueInput!]
+}
+
+type SellerPayout {
+  id: ID!
+  seller: Seller
+  amountRupees: Int
+  note: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input SellerPayoutWhereUniqueInput {
+  id: ID
+}
+
+input SellerPayoutWhereInput {
+  AND: [SellerPayoutWhereInput!]
+  OR: [SellerPayoutWhereInput!]
+  NOT: [SellerPayoutWhereInput!]
+  id: IDFilter
+  seller: SellerWhereInput
+  amountRupees: IntFilter
+  note: StringFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input SellerPayoutOrderByInput {
+  id: OrderDirection
+  amountRupees: OrderDirection
+  note: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input SellerPayoutUpdateInput {
+  seller: SellerRelateToOneForUpdateInput
+  amountRupees: Int
+  note: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input SellerPayoutUpdateArgs {
+  where: SellerPayoutWhereUniqueInput!
+  data: SellerPayoutUpdateInput!
+}
+
+input SellerPayoutCreateInput {
+  seller: SellerRelateToOneForCreateInput
+  amountRupees: Int
+  note: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type SellerShipment {
+  id: ID!
+  seller: Seller
+  lineItemId: String
+  carrier: String
+  trackingNumber: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input SellerShipmentWhereUniqueInput {
+  id: ID
+  lineItemId: String
+}
+
+input SellerShipmentWhereInput {
+  AND: [SellerShipmentWhereInput!]
+  OR: [SellerShipmentWhereInput!]
+  NOT: [SellerShipmentWhereInput!]
+  id: IDFilter
+  seller: SellerWhereInput
+  lineItemId: StringFilter
+  carrier: StringFilter
+  trackingNumber: StringFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input SellerShipmentOrderByInput {
+  id: OrderDirection
+  lineItemId: OrderDirection
+  carrier: OrderDirection
+  trackingNumber: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input SellerShipmentUpdateInput {
+  seller: SellerRelateToOneForUpdateInput
+  lineItemId: String
+  carrier: String
+  trackingNumber: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input SellerShipmentUpdateArgs {
+  where: SellerShipmentWhereUniqueInput!
+  data: SellerShipmentUpdateInput!
+}
+
+input SellerShipmentCreateInput {
+  seller: SellerRelateToOneForCreateInput
+  lineItemId: String
+  carrier: String
+  trackingNumber: String
+  createdAt: DateTime
+  updatedAt: DateTime
 }
 
 type ReelLike {
@@ -10986,6 +11258,24 @@ type Mutation {
   updateAutomationRuns(data: [AutomationRunUpdateArgs!]!): [AutomationRun]
   deleteAutomationRun(where: AutomationRunWhereUniqueInput!): AutomationRun
   deleteAutomationRuns(where: [AutomationRunWhereUniqueInput!]!): [AutomationRun]
+  createSeller(data: SellerCreateInput!): Seller
+  createSellers(data: [SellerCreateInput!]!): [Seller]
+  updateSeller(where: SellerWhereUniqueInput!, data: SellerUpdateInput!): Seller
+  updateSellers(data: [SellerUpdateArgs!]!): [Seller]
+  deleteSeller(where: SellerWhereUniqueInput!): Seller
+  deleteSellers(where: [SellerWhereUniqueInput!]!): [Seller]
+  createSellerPayout(data: SellerPayoutCreateInput!): SellerPayout
+  createSellerPayouts(data: [SellerPayoutCreateInput!]!): [SellerPayout]
+  updateSellerPayout(where: SellerPayoutWhereUniqueInput!, data: SellerPayoutUpdateInput!): SellerPayout
+  updateSellerPayouts(data: [SellerPayoutUpdateArgs!]!): [SellerPayout]
+  deleteSellerPayout(where: SellerPayoutWhereUniqueInput!): SellerPayout
+  deleteSellerPayouts(where: [SellerPayoutWhereUniqueInput!]!): [SellerPayout]
+  createSellerShipment(data: SellerShipmentCreateInput!): SellerShipment
+  createSellerShipments(data: [SellerShipmentCreateInput!]!): [SellerShipment]
+  updateSellerShipment(where: SellerShipmentWhereUniqueInput!, data: SellerShipmentUpdateInput!): SellerShipment
+  updateSellerShipments(data: [SellerShipmentUpdateArgs!]!): [SellerShipment]
+  deleteSellerShipment(where: SellerShipmentWhereUniqueInput!): SellerShipment
+  deleteSellerShipments(where: [SellerShipmentWhereUniqueInput!]!): [SellerShipment]
   createReelLike(data: ReelLikeCreateInput!): ReelLike
   createReelLikes(data: [ReelLikeCreateInput!]!): [ReelLike]
   updateReelLike(where: ReelLikeWhereUniqueInput!, data: ReelLikeUpdateInput!): ReelLike
@@ -11451,6 +11741,15 @@ type Query {
   automationRun(where: AutomationRunWhereUniqueInput!): AutomationRun
   automationRuns(where: AutomationRunWhereInput! = {}, orderBy: [AutomationRunOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: AutomationRunWhereUniqueInput): [AutomationRun!]
   automationRunsCount(where: AutomationRunWhereInput! = {}): Int
+  seller(where: SellerWhereUniqueInput!): Seller
+  sellers(where: SellerWhereInput! = {}, orderBy: [SellerOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: SellerWhereUniqueInput): [Seller!]
+  sellersCount(where: SellerWhereInput! = {}): Int
+  sellerPayout(where: SellerPayoutWhereUniqueInput!): SellerPayout
+  sellerPayouts(where: SellerPayoutWhereInput! = {}, orderBy: [SellerPayoutOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: SellerPayoutWhereUniqueInput): [SellerPayout!]
+  sellerPayoutsCount(where: SellerPayoutWhereInput! = {}): Int
+  sellerShipment(where: SellerShipmentWhereUniqueInput!): SellerShipment
+  sellerShipments(where: SellerShipmentWhereInput! = {}, orderBy: [SellerShipmentOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: SellerShipmentWhereUniqueInput): [SellerShipment!]
+  sellerShipmentsCount(where: SellerShipmentWhereInput! = {}): Int
   reelLike(where: ReelLikeWhereUniqueInput!): ReelLike
   reelLikes(where: ReelLikeWhereInput! = {}, orderBy: [ReelLikeOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelLikeWhereUniqueInput): [ReelLike!]
   reelLikesCount(where: ReelLikeWhereInput! = {}): Int

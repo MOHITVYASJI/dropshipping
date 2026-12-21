@@ -1031,6 +1031,9 @@ model Product {
   handle                    String              @unique @default("")
   subtitle                  String              @default("")
   brand                     String              @default("")
+  sellerName                String              @default("")
+  seller                    Seller?             @relation("Product_seller", fields: [sellerId], references: [id])
+  sellerId                  String?             @map("seller")
   tagLabel                  String              @default("")
   specialPrice              Boolean             @default(false)
   isGiftcard                Boolean             @default(false)
@@ -1056,6 +1059,7 @@ model Product {
   updatedAt                 DateTime            @default(now()) @updatedAt
   from_WishlistItem_product WishlistItem[]      @relation("WishlistItem_product")
 
+  @@index([sellerId])
   @@index([shippingProfileId])
   @@index([productTypeId])
 }
@@ -1238,6 +1242,50 @@ model AutomationRun {
 
   @@index([automationId])
   @@index([status])
+}
+
+model Seller {
+  id                String           @id @default(cuid())
+  displayName       String           @default("")
+  user              User?            @relation("Seller_user", fields: [userId], references: [id])
+  userId            String?          @map("user")
+  status            SellerStatusType @default(pending)
+  commissionPercent Int              @default(10)
+  bio               String           @default("")
+  phone             String           @default("")
+  upiId             String           @default("")
+  products          Product[]        @relation("Product_seller")
+  payouts           SellerPayout[]   @relation("SellerPayout_seller")
+  shipments         SellerShipment[] @relation("SellerShipment_seller")
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @default(now()) @updatedAt
+
+  @@index([userId])
+}
+
+model SellerPayout {
+  id           String   @id @default(cuid())
+  seller       Seller?  @relation("SellerPayout_seller", fields: [sellerId], references: [id])
+  sellerId     String?  @map("seller")
+  amountRupees Int
+  note         String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+
+  @@index([sellerId])
+}
+
+model SellerShipment {
+  id             String   @id @default(cuid())
+  seller         Seller?  @relation("SellerShipment_seller", fields: [sellerId], references: [id])
+  sellerId       String?  @map("seller")
+  lineItemId     String   @unique @default("")
+  carrier        String   @default("")
+  trackingNumber String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @default(now()) @updatedAt
+
+  @@index([sellerId])
 }
 
 model ReelLike {
@@ -1789,6 +1837,7 @@ model User {
   from_OAuthToken_user                   OAuthToken[]             @relation("OAuthToken_user")
   from_OrderEvent_createdBy              OrderEvent[]             @relation("OrderEvent_createdBy")
   from_ProductReview_user                ProductReview[]          @relation("ProductReview_user")
+  from_Seller_user                       Seller[]                 @relation("Seller_user")
   from_ReelLike_user                     ReelLike[]               @relation("ReelLike_user")
   from_ReelComment_user                  ReelComment[]            @relation("ReelComment_user")
   from_WishlistItem_user                 WishlistItem[]           @relation("WishlistItem_user")
@@ -2008,6 +2057,12 @@ enum ProductReviewStatusType {
   pending
   approved
   rejected
+}
+
+enum SellerStatusType {
+  pending
+  approved
+  suspended
 }
 
 enum RefundReasonType {

@@ -405,3 +405,30 @@ body.fk-no-bottom { padding-bottom: 0; }
 .fk-404-btn { margin-top: 8px; background: var(--fk-primary); color: #fff; }
 .fk-tile-ph { background: linear-gradient(135deg, color-mix(in srgb, var(--fk-primary) 14%, #fff), color-mix(in srgb, var(--fk-primary) 28%, #fff)); }
 .fk-block h1.fk-h + .fk-tiles { margin-top: 4px; }
+
+/* ── sell on Shopeeasy (student sellers) ── */
+.fk-sell { max-width: 760px; }
+.fk-sell-lead { color: var(--fk-mute); line-height: 1.5; }
+.fk-sell-steps { padding-left: 20px; line-height: 1.8; margin: 12px 0 18px; }
+.fk-sell-form { display: grid; gap: 12px; margin-top: 12px; }
+.fk-sell-form label { display: grid; gap: 4px; font-size: .85rem; font-weight: 600; }
+.fk-sell-form input, .fk-sell-form textarea, .fk-sell-form select { padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px; font: inherit; font-weight: 400; background: #fff; }
+.fk-sell-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fk-sell-msg { min-height: 1.2em; margin: 0; font-size: .85rem; color: #c0392b; }
+.fk-sell-msg.is-ok { color: #1a7f37; }
+.fk-sell-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 10px 0 14px; scrollbar-width: none; }
+.fk-sell-tabs button { flex: none; padding: 8px 14px; border: 1px solid #ddd; border-radius: 999px; background: #fff; font-weight: 600; }
+.fk-sell-tabs button.is-on { background: var(--fk-primary); color: #fff; border-color: var(--fk-primary); }
+.fk-sell-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #eee; }
+.fk-sell-row small { display: block; color: var(--fk-mute); margin-top: 2px; }
+.fk-sell-pill { flex: none; padding: 4px 10px; border-radius: 999px; background: #fff4e5; color: #b25e00; font-size: .78rem; font-weight: 600; }
+.fk-sell-pill.is-ok { background: #e6f6ea; color: #1a7f37; }
+.fk-sell-order { align-items: flex-start; flex-wrap: wrap; }
+.fk-sell-ship { display: flex; gap: 6px; flex-wrap: wrap; }
+.fk-sell-ship input { width: 120px; padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
+.fk-sell-ship button { padding: 8px 12px; border: 0; border-radius: 8px; background: var(--fk-primary); color: #fff; font-weight: 600; }
+.fk-sell-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fk-sell-stats div { padding: 12px; border: 1px solid #eee; border-radius: 12px; }
+.fk-sell-stats small { display: block; color: var(--fk-mute); }
+.fk-sell-stats b { font-size: 1.2rem; }
+.fk-sell-stats .is-main { grid-column: 1 / -1; background: #f3f8ff; }

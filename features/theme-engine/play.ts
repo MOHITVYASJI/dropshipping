@@ -173,3 +173,7 @@ export async function categoriesPage() {
   tiles.unshift('<a class="fk-tile" href="/products"><span class="fk-tile-ph"></span><span>All products</span></a>')
   return { title: 'Categories', html: `<section class="fk-block"><h1 class="fk-h">Shop by category</h1><div class="fk-tiles" style="--fk-cols:3">${tiles.join('')}</div></section>` }
 }
+
+export async function sellPage() {
+  return { title: 'Sell on Shopeeasy', html: '<section class="fk-block fk-sell" data-sell><p class="fk-note">Loading…</p></section>' }
+}

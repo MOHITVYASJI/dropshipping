@@ -54,6 +54,8 @@ export const Product = list({
     }),
     subtitle: text(),
     brand: text({ ui: { description: "Shown in bold before the product name on the store, e.g. The Modern Soul" } }),
+    sellerName: text({ ui: { description: "Set for products from student sellers: shown as Sold by on the product page" } }),
+    seller: relationship({ ref: "Seller.products", ui: { description: "The student seller this product belongs to (empty for the store's own products)" } }),
     tagLabel: text({ ui: { description: "Small tag on the product picture, e.g. Value 365, Best seller, New" } }),
     specialPrice: checkbox({ defaultValue: false, ui: { description: "Show the price as a highlighted special-price pill" } }),
     isGiftcard: checkbox(),

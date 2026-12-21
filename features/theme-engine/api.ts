@@ -55,7 +55,7 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' 
 const CATALOG_QUERY = `
   query ThemeCatalog($cc: String!, $take: Int!) {
     products(where: { status: { equals: published }, isGiftcard: { equals: false } }, take: $take, orderBy: [{ createdAt: desc }]) {
-      id handle title thumbnail createdAt updatedAt brand tagLabel specialPrice
+      id handle title thumbnail createdAt updatedAt brand tagLabel specialPrice sellerName
       description { document }
       productCollections { handle }
       productTags { value }
@@ -156,6 +156,7 @@ function mapProduct(raw: any, ratings: Record<string, { avg: number; count: numb
     customFields: {
       ...(ratings[raw.id]?.count ? { _rating: ratings[raw.id]!.avg, _rating_count: ratings[raw.id]!.count } : {}),
       ...(raw.tagLabel ? { _badge: raw.tagLabel } : {}),
+      ...(raw.sellerName ? { _seller: raw.sellerName } : {}),
       ...(raw.specialPrice ? { _special_price: true } : {}),
     },
     createdAt: new Date(raw.createdAt).toISOString(),

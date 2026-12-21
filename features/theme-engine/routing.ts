@@ -4,7 +4,7 @@ import { openfrontClient } from '@/features/storefront/lib/config'
 import { THEME_PREVIEW_PARAM } from './sdk/theme-preview'
 
 // Home, the catalog, a collection, a product, a content page, search. Cart, checkout, account and policies stay React pages.
-const THEME_PATH = /^\/(?:(?:products|collections|pages)(?:\/[^/]+)?|search|play|wishlist|categories)?$/
+const THEME_PATH = /^\/(?:(?:products|collections|pages)(?:\/[^/]+)?|search|play|wishlist|sell|categories)?$/
 const COUNTRY_PREFIX = /^\/[a-z]{2}(?=\/|$)/
 
 const LIVE_CACHE_MS = 10_000
