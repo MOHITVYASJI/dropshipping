@@ -57,6 +57,8 @@ import { messagesFor, scriptMessages, translateKey } from './locales'
 import type { Messages } from '@shopnex/storefront-sdk/i18n'
 import { loadReels } from '../play'
 import { similarProducts } from '../similar'
+import { loadBaskets } from '../../insights/baskets'
+import { togetherCounts } from '../../insights/stats'
 import { accountText, type Say as AccountSay } from './account-text'
 import { browserBaseUrl, browserConfig, publicOrigin, requestContext, shopnex } from './shopnex'
 
@@ -291,7 +293,10 @@ function templateObjects(
       const { product } = page
       const drop = new ProductDrop(product, url.searchParams.get('variant'), loader)
       // Shopify's product recommendations: the most similar products (collection, brand, tags), then the rest
-      const recommendations = { products: new Lazy(() => loader.products().then((all) => similarProducts(all, product).map((p) => new ProductDrop(p)))) }
+      const recommendations = { products: new Lazy(async () => {
+        const [all, baskets] = await Promise.all([loader.products(), loadBaskets().catch(() => [])])
+        return similarProducts(all, product, 12, togetherCounts(baskets).get(product.id)).map((p) => new ProductDrop(p))
+      }) }
       return [
         { product: drop, recommendations },
         {

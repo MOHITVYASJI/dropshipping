@@ -19,6 +19,7 @@
     {%- endif %}
   </div>
 </section>
+{%- if search.performed and search.terms != blank %}<i hidden data-track-search="{{ search.terms | escape }}" data-n="{{ collection.products.size }}"></i>{% endif -%}
 <section class="fk-list">
   <div>
     {% render 'filters', collection: collection, search: search %}

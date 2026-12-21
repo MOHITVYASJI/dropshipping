@@ -18,3 +18,9 @@ test('never lists the product itself and respects the limit', () => {
   assert.ok(out.every((x) => x.id !== 'here'))
   assert.equal(out[0].id, 'p0')
 })
+
+test('products bought with this one in the same orders come before the other matches', () => {
+  const mk = (id: string, collectionHandles: string[] = []) => ({ id, vendor: '', tags: [], collectionHandles })
+  const rows = similarProducts([mk('x', ['c']), mk('y'), mk('z')], mk('p', ['c']), 12, new Map([['z', 2]]))
+  assert.deepEqual(rows.map((r) => r.id), ['z', 'x', 'y'])
+})

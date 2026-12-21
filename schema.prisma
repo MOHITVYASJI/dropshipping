@@ -1288,6 +1288,20 @@ model SellerShipment {
   @@index([sellerId])
 }
 
+model ShopEvent {
+  id        String            @id @default(cuid())
+  type      ShopEventTypeType
+  productId String            @default("")
+  query     String            @default("")
+  results   Int?
+  sid       String            @default("")
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @default(now()) @updatedAt
+
+  @@index([type])
+  @@index([productId])
+}
+
 model ReelLike {
   id        String   @id @default(cuid())
   reel      Reel?    @relation("ReelLike_reel", fields: [reelId], references: [id])
@@ -2063,6 +2077,12 @@ enum SellerStatusType {
   pending
   approved
   suspended
+}
+
+enum ShopEventTypeType {
+  view
+  cart
+  search
 }
 
 enum RefundReasonType {

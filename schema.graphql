@@ -7650,6 +7650,84 @@ input SellerShipmentCreateInput {
   updatedAt: DateTime
 }
 
+type ShopEvent {
+  id: ID!
+  type: ShopEventTypeType
+  productId: String
+  query: String
+  results: Int
+  sid: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+enum ShopEventTypeType {
+  view
+  cart
+  search
+}
+
+input ShopEventWhereUniqueInput {
+  id: ID
+}
+
+input ShopEventWhereInput {
+  AND: [ShopEventWhereInput!]
+  OR: [ShopEventWhereInput!]
+  NOT: [ShopEventWhereInput!]
+  id: IDFilter
+  type: ShopEventTypeTypeNullableFilter
+  productId: StringFilter
+  query: StringFilter
+  results: IntNullableFilter
+  sid: StringFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input ShopEventTypeTypeNullableFilter {
+  equals: ShopEventTypeType
+  in: [ShopEventTypeType!]
+  notIn: [ShopEventTypeType!]
+  not: ShopEventTypeTypeNullableFilter
+}
+
+input ShopEventOrderByInput {
+  id: OrderDirection
+  type: OrderDirection
+  productId: OrderDirection
+  query: OrderDirection
+  results: OrderDirection
+  sid: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input ShopEventUpdateInput {
+  type: ShopEventTypeType
+  productId: String
+  query: String
+  results: Int
+  sid: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input ShopEventUpdateArgs {
+  where: ShopEventWhereUniqueInput!
+  data: ShopEventUpdateInput!
+}
+
+input ShopEventCreateInput {
+  type: ShopEventTypeType
+  productId: String
+  query: String
+  results: Int
+  sid: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
 type ReelLike {
   id: ID!
   reel: Reel
@@ -11276,6 +11354,12 @@ type Mutation {
   updateSellerShipments(data: [SellerShipmentUpdateArgs!]!): [SellerShipment]
   deleteSellerShipment(where: SellerShipmentWhereUniqueInput!): SellerShipment
   deleteSellerShipments(where: [SellerShipmentWhereUniqueInput!]!): [SellerShipment]
+  createShopEvent(data: ShopEventCreateInput!): ShopEvent
+  createShopEvents(data: [ShopEventCreateInput!]!): [ShopEvent]
+  updateShopEvent(where: ShopEventWhereUniqueInput!, data: ShopEventUpdateInput!): ShopEvent
+  updateShopEvents(data: [ShopEventUpdateArgs!]!): [ShopEvent]
+  deleteShopEvent(where: ShopEventWhereUniqueInput!): ShopEvent
+  deleteShopEvents(where: [ShopEventWhereUniqueInput!]!): [ShopEvent]
   createReelLike(data: ReelLikeCreateInput!): ReelLike
   createReelLikes(data: [ReelLikeCreateInput!]!): [ReelLike]
   updateReelLike(where: ReelLikeWhereUniqueInput!, data: ReelLikeUpdateInput!): ReelLike
@@ -11750,6 +11834,9 @@ type Query {
   sellerShipment(where: SellerShipmentWhereUniqueInput!): SellerShipment
   sellerShipments(where: SellerShipmentWhereInput! = {}, orderBy: [SellerShipmentOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: SellerShipmentWhereUniqueInput): [SellerShipment!]
   sellerShipmentsCount(where: SellerShipmentWhereInput! = {}): Int
+  shopEvent(where: ShopEventWhereUniqueInput!): ShopEvent
+  shopEvents(where: ShopEventWhereInput! = {}, orderBy: [ShopEventOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ShopEventWhereUniqueInput): [ShopEvent!]
+  shopEventsCount(where: ShopEventWhereInput! = {}): Int
   reelLike(where: ReelLikeWhereUniqueInput!): ReelLike
   reelLikes(where: ReelLikeWhereInput! = {}, orderBy: [ReelLikeOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelLikeWhereUniqueInput): [ReelLike!]
   reelLikesCount(where: ReelLikeWhereInput! = {}): Int

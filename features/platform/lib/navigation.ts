@@ -82,6 +82,14 @@ export const platformNavItems: PlatformNavItem[] = [
     group: 'standalone'
   },
   {
+    title: 'Insights',
+    href: '/platform/insights',
+    color: 'indigo',
+    description: 'What visitors view, add to cart and search for, and what is bought together.',
+    icon: BarChart3,
+    group: 'standalone'
+  },
+  {
     title: 'Markets',
     href: '/platform/markets',
     color: 'blue',

@@ -22,7 +22,7 @@
     {%- if crumb %}<a href="{{ crumb.url }}">{{ crumb.title }}</a>{% else %}<a href="/products">{{ 'general.shop' | t }}</a>{% endif %}<i>›</i><span>{{ product.title }}</span>
   </nav>
 
-  <div class="fk-pdp" data-product-form>
+  <div class="fk-pdp" data-product-form data-pid="{{ product.id }}">
     <script type="application/json" data-product-json>
       {{ product | json | raw }}
     </script>
