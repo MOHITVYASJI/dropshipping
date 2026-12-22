@@ -98,6 +98,14 @@ export const platformNavItems: PlatformNavItem[] = [
     group: 'standalone'
   },
   {
+    title: 'Meta ads',
+    href: '/platform/ads',
+    color: 'indigo',
+    description: 'Ad spend against visitors, orders and sales per campaign, ad and placement.',
+    icon: BarChart3,
+    group: 'standalone'
+  },
+  {
     title: 'Markets',
     href: '/platform/markets',
     color: 'blue',

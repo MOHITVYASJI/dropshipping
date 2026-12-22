@@ -1294,12 +1294,32 @@ model ShopEvent {
   productId String            @default("")
   query     String            @default("")
   results   Int?
+  source    String            @default("")
+  campaign  String            @default("")
+  content   String            @default("")
+  placement String            @default("")
+  orderId   String            @default("")
+  value     Int?
   sid       String            @default("")
   createdAt DateTime          @default(now())
   updatedAt DateTime          @default(now()) @updatedAt
 
   @@index([type])
   @@index([productId])
+  @@index([campaign])
+}
+
+model AdSpend {
+  id           String   @id @default(cuid())
+  day          DateTime @postgresql.Date
+  campaign     String   @default("")
+  amountRupees Int
+  impressions  Int?
+  clicks       Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+
+  @@index([day])
 }
 
 model ReelLike {
@@ -2083,6 +2103,8 @@ enum ShopEventTypeType {
   view
   cart
   search
+  visit
+  order
 }
 
 enum RefundReasonType {

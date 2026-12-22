@@ -347,6 +347,7 @@ function contentForHeader(
     Object.keys(messages).length > 0 &&
       `<script type="application/json" id="shopnex-i18n">${JSON.stringify(messages).replace(/[<>&]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`)}</script>`,
     ...seo,
+    process.env.META_PIXEL_ID && !preview && `<meta name="fk-pixel" content="${attr(process.env.META_PIXEL_ID)}">`,
     // The scripts of installed apps (a reviews widget…) and the page they are on (core/app-scripts)
     ...apps,
   ]

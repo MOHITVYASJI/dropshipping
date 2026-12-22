@@ -3,6 +3,7 @@ import OrderCompletedTemplate from "@/features/storefront/modules/order/template
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import type { StoreOrder } from "@/features/storefront/types/storefront"
+import OrderTracked from "@/features/storefront/modules/order/components/order-tracked"
 import SkeletonOrderConfirmed from "@/features/storefront/modules/skeletons/templates/skeleton-order-confirmed"
 
 // Add searchParams to Props
@@ -31,7 +32,12 @@ export async function OrderConfirmedPage({ params: paramsPromise, searchParams: 
     return notFound()
   }
 
-  return <OrderCompletedTemplate order={order} />
+  return (
+    <>
+      <OrderTracked orderId={order.id} />
+      <OrderCompletedTemplate order={order} />
+    </>
+  )
 }
 
 export function OrderConfirmedLoading() {

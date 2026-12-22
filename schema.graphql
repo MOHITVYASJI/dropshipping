@@ -7656,6 +7656,12 @@ type ShopEvent {
   productId: String
   query: String
   results: Int
+  source: String
+  campaign: String
+  content: String
+  placement: String
+  orderId: String
+  value: Int
   sid: String
   createdAt: DateTime
   updatedAt: DateTime
@@ -7665,6 +7671,8 @@ enum ShopEventTypeType {
   view
   cart
   search
+  visit
+  order
 }
 
 input ShopEventWhereUniqueInput {
@@ -7680,6 +7688,12 @@ input ShopEventWhereInput {
   productId: StringFilter
   query: StringFilter
   results: IntNullableFilter
+  source: StringFilter
+  campaign: StringFilter
+  content: StringFilter
+  placement: StringFilter
+  orderId: StringFilter
+  value: IntNullableFilter
   sid: StringFilter
   createdAt: DateTimeFilter
   updatedAt: DateTimeFilter
@@ -7698,6 +7712,12 @@ input ShopEventOrderByInput {
   productId: OrderDirection
   query: OrderDirection
   results: OrderDirection
+  source: OrderDirection
+  campaign: OrderDirection
+  content: OrderDirection
+  placement: OrderDirection
+  orderId: OrderDirection
+  value: OrderDirection
   sid: OrderDirection
   createdAt: OrderDirection
   updatedAt: OrderDirection
@@ -7708,6 +7728,12 @@ input ShopEventUpdateInput {
   productId: String
   query: String
   results: Int
+  source: String
+  campaign: String
+  content: String
+  placement: String
+  orderId: String
+  value: Int
   sid: String
   createdAt: DateTime
   updatedAt: DateTime
@@ -7723,7 +7749,91 @@ input ShopEventCreateInput {
   productId: String
   query: String
   results: Int
+  source: String
+  campaign: String
+  content: String
+  placement: String
+  orderId: String
+  value: Int
   sid: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type AdSpend {
+  id: ID!
+  day: CalendarDay
+  campaign: String
+  amountRupees: Int
+  impressions: Int
+  clicks: Int
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+scalar CalendarDay @specifiedBy(url: "https://datatracker.ietf.org/doc/html/rfc3339#section-5.6")
+
+input AdSpendWhereUniqueInput {
+  id: ID
+}
+
+input AdSpendWhereInput {
+  AND: [AdSpendWhereInput!]
+  OR: [AdSpendWhereInput!]
+  NOT: [AdSpendWhereInput!]
+  id: IDFilter
+  day: CalendarDayFilter
+  campaign: StringFilter
+  amountRupees: IntFilter
+  impressions: IntNullableFilter
+  clicks: IntNullableFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input CalendarDayFilter {
+  equals: CalendarDay
+  in: [CalendarDay!]
+  notIn: [CalendarDay!]
+  lt: CalendarDay
+  lte: CalendarDay
+  gt: CalendarDay
+  gte: CalendarDay
+  not: CalendarDayFilter
+}
+
+input AdSpendOrderByInput {
+  id: OrderDirection
+  day: OrderDirection
+  campaign: OrderDirection
+  amountRupees: OrderDirection
+  impressions: OrderDirection
+  clicks: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input AdSpendUpdateInput {
+  day: CalendarDay
+  campaign: String
+  amountRupees: Int
+  impressions: Int
+  clicks: Int
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input AdSpendUpdateArgs {
+  where: AdSpendWhereUniqueInput!
+  data: AdSpendUpdateInput!
+}
+
+input AdSpendCreateInput {
+  day: CalendarDay
+  campaign: String
+  amountRupees: Int
+  impressions: Int
+  clicks: Int
   createdAt: DateTime
   updatedAt: DateTime
 }
@@ -11360,6 +11470,12 @@ type Mutation {
   updateShopEvents(data: [ShopEventUpdateArgs!]!): [ShopEvent]
   deleteShopEvent(where: ShopEventWhereUniqueInput!): ShopEvent
   deleteShopEvents(where: [ShopEventWhereUniqueInput!]!): [ShopEvent]
+  createAdSpend(data: AdSpendCreateInput!): AdSpend
+  createAdSpends(data: [AdSpendCreateInput!]!): [AdSpend]
+  updateAdSpend(where: AdSpendWhereUniqueInput!, data: AdSpendUpdateInput!): AdSpend
+  updateAdSpends(data: [AdSpendUpdateArgs!]!): [AdSpend]
+  deleteAdSpend(where: AdSpendWhereUniqueInput!): AdSpend
+  deleteAdSpends(where: [AdSpendWhereUniqueInput!]!): [AdSpend]
   createReelLike(data: ReelLikeCreateInput!): ReelLike
   createReelLikes(data: [ReelLikeCreateInput!]!): [ReelLike]
   updateReelLike(where: ReelLikeWhereUniqueInput!, data: ReelLikeUpdateInput!): ReelLike
@@ -11837,6 +11953,9 @@ type Query {
   shopEvent(where: ShopEventWhereUniqueInput!): ShopEvent
   shopEvents(where: ShopEventWhereInput! = {}, orderBy: [ShopEventOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ShopEventWhereUniqueInput): [ShopEvent!]
   shopEventsCount(where: ShopEventWhereInput! = {}): Int
+  adSpend(where: AdSpendWhereUniqueInput!): AdSpend
+  adSpends(where: AdSpendWhereInput! = {}, orderBy: [AdSpendOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: AdSpendWhereUniqueInput): [AdSpend!]
+  adSpendsCount(where: AdSpendWhereInput! = {}): Int
   reelLike(where: ReelLikeWhereUniqueInput!): ReelLike
   reelLikes(where: ReelLikeWhereInput! = {}, orderBy: [ReelLikeOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelLikeWhereUniqueInput): [ReelLike!]
   reelLikesCount(where: ReelLikeWhereInput! = {}): Int
