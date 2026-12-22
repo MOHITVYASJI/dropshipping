@@ -106,6 +106,14 @@ export const platformNavItems: PlatformNavItem[] = [
     group: 'standalone'
   },
   {
+    title: 'Supplier import',
+    href: '/platform/supplier-import',
+    color: 'blue',
+    description: 'Bring in supplier products from a CSV or a push from another platform, as drafts.',
+    icon: BarChart3,
+    group: 'standalone'
+  },
+  {
     title: 'Markets',
     href: '/platform/markets',
     color: 'blue',

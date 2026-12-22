@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // Sample/seed pictures never change under the same name; let browsers keep them instead of asking the US server each time.
+  async headers() {
+    return [{ source: '/images/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] }];
+  },
   images: {
     remotePatterns: [
       {
