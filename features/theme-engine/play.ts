@@ -175,5 +175,5 @@ export async function categoriesPage() {
 }
 
 export async function sellPage() {
-  return { title: 'Sell on Shopeeasy', html: '<section class="fk-block fk-sell" data-sell><p class="fk-note">Loading…</p></section>' }
+  return { title: 'Sell on Bazzimar', html: '<section class="fk-block fk-sell" data-sell><p class="fk-note">Loading…</p></section>' }
 }

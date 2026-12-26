@@ -365,7 +365,7 @@ export function Sidebar({ adminMeta, user, onOpenDialog }: SidebarProps) {
           <OnboardingCards
             steps={[{
               href: '#onboarding',
-              title: 'Welcome to Shopeeasy',
+              title: 'Welcome to Bazzimar',
               description: 'Your store is empty. Click get started to configure your store with products, categories, and regions.',
             }]}
             onboardingStatus={user?.onboardingStatus}

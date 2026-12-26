@@ -20,7 +20,7 @@ export async function MainLayout({ children }: { children: React.ReactNode }) {
     >
       <StoreTheme />
       <ShopHeader />
-      <div className="min-h-[70vh] bg-[#f1f3f6]" style={{ "--primary": "var(--ks-header, #2874f0)" } as React.CSSProperties}>{children}</div>
+      <div className="min-h-[70vh] bg-[#f1f3f6]" style={{ "--primary": "var(--ks-header, #0b1f4d)" } as React.CSSProperties}>{children}</div>
       <Footer />
       <FloatingOutsideCart>
         <WhatsAppButton />

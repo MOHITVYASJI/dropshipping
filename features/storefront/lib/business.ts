@@ -15,7 +15,7 @@ export async function getBusinessDetails() {
   }
 
   return {
-    storeName: store?.name || "Shopeeasy",
+    storeName: store?.name || "Bazzimar",
     announcement: store?.announcement?.trim() || "",
     email: store?.supportEmail?.trim() || "",
     address: store?.businessAddress?.trim() || "",

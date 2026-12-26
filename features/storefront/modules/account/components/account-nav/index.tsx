@@ -56,7 +56,7 @@ const AccountNav = ({
   return (
     <nav className="md:rounded-lg md:bg-white md:p-2 md:shadow-sm" data-testid="account-nav" aria-label="Account">
       <div className="mb-3 hidden items-center gap-3 border-b px-3 pb-3 pt-2 md:flex">
-        <span className="grid size-10 place-items-center rounded-full bg-[var(--ks-header,#2874f0)] font-semibold text-white">{(customer?.firstName || "?").slice(0, 1).toUpperCase()}</span>
+        <span className="grid size-10 place-items-center rounded-full bg-[var(--ks-header,#0b1f4d)] font-semibold text-white">{(customer?.firstName || "?").slice(0, 1).toUpperCase()}</span>
         <div className="text-sm"><div className="text-neutral-500">Hello,</div><div className="font-semibold">{customer?.firstName}</div></div>
       </div>
       <ul className="flex gap-2 overflow-x-auto pb-1 md:flex-col md:gap-0 md:overflow-visible md:pb-0 [scrollbar-width:none]">
@@ -65,7 +65,7 @@ const AccountNav = ({
             <LocalizedClientLink
               href={href}
               data-testid={id}
-              className={clsx("flex items-center gap-2 rounded-full border bg-white px-4 py-2 text-sm md:rounded-md md:border-0 md:px-3 md:py-3", on(href) ? "border-[var(--ks-header,#2874f0)] font-semibold text-[var(--ks-header,#2874f0)] md:bg-blue-50" : "text-neutral-700 hover:bg-neutral-50")}
+              className={clsx("flex items-center gap-2 rounded-full border bg-white px-4 py-2 text-sm md:rounded-md md:border-0 md:px-3 md:py-3", on(href) ? "border-[var(--ks-header,#0b1f4d)] font-semibold text-[var(--ks-header,#0b1f4d)] md:bg-orange-50" : "text-neutral-700 hover:bg-neutral-50")}
             >
               <Icon size={18} />
               {label}

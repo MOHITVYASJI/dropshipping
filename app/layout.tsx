@@ -13,8 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shopeeasy",
-  description: "Shop online with Cash on Delivery across India.",
+  title: "Bazzimar",
+  description: "Shop, gadgets and more. Cash on Delivery across India.",
+  applicationName: "Bazzimar",
+  manifest: "/images/brand/manifest.webmanifest",
+  icons: { icon: "/images/brand/favicon.png", apple: "/images/brand/icon-180.png" },
+  openGraph: { siteName: "Bazzimar", images: ["/images/brand/og.png"] },
 };
 
 export default function RootLayout({
@@ -24,9 +28,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link href="/favicon.svg" rel="icon" />
-      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background font-sans`}
       >

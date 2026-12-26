@@ -123,7 +123,7 @@ export async function buildPayload(sudo: any, trigger: string, entityId: string)
 }
 
 export const SAMPLE: Record<string, Record<string, any>> = {
-  order: { store: { name: 'Shopeeasy', url: storeUrl() || 'https://example.com' }, order: { id: 'sample', number: 1001, total: '₹1,299.00', totalNumber: 1299, status: 'pending', items: '1 x Black T-Shirt (M)', payment: 'Cash on delivery or unpaid' }, customer: { name: 'Asha Verma', firstName: 'Asha', email: 'asha@example.com', phone: '9876543210', city: 'Indore', address: '12 MG Road, Indore, 452001' } },
+  order: { store: { name: 'Bazzimar', url: storeUrl() || 'https://example.com' }, order: { id: 'sample', number: 1001, total: '₹1,299.00', totalNumber: 1299, status: 'pending', items: '1 x Black T-Shirt (M)', payment: 'Cash on delivery or unpaid' }, customer: { name: 'Asha Verma', firstName: 'Asha', email: 'asha@example.com', phone: '9876543210', city: 'Indore', address: '12 MG Road, Indore, 452001' } },
 }
 export function samplePayload(trigger: string) {
   const base = SAMPLE.order!

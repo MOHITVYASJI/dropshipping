@@ -16,7 +16,7 @@ const AccountLayout: React.FC<{ customer: CustomerInfoForLayout | null; children
       <div className="mx-auto max-w-md rounded-lg bg-white p-6 shadow-sm">{children}</div>
     )}
     <p className="mt-6 text-center text-sm text-neutral-500">
-      Need help? <a className="font-medium text-[var(--ks-header,#2874f0)]" href="/customer-service">Customer service</a>
+      Need help? <a className="font-medium text-[var(--ks-header,#0b1f4d)]" href="/customer-service">Customer service</a>
     </p>
   </div>
 )

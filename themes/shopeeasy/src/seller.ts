@@ -1,4 +1,4 @@
-// "Sell on Shopeeasy": the page where a student applies, lists handmade products, ships orders and sees earnings.
+// "Sell on Bazzimar": the page where a student applies, lists handmade products, ships orders and sees earnings.
 // Everything goes through /api/seller; the buyer's own sign-in is the seller's sign-in.
 import { esc, signIn } from './gql'
 
@@ -17,7 +17,7 @@ if (root) {
   }
   const note = (el: Element | null, text: string, ok = false) => el && Object.assign(el as HTMLElement, { textContent: text, className: ok ? 'fk-sell-msg is-ok' : 'fk-sell-msg' })
 
-  const intro = `<h1 class="fk-h">Sell your art on Shopeeasy</h1>
+  const intro = `<h1 class="fk-h">Sell your art on Bazzimar</h1>
     <p class="fk-sell-lead">Drawings, paintings, handmade gifts, writing, crafts: list what you make and we bring the buyers. You pack and ship each order yourself, and keep your earnings after a small commission.</p>
     <ol class="fk-sell-steps"><li>Apply with your shop name</li><li>We approve you</li><li>Add products with photos, we check and publish them</li><li>Ship orders, get paid by UPI</li></ol>`
 

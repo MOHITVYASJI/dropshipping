@@ -8,7 +8,7 @@ export const SEEDS = [
 ]
 
 const get = async (url: string) => {
-  const res = await fetch(url, { signal: AbortSignal.timeout(5000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; ShopeeasyTrends/1.0)' } })
+  const res = await fetch(url, { signal: AbortSignal.timeout(5000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; BazzimarTrends/1.0)' } })
   if (!res.ok) throw new Error(`${new URL(url).host} answered ${res.status}`)
   return res
 }

@@ -4,8 +4,8 @@ import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Shopeeasy Dashboard",
-  description: "Shopeeasy admin",
+  title: "Bazzimar Dashboard",
+  description: "Bazzimar admin",
 };
 
 export default function DashboardLayout({

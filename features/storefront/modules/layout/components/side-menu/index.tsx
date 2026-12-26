@@ -79,7 +79,7 @@ const SideMenu = ({ regions }: { regions: StoreRegion[] | null }) => {
                   </div>
                 )}
                 <p className="flex justify-between text-[0.8125rem] leading-5 font-normal text-muted-foreground" suppressHydrationWarning>
-                  © {new Date().getFullYear()} Shopeeasy. All rights reserved.
+                  © {new Date().getFullYear()} Bazzimar. All rights reserved.
                 </p>
               </div>
             </div>

@@ -16,8 +16,16 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   // Sample/seed pictures never change under the same name; let browsers keep them instead of asking the US server each time.
+  poweredByHeader: false,
   async headers() {
-    return [{ source: '/images/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] }];
+    const security = [
+      { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+    ];
+    return [{ source: '/:path*', headers: security }, { source: '/images/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] }];
   },
   images: {
     remotePatterns: [

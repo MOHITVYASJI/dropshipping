@@ -30,13 +30,13 @@ const Overview = ({ user, orders }: OverviewProps) => {
       <section>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-semibold">Recent orders</h2>
-          {orders?.length > 0 && <LocalizedClientLink href="/account/orders" className="text-sm font-medium text-[var(--ks-header,#2874f0)]">View all</LocalizedClientLink>}
+          {orders?.length > 0 && <LocalizedClientLink href="/account/orders" className="text-sm font-medium text-[var(--ks-header,#0b1f4d)]">View all</LocalizedClientLink>}
         </div>
         <ul className="flex flex-col gap-3" data-testid="orders-wrapper">
           {orders && orders.length > 0 ? (
             orders.slice(0, 5).map((order: OrderSummary) => (
               <li key={order.id} data-testid="order-wrapper" data-value={order.id}>
-                <LocalizedClientLink href={`/account/orders/details/${order.id}`} className="flex items-center justify-between gap-3 rounded-lg border bg-white p-4 hover:border-[var(--ks-header,#2874f0)]">
+                <LocalizedClientLink href={`/account/orders/details/${order.id}`} className="flex items-center justify-between gap-3 rounded-lg border bg-white p-4 hover:border-[var(--ks-header,#0b1f4d)]">
                   <div className="grid flex-1 grid-cols-3 gap-x-3 text-xs">
                     <span className="text-neutral-500">Order</span>
                     <span className="text-neutral-500">Placed</span>
@@ -51,7 +51,7 @@ const Overview = ({ user, orders }: OverviewProps) => {
             ))
           ) : (
             <li className="rounded-lg border border-dashed p-8 text-center text-sm text-neutral-500" data-testid="no-orders-message">
-              No orders yet. <LocalizedClientLink href="/" className="font-medium text-[var(--ks-header,#2874f0)]">Start shopping</LocalizedClientLink>
+              No orders yet. <LocalizedClientLink href="/" className="font-medium text-[var(--ks-header,#0b1f4d)]">Start shopping</LocalizedClientLink>
             </li>
           )}
         </ul>

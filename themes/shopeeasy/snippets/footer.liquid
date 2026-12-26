@@ -10,7 +10,9 @@
 <footer class="fk-footer">
   <div class="fk-wrap fk-foot-grid">
     <div class="fk-foot-col fk-foot-about">
-      <a class="fk-foot-logo" href="/">{{ shop.name }}</a>
+      <a class="fk-foot-logo" href="/">
+        {%- if settings.logo != blank %}<img src="{{ settings.logo }}" alt="{{ shop.name }}" height="40">{% else %}{{ shop.name }}{% endif -%}
+      </a>
       {%- if settings.footer_about != blank %}<p>{{ settings.footer_about }}</p>{% endif %}
       {%- render 'social-links', class: 'fk-foot-social', link_class: 'fk-foot-social-link' %}
     </div>
@@ -21,7 +23,7 @@
         <li><a href="/categories">Categories</a></li>
         <li><a href="/play">Play</a></li>
         <li><a href="/wishlist">Wishlist</a></li>
-        <li><a href="/sell">Sell on Shopeeasy</a></li>
+        <li><a href="/sell">Sell on Bazzimar</a></li>
         <li><a href="{{ routes.account_url | default: '/account' }}">My account</a></li>
       </ul>
     </div>

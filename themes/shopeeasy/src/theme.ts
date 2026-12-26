@@ -1,4 +1,4 @@
-// Shopeeasy Mobile's browser script (assets/theme.js, built by scripts/build-themes.mjs): the cart drawer, the product
+// Bazzimar Mobile's browser script (assets/theme.js, built by scripts/build-themes.mjs): the cart drawer, the product
 // page's option pickers, and the marketplace extras (recently viewed, wishlist, reviews, spin wheel, Play).
 import './cart'
 import './product'

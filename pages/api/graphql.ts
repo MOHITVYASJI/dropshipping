@@ -1,8 +1,11 @@
 import { keystoneContext } from '../../features/keystone/context'
 import { useMcpScopeGuard } from '../../features/keystone/mcp-oauth/guard'
+import { limitLogins } from '../../features/keystone/security/login-limit'
 import { createYoga } from "graphql-yoga";
 import processRequest from "graphql-upload/processRequest.js";
 import { type NextApiRequest, type NextApiResponse } from 'next'
+
+limitLogins(keystoneContext.graphql.schema)
 
 export const config = {
   api: {

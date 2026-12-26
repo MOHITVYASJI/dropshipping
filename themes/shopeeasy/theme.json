@@ -1,6 +1,6 @@
 {
   "id": "shopeeasy",
-  "name": "Shopeeasy Mobile",
+  "name": "Bazzimar Mobile",
   "version": "1.0.0",
   "settings": [
     {
@@ -8,7 +8,8 @@
       "label": "Logo",
       "info": "Image URL. Without one, the shop name is shown.",
       "group": "Brand",
-      "type": "image"
+      "type": "image",
+      "default": "/images/brand/logo.png"
     },
     {
       "id": "logo_width",
@@ -20,7 +21,7 @@
       "max": 300,
       "step": 10,
       "unit": "px",
-      "default": 140
+      "default": 180
     },
     {
       "id": "favicon",
@@ -34,7 +35,7 @@
       "label": "Primary color",
       "group": "Colors",
       "type": "color",
-      "default": "#2874f0",
+      "default": "#0b1f4d",
       "info": "Header, buttons and highlights"
     },
     {
@@ -42,7 +43,7 @@
       "label": "Accent color",
       "group": "Colors",
       "type": "color",
-      "default": "#e5303a",
+      "default": "#f26a0d",
       "info": "The \"Still looking for these\" card, sale tags and Buy now"
     },
     {
@@ -165,7 +166,7 @@
       "label": "Header color",
       "group": "Header",
       "type": "color",
-      "default": "#2874f0",
+      "default": "#0b1f4d",
       "info": "The bar at the top with the search box and tabs"
     },
     {
@@ -255,28 +256,28 @@
       "label": "Tag and special price: from",
       "group": "Product cards",
       "type": "color",
-      "default": "#c2185b"
+      "default": "#0b1f4d"
     },
     {
       "id": "color_tag_end",
       "label": "Tag and special price: to",
       "group": "Product cards",
       "type": "color",
-      "default": "#e65100"
+      "default": "#f26a0d"
     },
     {
       "id": "color_buy_start",
       "label": "Buy now button: from",
       "group": "Buttons",
       "type": "color",
-      "default": "#ff9f00"
+      "default": "#ff9a0a"
     },
     {
       "id": "color_buy_end",
       "label": "Buy now button: to",
       "group": "Buttons",
       "type": "color",
-      "default": "#fb641b"
+      "default": "#f4590a"
     },
     {
       "id": "button_radius",
@@ -1348,7 +1349,7 @@
           "id": "heading",
           "label": "Heading",
           "type": "text",
-          "default": "Best of Shopeeasy"
+          "default": "Best of Bazzimar"
         },
         {
           "id": "collection",
@@ -1476,7 +1477,7 @@
           "id": "best",
           "type": "product-row",
           "settings": {
-            "heading": "Best of Shopeeasy"
+            "heading": "Best of Bazzimar"
           },
           "blocks": []
         },
@@ -1526,11 +1527,12 @@
   },
   "presets": {
     "flipkart": {
-      "name": "Blue",
-      "description": "Blue header, red accent",
+      "name": "Bazzimar",
+      "description": "Navy header, orange accent",
       "settings": {
-        "color_primary": "#2874f0",
-        "color_accent": "#e5303a"
+        "color_primary": "#0b1f4d",
+        "color_accent": "#f26a0d",
+        "color_header": "#0b1f4d"
       }
     },
     "sunset": {

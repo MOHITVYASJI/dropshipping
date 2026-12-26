@@ -9,7 +9,7 @@ export default async function Footer() {
   const { collections } = await getCollectionsList(0, 6)
   const { productCategories } = await getCategoriesList(0, 6)
   const store = await getStore()
-  const storeName = store?.name || "Shopeeasy"
+  const storeName = store?.name || "Bazzimar"
 
   return (
     <footer className="border-t border-border w-full">

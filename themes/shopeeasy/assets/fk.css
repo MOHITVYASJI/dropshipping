@@ -1,8 +1,8 @@
-/* Shopeeasy storefront: marketplace-style design system on top of shopnex.css. Mobile first.
+/* Bazzimar storefront: marketplace-style design system on top of shopnex.css. Mobile first.
    Colors come from Theme settings (--bs-primary, --ks-*); everything else is tuned here. */
 :root {
-  --fk-primary: var(--bs-primary, #2874f0);
-  --fk-accent: var(--ks-accent, #e5303a);
+  --fk-primary: var(--bs-primary, #0b1f4d);
+  --fk-accent: var(--ks-accent, #f26a0d);
   --fk-bg: #f1f3f6;
   --fk-ink: #1a1c20;
   --fk-mute: #6b7280;
@@ -242,10 +242,11 @@ a { text-underline-offset: 2px; }
 .ks-toast { position: fixed; z-index: 1100; left: 50%; bottom: 80px; transform: translateX(-50%); padding: 10px 16px; border-radius: 10px; background: #222; color: #fff; font-size: .9rem; }
 
 /* ── footer ── */
-.fk-footer { margin-top: 12px; background: #172337; color: #c9d1de; font-size: .88rem; }
+.fk-footer { margin-top: 12px; background: #08173a; color: #c9d1de; font-size: .88rem; }
 .fk-foot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; padding-block: 28px 20px; }
 .fk-foot-about, .fk-foot-contact { grid-column: 1 / -1; }
 .fk-foot-logo { color: #fff; font-size: 1.4rem; font-weight: 800; text-decoration: none; }
+.fk-foot-logo img { display: block; height: 40px; width: auto; max-width: 100%; background: #fff; border-radius: 8px; padding: 3px 8px; }
 .fk-foot-about p { margin: 8px 0 12px; max-width: 360px; line-height: 1.55; }
 .fk-foot-col h2 { margin: 0 0 10px; color: #8d99ae; font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 .fk-foot-col ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -406,7 +407,7 @@ body.fk-no-bottom { padding-bottom: 0; }
 .fk-tile-ph { background: linear-gradient(135deg, color-mix(in srgb, var(--fk-primary) 14%, #fff), color-mix(in srgb, var(--fk-primary) 28%, #fff)); }
 .fk-block h1.fk-h + .fk-tiles { margin-top: 4px; }
 
-/* ── sell on Shopeeasy (student sellers) ── */
+/* ── sell on Bazzimar (student sellers) ── */
 .fk-sell { max-width: 760px; }
 .fk-sell-lead { color: var(--fk-mute); line-height: 1.5; }
 .fk-sell-steps { padding-left: 20px; line-height: 1.8; margin: 12px 0 18px; }

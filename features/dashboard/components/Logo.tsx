@@ -8,8 +8,6 @@ const syne = Syne({
   adjustFontFallback: false,
 });
 
-const LOGO_COLOR = "#6366f1";
-
 interface LogoProps {
   className?: string;
   textClassName?: string;
@@ -33,10 +31,10 @@ export const Logo = ({
         isSidebar ? "gap-1.5" : "gap-3",
       )}
     >
-      <LogoIcon
-        className={cn("shrink-0", isSidebar ? "size-5" : "size-8", iconClassName)}
-        color={LOGO_COLOR}
-        suffix="-full"
+      <img
+        src="/images/brand/favicon.png"
+        alt=""
+        className={cn("shrink-0", isSidebar ? "size-6" : "size-9", iconClassName)}
       />
       <div className={cn("flex flex-col justify-center", isSidebar ? "-mt-0.5" : "-mt-1")}>
         <span
@@ -47,7 +45,7 @@ export const Logo = ({
             isSidebar ? "text-[15px] leading-none" : "text-xl",
           )}
         >
-          shopeeasy <span className="font-normal">admin</span>
+          bazzimar <span className="font-normal">admin</span>
         </span>
         <span
           className={cn(
