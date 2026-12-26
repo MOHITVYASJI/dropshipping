@@ -10,13 +10,22 @@ export async function copyAll(src, dst) {
   const counts = {}
   await dst.$transaction(
     async (tx) => {
-      await tx.$executeRawUnsafe('set local session_replication_role = replica') // lets rows arrive in any table order
+      // Neon forbids session_replication_role, so drop the foreign keys and put them back (re-checked) in the same transaction.
+      const fks = await tx.$queryRawUnsafe(`select conrelid::regclass::text t, quote_ident(conname) c, pg_get_constraintdef(oid) d
+        from pg_constraint where contype='f' and connamespace='public'::regnamespace`)
+      for (const f of fks) await tx.$executeRawUnsafe(`alter table ${f.t} drop constraint ${f.c}`)
       for (const t of tables) {
         const [{ d }] = await src.$queryRawUnsafe(`select coalesce(json_agg(to_jsonb(x)), '[]'::json)::text d from "${t}" x`)
         const rows = JSON.parse(d)
         for (let i = 0; i < rows.length; i += 200)
           await tx.$executeRawUnsafe(`insert into "${t}" select r.* from json_populate_recordset(null::"${t}", $1::json) r`, JSON.stringify(rows.slice(i, i + 200)))
         counts[t] = rows.length
+      }
+      for (const f of fks) await tx.$executeRawUnsafe(`alter table ${f.t} add constraint ${f.c} ${f.d}`)
+      // Sequences are not rows: without this the next order number would start again from 1.
+      for (const { s } of await src.$queryRawUnsafe("select sequencename::text s from pg_sequences where schemaname='public' and last_value is not null")) {
+        const [{ v }] = await src.$queryRawUnsafe(`select last_value::text v from "${s}"`)
+        await tx.$executeRawUnsafe(`select setval('"${s}"', ${BigInt(v)})`)
       }
     },
     { timeout: 300_000 },
@@ -38,7 +47,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     try {
       console.log('copy-db:', JSON.stringify(await copyAll(src, dst)))
     } catch (e) {
-      console.error('copy-db failed (nothing was written):', e.message)
+      console.error('copy-db failed (nothing was written):', e.message || e)
       process.exitCode = 1
     } finally {
       await src.$disconnect(); await dst.$disconnect()
