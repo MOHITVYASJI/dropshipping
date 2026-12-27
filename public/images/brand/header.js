@@ -11,10 +11,6 @@
     onScroll()
   }
 
-  document.addEventListener('click', (e) => {
-    if (e.target.closest?.('[data-orb]')) document.querySelector('[data-spin-open]')?.click()
-  })
-
   // Typing placeholder
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let word = 0, at = 0, step = 1

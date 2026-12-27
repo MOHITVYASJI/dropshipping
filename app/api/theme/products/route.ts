@@ -3,29 +3,10 @@
 //   ?similar=a,b&limit=6  products from the same collections as those, minus them (newest first)
 import { NextResponse } from 'next/server'
 import { storefrontApi } from '@/features/theme-engine/api'
-import { priceOf } from '@/features/theme-engine/play'
+import { card } from '@/features/theme-engine/card'
 import type { Product } from '@/features/theme-engine/sdk'
 
 const list = (v: string | null) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 30)
-
-const card = (p: Product) => {
-  const now = p.priceRange.minVariantPrice.amountMinor
-  const was = p.compareAtPriceRange?.maxVariantPrice.amountMinor ?? 0
-  return {
-    id: p.id,
-    handle: p.handle,
-    title: p.title,
-    brand: p.vendor,
-    image: p.featuredImage?.url ?? '',
-    price: priceOf(p),
-    was: was > now ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: p.priceRange.minVariantPrice.currencyCode }).format(was / 100) : '',
-    off: was > now ? Math.round(((was - now) / was) * 100) : 0,
-    badge: String(p.customFields._badge ?? ''),
-    rating: Number(p.customFields._rating ?? 0),
-    ratingCount: Number(p.customFields._rating_count ?? 0),
-    special: Boolean(p.customFields._special_price),
-  }
-}
 
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams

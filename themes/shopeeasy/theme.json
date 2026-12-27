@@ -207,6 +207,28 @@
       "info": "Appears only when you have Spin offers"
     },
     {
+      "id": "show_ai_assistant",
+      "label": "Show Bazzimar AI on the home page",
+      "group": "Bazzimar AI",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "ai_greeting",
+      "label": "First message",
+      "group": "Bazzimar AI",
+      "type": "text",
+      "default": "Hi, how can I help you today?"
+    },
+    {
+      "id": "ai_suggestions",
+      "label": "Suggested questions",
+      "group": "Bazzimar AI",
+      "type": "text",
+      "default": "Birthday gift for my sister, Anniversary gift under 1000, T-shirts for my friend",
+      "info": "Separate with commas"
+    },
+    {
       "id": "show_bottom_nav",
       "label": "Show the bottom bar on mobile",
       "group": "Header",

@@ -61,21 +61,19 @@ a { text-underline-offset: 2px; }
 /* ── bottom bar (phones): a floating pill, the current page in its own bubble ── */
 .fk-bottom { position: fixed; z-index: 40; left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); display: flex; height: 62px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); box-shadow: 0 6px 24px rgba(16,24,40,.2); animation: fk-rise .35s ease-out; }
 .fk-bottom a, .fk-bottom button { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: 999px; background: none; color: #3a4150; font-size: .68rem; text-decoration: none; transition: transform .15s, background-color .2s; }
-.fk-bottom a:active, .fk-bottom button:active, .fk-orb:active { transform: scale(.9); }
+.fk-bottom a:active, .fk-bottom button:active, .fk-ai-btn:active { transform: scale(.9); }
 .fk-bottom svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .fk-bottom .on { color: var(--fk-primary); font-weight: 700; background: #e9ebf1; animation: fk-pop .35s ease-out; }
 .fk-bottom .on svg { fill: color-mix(in srgb, var(--fk-primary) 85%, transparent); }
 .fk-bottom .fk-badge { top: 3px; right: calc(50% - 22px); box-shadow: 0 0 0 2px #fff; }
-/* round offers button beside the bar, only when the spin wheel has offers */
-.fk-orb { display: none; position: fixed; z-index: 40; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); width: 62px; height: 62px; place-items: center; border: 4px solid #fff; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #3b4cf0, var(--fk-accent) 75%); color: #fff; box-shadow: 0 6px 24px rgba(16,24,40,.25); animation: fk-rise .35s ease-out; }
-.fk-orb svg { width: 30px; height: 30px; }
-@media (max-width: 991px) {
-  body:has(.fk-wheel:not([hidden])):not(.fk-no-wheel):not(.fk-no-bottom):not(.ks-page-product) .fk-orb { display: grid; }
-  body:has(.fk-wheel:not([hidden])):not(.fk-no-wheel) .fk-bottom { right: 80px; }
-}
+/* Bazzimar AI button (home page): beside the bottom bar on phones, bottom right on computers */
+.fk-ai-btn { position: fixed; z-index: 41; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); width: 66px; height: 66px; padding: 0; overflow: hidden; border: 3px solid #fff; border-radius: 22px; background: #070b2a; box-shadow: 0 6px 24px rgba(16,24,40,.3); animation: fk-rise .35s ease-out; }
+.fk-ai-btn video { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 991px) { body:has(.fk-ai-btn):not(.fk-no-bottom) .fk-bottom { right: 84px; } }
+@media (min-width: 992px) { .fk-ai-btn { right: 24px; bottom: 24px; width: 92px; height: 95px; } }
 @keyframes fk-rise { from { opacity: 0; translate: 0 24px; } }
 @keyframes fk-pop { from { scale: .7; } 60% { scale: 1.06; } }
-@media (prefers-reduced-motion: reduce) { .fk-bottom, .fk-bottom .on, .fk-orb { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fk-bottom, .fk-bottom .on, .fk-ai-btn { animation: none; } }
 
 /* ── voice search and the header that shrinks on scroll ── */
 .fk-mic { display: none; flex: none; width: 44px; height: 100%; place-items: center; border: 0; background: none; color: #5b6270; }
@@ -501,3 +499,32 @@ body.fk-no-bottom { padding-bottom: 0; }
 .fk-sell-stats b { font-size: 1.2rem; }
 .fk-sell-stats .is-main { grid-column: 1 / -1; background: #f3f8ff; }
 .fk-header-media { filter: brightness(.82); } /* keeps the white icons readable on a light picture */
+
+/* ── Ask AI chat ── */
+.fk-ai { position: fixed; inset: 0; z-index: 1200; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0,0,0,.5); }
+.fk-ai[hidden] { display: none; }
+.fk-ai-box { display: flex; flex-direction: column; width: 100%; max-width: 560px; height: 72dvh; margin: 0 auto; border-radius: 20px 20px 0 0; background: #fff; color: var(--fk-ink); animation: fk-rise .25s ease-out; transition: height .25s; }
+.fk-ai.talking .fk-ai-box { height: 100dvh; border-radius: 0; }
+.fk-ai-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+.fk-ai-head img { width: 36px; height: 37px; border-radius: 10px; }
+.fk-ai-head b { flex: 1; font-size: 1.2rem; }
+.fk-ai-head button { border: 0; background: none; font-size: 2rem; line-height: 1; color: #333; }
+.fk-ai-log { flex: 1; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; padding: 4px 16px 12px; }
+.fk-ai-log > :first-child { margin-top: auto; }
+.fk-ai-me { align-self: flex-end; max-width: 80%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: #eef0f4; }
+.fk-ai-bot { margin: 0; white-space: pre-line; line-height: 1.5; }
+.fk-ai-chips { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.fk-ai-chips button { padding: 10px 18px; border: 1.5px solid transparent; border-radius: 999px; background: linear-gradient(#fff,#fff) padding-box, linear-gradient(90deg, #6a2bd9, var(--fk-accent)) border-box; text-align: left; font-size: .92rem; }
+.fk-ai-cards { display: flex; flex: none; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+.fk-ai-card { flex: none; display: flex; flex-direction: column; gap: 4px; width: 160px; padding: 8px; border: 1px solid var(--fk-line); border-radius: 14px; }
+.fk-ai-card a { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
+.fk-ai-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #f1f3f6; }
+.fk-ai-card span { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: .84rem; font-weight: 600; }
+.fk-ai-card small { color: var(--fk-green); font-weight: 700; }
+.fk-ai-card s { color: var(--fk-mute); margin-right: 6px; font-weight: 400; }
+.fk-ai-card button { margin-top: auto; padding: 7px; border: 0; border-radius: 10px; background: #eeecfb; font-size: .82rem; font-weight: 600; }
+.fk-ai-form { display: flex; align-items: center; gap: 6px; height: 56px; margin: 0 12px calc(12px + env(safe-area-inset-bottom)); padding: 0 8px 0 16px; border: 4px solid #e9e7fb; border-radius: 18px; }
+.fk-ai-form input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font-size: 1rem; }
+.fk-ai-send { width: 40px; height: 40px; border: 0; border-radius: 12px; background: var(--fk-primary); color: #fff; font-size: 1.1rem; }
+body:has(.fk-ai:not([hidden])) { overflow: hidden; }
+@media (min-width: 992px) { .fk-ai { align-items: flex-end; background: transparent; pointer-events: none; padding: 0 24px 24px 0; } .fk-ai-box, .fk-ai.talking .fk-ai-box { pointer-events: auto; width: 420px; margin: 0; height: min(640px, 85dvh); border-radius: 20px; box-shadow: 0 12px 48px rgba(16,24,40,.3); } body:has(.fk-ai:not([hidden])) { overflow: auto; } }

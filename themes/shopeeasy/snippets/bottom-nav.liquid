@@ -6,4 +6,8 @@
   <a href="{{ routes.account_url | default: '/account' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/></svg>Account</a>
   <button type="button" data-cart-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.500 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.200"/><circle cx="18" cy="20" r="1.200"/></svg>Cart<span class="fk-badge" data-cart-count hidden>0</span></button>
 </nav>
-<button type="button" class="fk-orb" data-orb aria-label="Spin and win offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g class="fk-wheel-spin"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></g></svg></button>
+{%- if request.path == '/' and settings.show_ai_assistant %}
+<button type="button" class="fk-ai-btn" data-ai-open data-greeting="{{ settings.ai_greeting | escape }}" data-chips="{{ settings.ai_suggestions | escape }}" aria-label="Ask Bazzimar AI">
+  <video src="/images/brand/ai.mp4" poster="/images/brand/ai.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+</button>
+{%- endif %}
