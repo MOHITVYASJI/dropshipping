@@ -3,6 +3,7 @@ import { LOGIN_VIEW } from "@/features/storefront/modules/account/templates/logi
 import ErrorMessage from "@/features/storefront/modules/checkout/components/error-message" 
 import { SubmitButton } from "@/features/storefront/modules/checkout/components/submit-button" 
 import { Input } from "@/components/ui/input"
+import { keepTyped } from "../keep-typed"
 import { Label } from "@/components/ui/label"
 import { EyeIcon, EyeOffIcon } from "lucide-react"
 import { useState } from "react"
@@ -27,7 +28,7 @@ const Login = ({ setCurrentView }: Props) => {
       <p className="text-center text-sm leading-6 font-normal text-foreground mb-6">
         Sign in to see your orders, wishlist and saved addresses.
       </p>
-      <form className="w-full" action={formAction}>
+      <form className="w-full" action={formAction} ref={keepTyped}>
         <div className="flex flex-col w-full gap-y-2">
           <div className="flex flex-col space-y-2">
            

@@ -8,6 +8,7 @@ import ErrorMessage from "@/features/storefront/modules/checkout/components/erro
 import { SubmitButton } from "@/features/storefront/modules/checkout/components/submit-button" 
 import { signUp } from "@/features/storefront/lib/data/user" 
 import { Input } from "@/components/ui/input"
+import { keepTyped } from "../keep-typed"
 
 type Props = {
   setCurrentView: (view: LOGIN_VIEW) => void
@@ -25,7 +26,7 @@ const Register = ({ setCurrentView }: Props) => {
       <p className="text-center text-sm leading-6 font-normal text-foreground mb-4">
         Save your address and track your orders.
       </p>
-      <form className="w-full flex flex-col" action={formAction}>
+      <form className="w-full flex flex-col" action={formAction} ref={keepTyped}>
         <div className="flex flex-col w-full gap-y-2">
           <Input
             className="h-12"

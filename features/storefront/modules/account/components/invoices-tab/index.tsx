@@ -27,7 +27,7 @@ const InvoicesTab = ({ customer, invoices }: InvoicesTabProps) => {
             <Receipt className="h-12 w-12 text-muted-foreground mb-4" />
             <h3 className="text-lg font-semibold mb-2">No paid invoices</h3>
             <p className="text-muted-foreground text-center">
-              Your paid invoices will appear here once you complete payments through the Business Account page.
+              Invoices are for business accounts. Your other purchases are listed under Orders.
             </p>
           </CardContent>
         </Card>

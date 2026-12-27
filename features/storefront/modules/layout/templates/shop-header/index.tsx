@@ -27,8 +27,8 @@ export default async function ShopHeader() {
         </form>
         <nav className="ml-auto flex items-center gap-4 sm:gap-6">
           <a href="/search" className={`${link} sm:hidden`} aria-label="Search"><Search size={20} /></a>
-          <LocalizedClientLink href="/account" className={link} data-testid="nav-account-link"><User size={18} /><span className="hidden sm:inline">Account</span></LocalizedClientLink>
-          <a href="/wishlist" className={link}><Heart size={18} /><span className="hidden sm:inline">Wishlist</span></a>
+          <LocalizedClientLink href="/account" className={link} data-testid="nav-account-link" aria-label="Account"><User size={18} /><span className="hidden sm:inline">Account</span></LocalizedClientLink>
+          <a href="/wishlist" className={link} aria-label="Wishlist"><Heart size={18} /><span className="hidden sm:inline">Wishlist</span></a>
           <div className="hidden text-sm font-medium text-white sm:block [&_a]:text-white [&_button]:text-white">
             <Suspense fallback={<LocalizedClientLink href="/cart" className={link}>Cart (0)</LocalizedClientLink>}>
               <CartButton />

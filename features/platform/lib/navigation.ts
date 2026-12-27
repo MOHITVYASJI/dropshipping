@@ -27,7 +27,8 @@ import {
   Receipt,
   FileText,
   Palette,
-  Zap
+  Zap,
+  Calculator
 } from 'lucide-react';
 
 export interface PlatformNavItem {
@@ -95,6 +96,14 @@ export const platformNavItems: PlatformNavItem[] = [
     color: 'indigo',
     description: 'Trending search phrases in India and product ideas you do not sell yet.',
     icon: BarChart3,
+    group: 'standalone'
+  },
+  {
+    title: 'Calculator',
+    href: '/platform/calculator',
+    color: 'indigo',
+    description: 'Profit and loss, cash flow, pricing, GST, ROI, break-even, depreciation and EMI.',
+    icon: Calculator,
     group: 'standalone'
   },
   {

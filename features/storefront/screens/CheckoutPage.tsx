@@ -49,7 +49,7 @@ export function CheckoutLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="w-full bg-background relative">
+    <div className="w-full bg-background relative" style={{ "--store-primary": "#0b1f4d", "--color-primary": "#0b1f4d", "--color-primary-foreground": "#fff" } as React.CSSProperties}>
       <div className="h-16 bg-background border-b ">
         <nav className="flex h-full items-center max-w-[1440px] w-full mx-auto px-6 justify-between">
           <LocalizedClientLink

@@ -30,6 +30,11 @@ export async function handleThemeRoutes(request: NextRequest) {
   const { pathname, search } = request.nextUrl
   const preview = request.nextUrl.searchParams.has(THEME_PREVIEW_PARAM)
   const bare = pathname.replace(COUNTRY_PREFIX, '') || '/'
+  // the old React catalogue looked unlike the rest of the shop: send it to the theme's pages
+  if (bare === '/store' && !request.cookies.has('fk_react') && (await themeIsLive())) {
+    const q = request.nextUrl.searchParams.get('q')
+    return NextResponse.redirect(new URL(q ? `/search?q=${encodeURIComponent(q)}` : '/collections/all', request.url))
+  }
   if (!THEME_PATH.test(bare)) return null
   if (!preview && request.cookies.has('fk_react')) return null // theme render failed a moment ago: built-in store (app/theme-render)
   if (!preview && !(await themeIsLive())) return null

@@ -23,21 +23,21 @@ const FilterRadioGroup = ({
   return (
     <div className="flex gap-x-3 flex-col gap-y-3">
       <p className="text-xs font-medium leading-5 text-muted-foreground">{title}</p>
-      <RadioGroup data-testid={dataTestId} onValueChange={handleChange} value={value}>
+      <RadioGroup className="flex flex-wrap gap-2 lg:flex-col lg:gap-1" data-testid={dataTestId} onValueChange={handleChange} value={value}>
         {items?.map((i) => (
           <div
             key={i.value}
             className={cn(
               "relative flex gap-2 rounded-md py-1.5 pr-3 text-sm transition cursor-pointer",
               i.value === value
-                ? "pl-4 rounded bg-white text-blue-600 shadow ring-1 ring-gray-200 dark:bg-gray-900 dark:text-blue-500 dark:ring-gray-800"
+                ? "pl-4 rounded bg-white text-primary shadow ring-1 ring-gray-200 dark:bg-gray-900 dark:text-blue-500 dark:ring-gray-800"
                 : "pl-4 text-gray-700 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-50"
             )}
             onClick={() => handleChange(i.value)}
           >
             {i.value === value && (
               <div
-                className="absolute left-1.5 top-1/2 h-5 w-px -translate-y-1/2 bg-blue-500 dark:bg-blue-500"
+                className="absolute left-1.5 top-1/2 h-5 w-px -translate-y-1/2 bg-primary"
                 aria-hidden="true"
               />
             )}

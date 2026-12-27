@@ -21,7 +21,7 @@ export async function MainLayout({ children }: { children: React.ReactNode }) {
     >
       <StoreTheme />
       <ShopHeader />
-      <div className="min-h-[70vh] bg-[#f1f3f6]" style={{ "--color-primary": "var(--ks-header, #0b1f4d)", "--color-primary-foreground": "#fff", "--color-ring": "#f26a0d" } as React.CSSProperties}>{children}</div>
+      <div className="min-h-[70vh] bg-[#f1f3f6]" style={{ "--store-primary": "var(--ks-header, #0b1f4d)", "--color-primary": "var(--ks-header, #0b1f4d)", "--color-primary-foreground": "#fff", "--color-ring": "#f26a0d" } as React.CSSProperties}>{children}</div>
       <Footer />
       <BottomNav />
       <FloatingOutsideCart>

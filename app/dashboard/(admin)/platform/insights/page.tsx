@@ -9,7 +9,7 @@ const DAYS = 30
 
 const Table = ({ head, rows }: { head: string[]; rows: (string | number)[][] }) => (
   <table className="w-full text-sm">
-    <thead><tr className="text-left text-muted-foreground">{head.map((h) => <th key={h} className="py-1 pr-4 font-medium">{h}</th>)}</tr></thead>
+    <thead><tr className="text-left text-muted-foreground">{head.map((h, i) => <th key={i} className="py-1 pr-4 font-medium">{h}</th>)}</tr></thead>
     <tbody>{rows.length ? rows.map((r, i) => <tr key={i} className="border-t">{r.map((c, j) => <td key={j} className="py-1.5 pr-4">{c}</td>)}</tr>) : <tr><td className="py-3 text-muted-foreground" colSpan={head.length}>Nothing yet. Numbers appear as visitors browse the store.</td></tr>}</tbody>
   </table>
 )

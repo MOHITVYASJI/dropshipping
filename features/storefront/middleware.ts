@@ -112,7 +112,7 @@ export async function handleStorefrontRoutes(request: NextRequest, user: any | n
   let response;
 
   // Handle country code redirect
-  const urlHasCountryCode = countryCode && request.nextUrl.pathname.split("/")[1]?.includes(countryCode);
+  const urlHasCountryCode = countryCode && request.nextUrl.pathname.split("/")[1]?.toLowerCase() === countryCode;
   if (!urlHasCountryCode && countryCode) {
     const redirectPath = request.nextUrl.pathname === "/" ? "" : request.nextUrl.pathname;
     const queryString = request.nextUrl.search ? request.nextUrl.search : "";
