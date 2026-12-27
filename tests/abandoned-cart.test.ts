@@ -39,7 +39,7 @@ test("an idle cart gets one recovery email with a working resume link; fresh, st
   assert.equal(link.searchParams.get("c"), "us");
   const proof = link.searchParams.get("p")!;
   assert.equal(cartIdFromProof(proof), "c1");
-  assert.ok(verifyCartProof(proof, "c1"));
+  assert.ok(verifyCartProof(proof, "c1", { now: now.getTime() / 1000 })); // the fixed date of this test, not today
   assert.equal(carts[3].abandonedEmailSent, true);
   assert.equal(carts[1].abandonedEmailSent, false);
 });
