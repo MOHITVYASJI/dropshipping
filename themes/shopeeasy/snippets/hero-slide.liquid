@@ -1,29 +1,20 @@
 {%- comment -%}
-  One slide of the hero carousel (sections/hero-carousel.liquid). Params: image, color (background when there is no image), heading, text, label, link, first (the
-  first slide is active and its heading the page's h1), attrs (the block's editor attributes)
+  One slide of the hero carousel (sections/hero-carousel.liquid). Params: image (picture, GIF or video: it fills the
+  banner and is the whole link), wide, color (background for a text slide), heading, text, label, link, first, attrs
 {%- endcomment -%}
 <div {{ attrs }} class="carousel-item{% if first %} active{% endif %}">
   <div class="ks-hero-slide"{% if image == blank and color != blank %} style="background: linear-gradient(115deg, {{ color }}, color-mix(in srgb, {{ color }} 55%, #000))"{% endif %}>
     {%- if image != blank %}
-      <img src="{{ image }}" alt="" class="ks-hero-image"{% unless first %} loading="lazy"{% endunless %}>
-    {%- endif %}
-    {%- if image != blank %}<div class="ks-hero-overlay"></div>{% endif %}
-    <div class="container">
+      {% render 'media', src: image, wide: wide, class: 'ks-hero-image', alt: heading, eager: first %}
+    {%- else %}
       <div class="ks-hero-content">
         {%- if heading != blank %}
-          {%- if first %}
-            <h1 class="fk-hero-h">{{ heading }}</h1>
-          {%- else %}
-            <h2 class="fk-hero-h">{{ heading }}</h2>
-          {%- endif %}
+          {%- if first %}<h1 class="fk-hero-h">{{ heading }}</h1>{% else %}<h2 class="fk-hero-h">{{ heading }}</h2>{% endif %}
         {%- endif %}
-        {%- if text != blank %}
-          <p class="fk-hero-p">{{ text }}</p>
-        {%- endif %}
-        {%- if label != blank and link != blank %}
-          <a href="{{ link }}" class="fk-hero-btn">{{ label }}</a>
-        {%- endif %}
+        {%- if text != blank %}<p class="fk-hero-p">{{ text }}</p>{% endif %}
+        {%- if label != blank and link != blank %}<span class="fk-hero-btn">{{ label }}</span>{% endif %}
       </div>
-    </div>
+    {%- endif %}
+    {%- if link != blank %}<a class="fk-slide-link" href="{{ link }}" aria-label="{{ heading | default: label | default: 'Open offer' }}"></a>{% endif %}
   </div>
 </div>

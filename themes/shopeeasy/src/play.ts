@@ -9,7 +9,35 @@ if (root) {
   const list = sheet.querySelector<HTMLElement>('[data-sheet-list]')!
   let openId = ''
 
+  const WATCHED = 'fk_watched'
+  const watched = (): string[] => {
+    try {
+      return JSON.parse(localStorage.getItem(WATCHED) || '[]')
+    } catch {
+      return []
+    }
+  }
+
+  // "Replay": the reels this visitor has watched, newest first, copied from the grid's tiles
+  function replayRow() {
+    const tiles = watched().flatMap((id) => {
+      const t = document.querySelector(`[data-tile="${CSS.escape(id)}"]`)?.cloneNode(true) as HTMLElement | undefined
+      if (!t) return []
+      t.removeAttribute('data-tile')
+      t.insertAdjacentHTML('beforeend', '<span class="fk-again">Replay</span>')
+      return [t]
+    })
+    const row = document.querySelector<HTMLElement>('[data-replay]')!
+    row.querySelector('[data-replay-list]')!.replaceChildren(...tiles)
+    row.hidden = !tiles.length
+  }
+
   function mount(r: HTMLElement) {
+    try {
+      localStorage.setItem(WATCHED, JSON.stringify([r.dataset.reel!, ...watched().filter((id) => id !== r.dataset.reel)].slice(0, 12)))
+    } catch {
+      /* private mode: no Replay row */
+    }
     const media = r.querySelector<HTMLElement>('.fk-reel-media')!
     if (media.firstElementChild) return
     const src = r.dataset.src!
@@ -41,7 +69,32 @@ if (root) {
     { root, threshold: 0.6 },
   )
   reels.forEach((r) => seen.observe(r))
-  if (location.hash) root.querySelector(location.hash.replace(/[^#\w-]/g, ''))?.scrollIntoView()
+
+  // The full-screen player follows the address (#r-<id>), so the phone's back button closes it.
+  let opened = false
+  function show() {
+    const reel = reels.find((r) => `#${r.id}` === location.hash)
+    root!.hidden = !reel
+    document.body.classList.toggle('fk-watching', !!reel)
+    if (reel) {
+      reel.scrollIntoView()
+      mount(reel)
+    } else {
+      reels.forEach(unmount)
+      sheet.hidden = true
+      replayRow()
+    }
+  }
+  addEventListener('hashchange', () => {
+    opened = true
+    show()
+  })
+  root.querySelector('[data-play-close]')!.addEventListener('click', () => {
+    if (opened) return history.back()
+    history.replaceState(null, '', location.pathname)
+    show()
+  })
+  show()
 
   // hearts the visitor already gave
   getState().then((s) => s.liked.forEach((id) => root.querySelector(`[data-reel="${CSS.escape(id)}"] [data-like]`)?.classList.add('is-on')))

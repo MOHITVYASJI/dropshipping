@@ -1,5 +1,6 @@
 import { keystoneContext } from '../../features/keystone/context'
 import { useMcpScopeGuard } from '../../features/keystone/mcp-oauth/guard'
+import { optimizeUploads } from '../../features/keystone/media/optimize'
 import { limitLogins } from '../../features/keystone/security/login-limit'
 import { createYoga } from "graphql-yoga";
 import processRequest from "graphql-upload/processRequest.js";
@@ -17,6 +18,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const contentType = req.headers["content-type"];
   if (contentType?.startsWith("multipart/form-data")) {
     req.body = await processRequest(req, res);
+    optimizeUploads(req.body);
   }
 
   return createYoga({

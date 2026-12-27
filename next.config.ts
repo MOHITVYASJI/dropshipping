@@ -5,7 +5,7 @@ const s3Hostname = process.env.S3_ENDPOINT ? process.env.S3_ENDPOINT.replace(/^h
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  serverExternalPackages: ['graphql'],
+  serverExternalPackages: ['graphql', 'ffmpeg-static', 'sharp'],
   experimental: {
     serverActions: {
       bodySizeLimit: '10mb',
@@ -25,7 +25,9 @@ const nextConfig: NextConfig = {
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
     ];
-    return [{ source: '/:path*', headers: security }, { source: '/images/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] }];
+    return [{ source: '/:path*', headers: security }, { source: '/images/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
+      // The service worker lives under /images (the proxy skips it there) but has to control the whole site
+      { source: '/images/brand/sw.js', headers: [{ key: 'Service-Worker-Allowed', value: '/' }, { key: 'Cache-Control', value: 'no-cache' }] }];
   },
   images: {
     remotePatterns: [

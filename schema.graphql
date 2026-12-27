@@ -7838,6 +7838,62 @@ input AdSpendCreateInput {
   updatedAt: DateTime
 }
 
+type PushSubscription {
+  id: ID!
+  endpoint: String
+  p256dh: String
+  auth: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input PushSubscriptionWhereUniqueInput {
+  id: ID
+  endpoint: String
+}
+
+input PushSubscriptionWhereInput {
+  AND: [PushSubscriptionWhereInput!]
+  OR: [PushSubscriptionWhereInput!]
+  NOT: [PushSubscriptionWhereInput!]
+  id: IDFilter
+  endpoint: StringFilter
+  p256dh: StringFilter
+  auth: StringFilter
+  createdAt: DateTimeFilter
+  updatedAt: DateTimeFilter
+}
+
+input PushSubscriptionOrderByInput {
+  id: OrderDirection
+  endpoint: OrderDirection
+  p256dh: OrderDirection
+  auth: OrderDirection
+  createdAt: OrderDirection
+  updatedAt: OrderDirection
+}
+
+input PushSubscriptionUpdateInput {
+  endpoint: String
+  p256dh: String
+  auth: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input PushSubscriptionUpdateArgs {
+  where: PushSubscriptionWhereUniqueInput!
+  data: PushSubscriptionUpdateInput!
+}
+
+input PushSubscriptionCreateInput {
+  endpoint: String
+  p256dh: String
+  auth: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
 type ReelLike {
   id: ID!
   reel: Reel
@@ -11476,6 +11532,12 @@ type Mutation {
   updateAdSpends(data: [AdSpendUpdateArgs!]!): [AdSpend]
   deleteAdSpend(where: AdSpendWhereUniqueInput!): AdSpend
   deleteAdSpends(where: [AdSpendWhereUniqueInput!]!): [AdSpend]
+  createPushSubscription(data: PushSubscriptionCreateInput!): PushSubscription
+  createPushSubscriptions(data: [PushSubscriptionCreateInput!]!): [PushSubscription]
+  updatePushSubscription(where: PushSubscriptionWhereUniqueInput!, data: PushSubscriptionUpdateInput!): PushSubscription
+  updatePushSubscriptions(data: [PushSubscriptionUpdateArgs!]!): [PushSubscription]
+  deletePushSubscription(where: PushSubscriptionWhereUniqueInput!): PushSubscription
+  deletePushSubscriptions(where: [PushSubscriptionWhereUniqueInput!]!): [PushSubscription]
   createReelLike(data: ReelLikeCreateInput!): ReelLike
   createReelLikes(data: [ReelLikeCreateInput!]!): [ReelLike]
   updateReelLike(where: ReelLikeWhereUniqueInput!, data: ReelLikeUpdateInput!): ReelLike
@@ -11956,6 +12018,9 @@ type Query {
   adSpend(where: AdSpendWhereUniqueInput!): AdSpend
   adSpends(where: AdSpendWhereInput! = {}, orderBy: [AdSpendOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: AdSpendWhereUniqueInput): [AdSpend!]
   adSpendsCount(where: AdSpendWhereInput! = {}): Int
+  pushSubscription(where: PushSubscriptionWhereUniqueInput!): PushSubscription
+  pushSubscriptions(where: PushSubscriptionWhereInput! = {}, orderBy: [PushSubscriptionOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: PushSubscriptionWhereUniqueInput): [PushSubscription!]
+  pushSubscriptionsCount(where: PushSubscriptionWhereInput! = {}): Int
   reelLike(where: ReelLikeWhereUniqueInput!): ReelLike
   reelLikes(where: ReelLikeWhereInput! = {}, orderBy: [ReelLikeOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ReelLikeWhereUniqueInput): [ReelLike!]
   reelLikesCount(where: ReelLikeWhereInput! = {}): Int

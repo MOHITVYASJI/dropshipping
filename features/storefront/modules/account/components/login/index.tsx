@@ -23,9 +23,9 @@ const Login = ({ setCurrentView }: Props) => {
       className="max-w-sm w-full flex flex-col items-center"
       data-testid="login-page"
     >
-      <h1 className="text-base leading-6 font-semibold uppercase mb-6">Welcome back</h1>
-      <p className="text-center text-sm leading-6 font-normal text-foreground mb-8">
-        Sign in to access an enhanced shopping experience.
+      <h1 className="mb-1 text-xl font-bold">Welcome back</h1>
+      <p className="text-center text-sm leading-6 font-normal text-foreground mb-6">
+        Sign in to see your orders, wishlist and saved addresses.
       </p>
       <form className="w-full" action={formAction}>
         <div className="flex flex-col w-full gap-y-2">
@@ -33,6 +33,8 @@ const Login = ({ setCurrentView }: Props) => {
            
             <Input
               id="email"
+              aria-label="Email"
+              className="h-12"
               name="email"
               type="email"
               placeholder="Email"
@@ -53,7 +55,8 @@ const Login = ({ setCurrentView }: Props) => {
                 autoComplete="current-password"
                 required
                 data-testid="password-input"
-                className="pe-9"
+                aria-label="Password"
+                className="h-12 pe-9"
               />
               <button
                 className="text-muted-foreground/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center rounded-e-md transition-[color,box-shadow] outline-none focus:z-10 focus-visible:ring-[3px] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
@@ -73,7 +76,7 @@ const Login = ({ setCurrentView }: Props) => {
           </div>
         </div>
         <ErrorMessage error={message} data-testid="login-error-message" />
-        <SubmitButton data-testid="sign-in-button" className="w-full mt-6">
+        <SubmitButton data-testid="sign-in-button" className="h-12 w-full mt-6 rounded-lg border-0 bg-none bg-[#f26a0d] text-base font-bold text-white hover:bg-[#dd5e06]">
           Sign in
         </SubmitButton>
       </form>

@@ -1,6 +1,7 @@
 {%- comment -%} "Still looking for these?": the visitor's recently viewed products, filled in by the browser (no history: hidden) {%- endcomment -%}
 <section class="fk-block fk-viewed" data-fk-viewed hidden>
-  <div class="fk-viewed-card">
+  <div class="fk-viewed-card"{% if section.settings.color != blank %} style="background-color: {{ section.settings.color }}"{% endif %}>
+    {%- if section.settings.media != blank %}{% render 'media', src: section.settings.media, class: 'fk-viewed-bg' %}{% endif %}
     <h2 class="fk-h">{{ section.settings.heading }}</h2>
     <div class="fk-hscroll" data-fk-viewed-list></div>
   </div>

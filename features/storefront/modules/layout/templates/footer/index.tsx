@@ -1,115 +1,53 @@
-import { cn } from "@/lib/utils";
-import { getCategoriesList } from "@/features/storefront/lib/data/categories"
-import { getCollectionsList } from "@/features/storefront/lib/data/collections"
 import LocalizedClientLink from "@/features/storefront/modules/common/components/localized-client-link"
 import Logo from "@/features/storefront/modules/layout/components/logo"
-import { getStore } from "@/features/storefront/lib/data/store"
+import { getBusinessDetails } from "@/features/storefront/lib/business"
 
+// Same navy footer as the theme pages (themes/shopeeasy/snippets/footer.liquid).
 export default async function Footer() {
-  const { collections } = await getCollectionsList(0, 6)
-  const { productCategories } = await getCategoriesList(0, 6)
-  const store = await getStore()
-  const storeName = store?.name || "Bazzimar"
+  const { storeName, email, address, contacts } = await getBusinessDetails()
+  const columns: [string, [string, string][]][] = [
+    ["Shop", [["All products", "/products"], ["Categories", "/categories"], ["Play", "/play"], ["Wishlist", "/wishlist"], ["Sell on Bazzimar", "/sell"], ["My account", "/account"]]],
+    ["Policies", [["Shipping", "/policies/shipping"], ["Returns", "/policies/returns"], ["Privacy", "/policies/privacy"], ["Terms", "/policies/terms"], ["Customer service", "/customer-service"]]],
+  ]
 
   return (
-    <footer className="border-t border-border w-full">
-      <div className="max-w-[1440px] mx-auto px-6 flex flex-col">
-        <div className="flex flex-col gap-y-6 sm:flex-row items-start justify-between pt-16 pb-12 sm:pt-20 sm:pb-16">
-          <div>
-            <Logo />
-          </div>
-          <div className="text-xs leading-5 font-normal gap-10 md:gap-x-16 grid grid-cols-2 sm:grid-cols-3">
-            {productCategories && productCategories?.length > 0 && (
-              <div className="flex flex-col gap-y-2">
-                <span className="text-[0.8125rem] leading-[1.375rem] font-medium text-foreground">
-                  Categories
-                </span>
-                <ul className="grid grid-cols-1 gap-2">
-                  {productCategories?.slice(0, 6).map((c: any) => {
-                    if (c.parentCategory) {
-                      return
-                    }
-
-                    const children =
-                      c.categoryChildren?.map((child: any) => ({
-                        title: child.title,
-                        handle: child.handle,
-                        id: child.id,
-                      })) || null
-
-                    return (
-                      <li className="flex flex-col text-muted-foreground text-[0.8125rem] leading-[1.375rem] font-normal" key={c.id}>
-                        <LocalizedClientLink
-                          className={cn("hover:text-foreground")}
-                          href={`/categories/${c.handle}`}>
-                          {c.title}
-                        </LocalizedClientLink>
-                        {children && (
-                          <ul className="grid grid-cols-1 ml-3 gap-2">
-                            {children &&
-                              children.map((child: any) => (
-                                <li key={child.id}>
-                                  <LocalizedClientLink className="hover:text-foreground" href={`/categories/${child.handle}`}>
-                                    {child.title}
-                                  </LocalizedClientLink>
-                                </li>
-                              ))}
-                          </ul>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
-            {collections && collections.length > 0 && (
-              <div className="flex flex-col gap-y-2">
-                <span className="text-[0.8125rem] leading-[1.375rem] font-medium text-foreground">
-                  Collections
-                </span>
-                <ul
-                  className={cn("grid grid-cols-1 gap-2 text-muted-foreground text-[0.8125rem] leading-[1.375rem] font-normal", {
-                    "grid-cols-2": (collections?.length || 0) > 3,
-                  })}>
-                  {collections?.slice(0, 6).map((c: any) => (
-                    <li key={c.id}>
-                      <LocalizedClientLink className="hover:text-foreground" href={`/collections/${c.handle}`}>
-                        {c.title}
-                      </LocalizedClientLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            <div className="flex flex-col gap-y-2">
-              <span className="text-[0.8125rem] leading-[1.375rem] font-medium text-foreground">Help</span>
-              <ul className="grid grid-cols-1 gap-y-2 text-muted-foreground text-[0.8125rem] leading-[1.375rem] font-normal">
-                {[
-                  ["Customer service", "/customer-service"],
-                  ["Shipping", "/policies/shipping"],
-                  ["Returns and refunds", "/policies/returns"],
-                  ["Privacy", "/policies/privacy"],
-                  ["Terms", "/policies/terms"],
-                  ["Gift cards", "/gift-cards"],
-                ].map(([label, href]) => (
-                  <li key={href}>
-                    <LocalizedClientLink className="hover:text-foreground" href={href}>
-                      {label}
-                    </LocalizedClientLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+    <footer className="w-full bg-[#08173a] pb-[58px] text-sm text-slate-300 lg:pb-0">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-6 px-4 py-8 md:grid-cols-4">
+        <div className="col-span-2 space-y-3 md:col-span-1">
+          <Logo />
+          <p>Shop, gadgets and more, delivered across India.</p>
         </div>
-        <div className="flex w-full border-t border-border pt-6 mb-10 justify-center text-muted-foreground">
-          <p className="text-[0.8125rem] leading-5 font-normal">
-            <span suppressHydrationWarning>
-              © {new Date().getFullYear()} {storeName}. All rights reserved.
-            </span>
-          </p>
+        {columns.map(([title, links]) => (
+          <div key={title}>
+            <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">{title}</h2>
+            <ul className="space-y-2">
+              {links.map(([label, href]) => (
+                <li key={href}>
+                  {/* /play, /wishlist and friends are theme pages: a full load, without the country prefix */}
+                  {["/play", "/wishlist", "/sell", "/categories"].includes(href) ? (
+                    <a className="hover:text-white" href={href}>{label}</a>
+                  ) : (
+                    <LocalizedClientLink className="hover:text-white" href={href}>{label}</LocalizedClientLink>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div className="col-span-2 md:col-span-1">
+          <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Contact us</h2>
+          <ul className="space-y-2">
+            {contacts.map((c) => (
+              <li key={c.number}><a className="hover:text-white" href={`https://wa.me/${c.number}`} target="_blank" rel="noopener noreferrer">WhatsApp +{c.number}</a></li>
+            ))}
+            {email && <li><a className="hover:text-white" href={`mailto:${email}`}>{email}</a></li>}
+            {address && <li className="text-slate-400">{address}</li>}
+          </ul>
         </div>
       </div>
+      <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-slate-400">
+        <span suppressHydrationWarning>© {new Date().getFullYear()} {storeName}. All rights reserved.</span> · Cash on Delivery
+      </div>
     </footer>
-  );
+  )
 }

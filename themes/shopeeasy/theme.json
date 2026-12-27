@@ -162,6 +162,14 @@
       "default": false
     },
     {
+      "id": "header_media",
+      "label": "Home header background (picture, GIF or video)",
+      "group": "Header",
+      "type": "image",
+      "video": true,
+      "info": "Shown behind the logo, search and tabs on the home page. About 1200 × 500."
+    },
+    {
       "id": "color_header",
       "label": "Header color",
       "group": "Header",
@@ -439,6 +447,21 @@
       "group": "Advanced",
       "type": "code",
       "language": "html"
+    },
+    {
+      "id": "play_banner",
+      "label": "Banner picture, GIF or video",
+      "group": "Play page",
+      "type": "image",
+      "video": true,
+      "info": "Shown between the videos you watched and “Videos for you”. About 1200 × 360."
+    },
+    {
+      "id": "play_banner_link",
+      "label": "Banner link",
+      "group": "Play page",
+      "type": "url",
+      "default": "/products"
     }
   ],
   "checkout": {
@@ -454,24 +477,24 @@
       "name": "Hero carousel",
       "settings": [
         {
-          "id": "height",
-          "label": "Height",
+          "id": "shape",
+          "label": "Banner shape",
           "type": "select",
           "options": [
             {
-              "value": "40vh",
-              "label": "Small"
+              "value": "2/1",
+              "label": "Wide (2:1, 1200 × 600)"
             },
             {
-              "value": "60vh",
-              "label": "Medium"
+              "value": "16/9",
+              "label": "16:9 (1280 × 720)"
             },
             {
-              "value": "80vh",
-              "label": "Large"
+              "value": "3/1",
+              "label": "Slim (3:1, 1200 × 400)"
             }
           ],
-          "default": "60vh"
+          "default": "2/1"
         },
         {
           "id": "autoplay",
@@ -488,15 +511,24 @@
           "settings": [
             {
               "id": "image",
-              "label": "Image",
-              "type": "image"
+              "label": "Banner picture, GIF or video",
+              "type": "image",
+              "video": true,
+              "info": "Fills the whole banner; tapping it opens the link below. Leave empty for a coloured text slide."
+            },
+            {
+              "id": "image_wide",
+              "label": "Picture for computers (optional)",
+              "type": "image",
+              "show_if": "image",
+              "info": "A wider picture (about 1200 × 400) for big screens"
             },
             {
               "id": "color",
               "label": "Background color",
               "type": "color",
               "default": "#2874f0",
-              "info": "Used when the slide has no image"
+              "info": "Used when the slide has no picture"
             },
             {
               "id": "heading",
@@ -517,7 +549,7 @@
             },
             {
               "id": "button_link",
-              "label": "Button link",
+              "label": "Link to open on tap",
               "type": "url",
               "default": "/products"
             }
@@ -1124,6 +1156,18 @@
           "label": "Heading",
           "type": "text",
           "default": "Still looking for these?"
+        },
+        {
+          "id": "color",
+          "label": "Background color",
+          "type": "color",
+          "info": "Leave empty for the accent color"
+        },
+        {
+          "id": "media",
+          "label": "Background picture, GIF or video",
+          "type": "image",
+          "video": true
         }
       ]
     },

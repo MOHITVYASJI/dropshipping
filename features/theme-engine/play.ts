@@ -108,7 +108,31 @@ export const priceOf = (p: Product) => {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: m.currencyCode }).format(m.amountMinor / 100)
 }
 
-export async function playPage(): Promise<{ title: string; html: string }> {
+const ownLink = (v: unknown) => (typeof v === 'string' && /^(\/(?!\/)|https:\/\/)/.test(v) ? v : '')
+
+/** The clickable banner between "Replay" and the videos (Theme settings → Play page) */
+export function playBanner(settings: Record<string, unknown>) {
+  const src = ownLink(settings.play_banner)
+  if (!src) return ''
+  const media = /\.mp4$/.test(src) ? `<video src="${esc(src)}" autoplay muted loop playsinline></video>` : `<img src="${esc(src)}" alt="Offer">`
+  const link = ownLink(settings.play_banner_link)
+  return link ? `<a class="fk-play-banner" href="${esc(link)}">${media}</a>` : `<div class="fk-play-banner">${media}</div>`
+}
+
+/** One tile of "Videos for you"; tapping it opens the full-screen player at that reel */
+function tile(r: Reel) {
+  const cover = r.poster
+    ? `<img src="${esc(r.poster)}" alt="" loading="lazy">`
+    : r.embed.kind === 'video'
+      ? `<video src="${esc(r.embed.src)}#t=0.5" preload="metadata" muted playsinline></video>`
+      : ''
+  return `<a class="fk-vcard" href="#r-${esc(r.id)}" data-tile="${esc(r.id)}">
+  <span class="fk-vcover">${cover}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>
+  <span class="fk-vmeta"><b>${esc(r.title)}</b><i>♡ ${compact(r.likes)}</i></span>
+</a>`
+}
+
+export async function playPage(settings: Record<string, unknown> = {}): Promise<{ title: string; html: string }> {
   const reels = await loadReels()
   const cards = await Promise.all(
     reels.map(async (r) => {
@@ -141,7 +165,13 @@ export async function playPage(): Promise<{ title: string; html: string }> {
     }),
   )
   const html = cards.length
-    ? `<div class="fk-play" data-play>${cards.join('')}
+    ? `<div class="fk-feed">
+<section class="fk-replay" data-replay hidden><h2 class="visually-hidden">Watch again</h2><div class="fk-hscroll" data-replay-list></div></section>
+${playBanner(settings)}
+<h1 class="fk-h">Videos for you</h1>
+<div class="fk-vgrid">${reels.map(tile).join('')}</div>
+</div>
+<div class="fk-play" data-play hidden><button type="button" class="fk-close" data-play-close aria-label="Close videos">←</button>${cards.join('')}
 <div class="fk-sheet" data-sheet hidden>
   <div class="fk-sheet-box" role="dialog" aria-label="Comments">
     <div class="fk-sheet-head"><b>Comments</b><button type="button" data-sheet-close aria-label="Close">×</button></div>

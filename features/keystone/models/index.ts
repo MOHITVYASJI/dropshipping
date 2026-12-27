@@ -66,6 +66,7 @@ import { AutomationRun } from "./AutomationRun";
 import { Seller, SellerPayout, SellerShipment } from "./Seller";
 import { ShopEvent } from "./ShopEvent";
 import { AdSpend } from "./AdSpend";
+import { PushSubscription } from "./PushSubscription";
 import { ReelLike } from "./ReelLike";
 import { ReelComment } from "./ReelComment";
 import { WishlistItem } from "./WishlistItem";
@@ -168,6 +169,7 @@ export const models = {
   SellerShipment,
   ShopEvent,
   AdSpend,
+  PushSubscription,
   ReelLike,
   ReelComment,
   WishlistItem,

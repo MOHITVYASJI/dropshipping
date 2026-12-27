@@ -1,0 +1,6 @@
+{%- comment -%} A banner picture or video. Params: src, class, wide (optional picture for wide screens), eager {%- endcomment -%}
+{%- if src contains '.mp4' -%}
+  <video class="{{ class }}" src="{{ src }}" autoplay muted loop playsinline preload="metadata"></video>
+{%- else -%}
+  <picture>{% if wide != blank %}<source media="(min-width: 992px)" srcset="{{ wide }}">{% endif %}<img class="{{ class }}" src="{{ src }}" alt="{{ alt }}"{% unless eager %} loading="lazy"{% endunless %}></picture>
+{%- endif -%}

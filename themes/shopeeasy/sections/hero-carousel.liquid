@@ -1,5 +1,5 @@
 {%- comment -%}
-  Hero carousel: one slide per block (image, heading, text, button); slides without an image or a heading are skipped.
+  Hero carousel: rectangle banners, one per block (picture/GIF/video, or coloured text); empty slides are skipped.
   A single slide shows no controls. Bootstrap's carousel.
 {%- endcomment -%}
 {%- assign slides = '' | split: ',' -%}
@@ -12,7 +12,7 @@
   <div
     id="ks-hero-{{ section.id }}"
     class="carousel slide ks-hero"
-    style="--ks-hero-height: {{ section.settings.height }}"
+    style="--ks-hero-shape: {{ section.settings.shape | default: '2/1' }}"
     {% if section.settings.autoplay and slides.size > 1 %}data-bs-ride="carousel"{% endif %}
   >
     {%- if slides.size > 1 %}
@@ -32,6 +32,7 @@
       {%- for slide in slides %}
         {% render 'hero-slide',
           image: slide.settings.image,
+          wide: slide.settings.image_wide,
           color: slide.settings.color,
           heading: slide.settings.heading,
           text: slide.settings.text,

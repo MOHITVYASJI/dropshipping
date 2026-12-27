@@ -21,15 +21,14 @@ const Register = ({ setCurrentView }: Props) => {
       className="max-w-sm flex flex-col items-center"
       data-testid="register-page"
     >
-      <h1 className="text-base leading-6 font-semibold uppercase mb-6">
-        Create your account
-      </h1>
+      <h1 className="mb-1 text-xl font-bold">Create your account</h1>
       <p className="text-center text-sm leading-6 font-normal text-foreground mb-4">
         Save your address and track your orders.
       </p>
       <form className="w-full flex flex-col" action={formAction}>
         <div className="flex flex-col w-full gap-y-2">
           <Input
+            className="h-12"
             // label="First name"
             name="first_name"
             placeholder="First Name"
@@ -38,6 +37,7 @@ const Register = ({ setCurrentView }: Props) => {
             data-testid="first-name-input"
           />
           <Input
+            className="h-12"
             // label="Last name"
             name="last_name"
             placeholder="Last Name"
@@ -46,6 +46,7 @@ const Register = ({ setCurrentView }: Props) => {
             data-testid="last-name-input"
           />
           <Input
+            className="h-12"
             // label="Email"
             name="email"
             placeholder="Email"
@@ -55,6 +56,7 @@ const Register = ({ setCurrentView }: Props) => {
             data-testid="email-input"
           />
           <Input
+            className="h-12"
             // label="Phone"
             name="phone"
             placeholder="Phone Number"
@@ -63,6 +65,7 @@ const Register = ({ setCurrentView }: Props) => {
             data-testid="phone-input"
           />
           <Input
+            className="h-12"
             // label="Password"
             name="password"
             placeholder="Password"
@@ -84,7 +87,7 @@ const Register = ({ setCurrentView }: Props) => {
           </LocalizedClientLink>
           .
         </span>
-        <SubmitButton className="w-full mt-6" data-testid="register-button">
+        <SubmitButton className="h-12 w-full mt-6 rounded-lg border-0 bg-none bg-[#f26a0d] text-base font-bold text-white hover:bg-[#dd5e06]" data-testid="register-button">
           Join
         </SubmitButton>
       </form>

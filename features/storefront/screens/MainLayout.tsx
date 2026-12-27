@@ -1,3 +1,4 @@
+import BottomNav from "@/features/storefront/modules/layout/templates/bottom-nav"
 import Footer from "@/features/storefront/modules/layout/templates/footer"
 import ShopHeader from "@/features/storefront/modules/layout/templates/shop-header"
 import OpenfrontCTA from "@/features/storefront/modules/layout/components/openfront-cta"
@@ -20,8 +21,9 @@ export async function MainLayout({ children }: { children: React.ReactNode }) {
     >
       <StoreTheme />
       <ShopHeader />
-      <div className="min-h-[70vh] bg-[#f1f3f6]" style={{ "--primary": "var(--ks-header, #0b1f4d)" } as React.CSSProperties}>{children}</div>
+      <div className="min-h-[70vh] bg-[#f1f3f6]" style={{ "--color-primary": "var(--ks-header, #0b1f4d)", "--color-primary-foreground": "#fff", "--color-ring": "#f26a0d" } as React.CSSProperties}>{children}</div>
       <Footer />
+      <BottomNav />
       <FloatingOutsideCart>
         <WhatsAppButton />
       </FloatingOutsideCart>

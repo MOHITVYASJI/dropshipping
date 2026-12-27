@@ -4,7 +4,10 @@
   Tabs come from Online store → Navigation ("main-menu").
 {%- endcomment -%}
 {%- assign menu = linklists['main-menu'] -%}
-<header class="fk-header">
+{%- assign home = false -%}
+{%- if request.path == '/' %}{% assign home = true %}{% endif -%}
+<header class="fk-header{% unless home %} fk-inner{% if request.path == '/search' %} fk-searching{% endif %}{% endunless %}{% if home and settings.header_media != blank %} fk-has-media{% endif %}">
+  {%- if home and settings.header_media != blank %}{% render 'media', src: settings.header_media, class: 'fk-header-media', eager: true %}{% endif %}
   <div class="fk-main">
     <div class="fk-wrap fk-top">
       {%- unless request.path == '/' %}
@@ -23,6 +26,7 @@
         <button type="submit" class="fk-search-go" aria-label="{{ 'general.search' | t }}">Search</button>
       </form>
       <div class="fk-actions">
+        <a class="fk-icon fk-searchlink" href="/search" aria-label="{{ 'general.search' | t }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
         <button type="button" class="fk-icon fk-wheel" data-spin-open aria-label="Spin and win offers" hidden>
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><g class="fk-wheel-spin"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></g></svg>
           <span class="fk-lbl">Offers</span>

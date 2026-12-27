@@ -106,6 +106,14 @@ export const platformNavItems: PlatformNavItem[] = [
     group: 'standalone'
   },
   {
+    title: 'Notifications',
+    href: '/platform/notifications',
+    color: 'blue',
+    description: 'Send an offer or update to everyone who installed the app or allowed notifications.',
+    icon: BarChart3,
+    group: 'standalone'
+  },
+  {
     title: 'Supplier import',
     href: '/platform/supplier-import',
     color: 'blue',

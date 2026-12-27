@@ -1,3 +1,4 @@
+import { Heart, MapPin, Package, UserRound } from "lucide-react"
 import ChevronDown from "@/features/storefront/modules/common/icons/chevron-down" 
 import LocalizedClientLink from "@/features/storefront/modules/common/components/localized-client-link" 
 import { formatAmount } from "@/features/storefront/lib/util/prices" // Added formatAmount
@@ -21,6 +22,13 @@ const Overview = ({ user, orders }: OverviewProps) => {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-xl font-semibold" data-testid="welcome-message" data-value={user?.firstName}>Hello {user?.firstName}</h1>
         <span className="text-xs text-neutral-500">Signed in as <span className="font-semibold text-neutral-800" data-testid="customer-email" data-value={user?.email}>{user?.email}</span></span>
+      </div>
+      <div className="grid grid-cols-4 gap-2" aria-label="Shortcuts">
+        {([["/account/orders", "Orders", Package], ["/wishlist", "Wishlist", Heart], ["/account/addresses", "Addresses", MapPin], ["/account/profile", "Profile", UserRound]] as const).map(([href, label, Icon]) => {
+          const cls = "flex flex-col items-center gap-1.5 rounded-xl border bg-white py-3 text-xs font-semibold"
+          const inner = <><span className="grid size-10 place-items-center rounded-full bg-orange-50 text-[#f26a0d]"><Icon size={20} /></span>{label}</>
+          return href === "/wishlist" ? <a key={href} href={href} className={cls}>{inner}</a> : <LocalizedClientLink key={href} href={href} className={cls}>{inner}</LocalizedClientLink>
+        })}
       </div>
       <div className="grid grid-cols-3 gap-3">
         <Stat label="Profile" value={`${getProfileCompletion(user)}%`} id="customer-profile-completion" />

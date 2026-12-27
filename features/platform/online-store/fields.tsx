@@ -1,25 +1,24 @@
 "use client";
+import { useState } from "react";
 // One theme setting as a form control, chosen by the field's type in theme.json.
-type Field = { id: string; label: string; info?: string; type: string; options?: { value: string; label: string }[]; min?: number; max?: number; step?: number; unit?: string; default?: any; language?: string; placeholder?: string; show_if?: string; group?: string };
+type Field = { id: string; label: string; info?: string; type: string; options?: { value: string; label: string }[]; min?: number; max?: number; step?: number; unit?: string; default?: any; language?: string; video?: boolean; placeholder?: string; show_if?: string; group?: string };
 export type Collections = { handle: string; title: string }[];
 
-/** Saves the file as a product image (the media library) and returns a link that never expires */
+/** Sends the file to be compressed and stored; returns a link that never expires */
 async function uploadImage(file: File): Promise<string> {
-  if (file.size > 5 * 1024 * 1024) throw new Error("Pick an image under 5 MB");
+  if (file.size > 40 * 1024 * 1024) throw new Error("Pick a file under 40 MB");
   const form = new FormData();
-  form.append("operations", JSON.stringify({ query: "mutation($f: Upload!){ createProductImage(data:{ altText: \"Store image\", image:{ upload: $f } }){ id } }", variables: { f: null } }));
-  form.append("map", JSON.stringify({ "0": ["variables.f"] }));
-  form.append("0", file);
-  const res = await fetch("/api/graphql", { method: "POST", body: form, credentials: "same-origin", headers: { "apollo-require-preflight": "true" } });
+  form.append("file", file);
+  const res = await fetch("/api/theme/media", { method: "POST", body: form, credentials: "same-origin" });
   const json = await res.json().catch(() => ({}));
-  const id = json?.data?.createProductImage?.id;
-  if (!id) throw new Error(json?.errors?.[0]?.message ?? "Upload failed");
-  return `/api/theme/media/${id}`;
+  if (!json.url) throw new Error(json.message ?? "Upload failed");
+  return json.url;
 }
 
 const box = "w-full rounded-md border bg-background px-2 py-1.5 text-sm";
 
 export function SettingField({ field, value, onChange, collections }: { field: Field; value: any; onChange: (v: any) => void; collections: Collections }) {
+  const [busy, setBusy] = useState(false);
   const v = value ?? field.default ?? (field.type === "checkbox" ? false : "");
   let control;
   switch (field.type) {
@@ -64,15 +63,18 @@ export function SettingField({ field, value, onChange, collections }: { field: F
     case "image":
       control = (
         <div>
-          {v && <img src={v} alt="" className="mb-1 h-16 rounded border object-contain" />}
+          {v && (/\.mp4$/.test(v) ? <video src={v} muted loop autoPlay playsInline className="mb-1 h-16 rounded border" /> : <img src={v} alt="" className="mb-1 h-16 rounded border object-contain" />)}
+          {v && <button type="button" className="mb-1 ml-2 text-xs text-destructive underline" onClick={(e) => { e.preventDefault(); onChange(""); }}>Remove</button>}
           <div className="flex gap-2">
             <input className={box} placeholder="Paste a link or upload" value={v} onChange={(e) => onChange(e.target.value)} />
             <label className="cursor-pointer whitespace-nowrap rounded-md border px-2 py-1.5 text-sm hover:bg-muted">
-              Upload
-              <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" className="hidden" onChange={async (e) => {
+              {busy ? "Compressing…" : "Upload"}
+              <input type="file" disabled={busy} accept={"image/png,image/jpeg,image/webp,image/gif" + (field.video ? ",video/mp4,video/webm,video/quicktime" : "")} className="hidden" onChange={async (e) => {
                 const file = e.target.files?.[0]; e.target.value = "";
                 if (!file) return;
+                setBusy(true);
                 try { onChange(await uploadImage(file)); } catch (err) { alert((err as Error).message); }
+                setBusy(false);
               }} />
             </label>
           </div>

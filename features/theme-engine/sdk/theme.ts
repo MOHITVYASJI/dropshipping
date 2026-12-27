@@ -36,8 +36,8 @@ export const ThemeSettingField = z.discriminatedUnion('type', [
   z.object({ ...field, type: z.literal('text'), default: z.string().optional(), placeholder: z.string().optional() }),
   z.object({ ...field, type: z.literal('textarea'), default: z.string().optional() }),
   z.object({ ...field, type: z.literal('url'), default: z.string().optional() }),
-  /** An image URL */
-  z.object({ ...field, type: z.literal('image'), default: z.string().optional() }),
+  /** An image URL; `video` fields also take an MP4 */
+  z.object({ ...field, type: z.literal('image'), default: z.string().optional(), video: z.boolean().optional() }),
   z.object({ ...field, type: z.literal('color'), default: HexColor.optional() }),
   z.object({ ...field, type: z.literal('checkbox'), default: z.boolean().optional() }),
   z.object({
