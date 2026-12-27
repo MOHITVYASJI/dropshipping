@@ -170,6 +170,13 @@
       "info": "Shown behind the logo, search and tabs on the home page. About 1200 × 500."
     },
     {
+      "id": "search_words",
+      "label": "Words typed in the search box",
+      "type": "text",
+      "default": "T-shirts, Coffee mugs, Gifts, Phone accessories, Home decor, Jewellery, Handmade art",
+      "info": "Separate with commas"
+    },
+    {
       "id": "color_header",
       "label": "Header color",
       "group": "Header",

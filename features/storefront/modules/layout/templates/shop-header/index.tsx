@@ -1,4 +1,4 @@
-import { Heart, Search, User } from "lucide-react"
+import { Heart, Mic, Search, User } from "lucide-react"
 import { Suspense } from "react"
 
 import LocalizedClientLink from "@/features/storefront/modules/common/components/localized-client-link"
@@ -15,13 +15,14 @@ export default async function ShopHeader() {
       className="sticky top-0 z-50 text-white shadow-sm"
       style={{ background: "linear-gradient(180deg, var(--ks-header, #0b1f4d), color-mix(in srgb, var(--ks-header, #0b1f4d) 84%, #000))" }}
     >
-      <div className="mx-auto flex max-w-[1240px] items-center gap-x-3 px-3 py-2 sm:gap-x-6 sm:px-6">
+      <div className="mx-auto flex max-w-[1240px] items-center gap-x-3 px-3 py-2 sm:gap-x-6 sm:px-6 sm:py-3">
         <BackButton />
         <LocalizedClientLink href="/" className="mr-auto shrink-0 sm:mr-0 rounded-lg bg-white px-2 py-1" data-testid="nav-store-link">
           <img src="/images/brand/logo.png" alt={store?.name || "Bazzimar"} className="h-6 w-auto sm:h-8" />
         </LocalizedClientLink>
         <form action="/search" className="hidden items-center rounded-md bg-white sm:flex sm:flex-1" role="search">
           <input name="q" type="search" placeholder="Search for products, brands and more" aria-label="Search products" className="h-10 w-full rounded-md bg-transparent px-3 text-sm text-neutral-900 outline-none" />
+          <button type="button" data-voice aria-label="Search by voice" className="hidden px-2 text-neutral-500 [.bz-voice_&]:block"><Mic size={18} /></button>
           <button className="px-3 text-[var(--ks-header,#0b1f4d)]" aria-label="Search"><Search size={18} /></button>
         </form>
         <nav className="ml-auto flex items-center gap-4 sm:gap-6">

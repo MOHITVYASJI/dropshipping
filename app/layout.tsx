@@ -34,6 +34,7 @@ export default function RootLayout({
       >
         <main>{children}</main>
         <Script src="/images/brand/app.js" strategy="afterInteractive" />
+        <Script src="/images/brand/header.js" strategy="afterInteractive" />
       </body>
     </html>
   );

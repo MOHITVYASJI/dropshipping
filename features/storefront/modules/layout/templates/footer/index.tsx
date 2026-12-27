@@ -11,7 +11,7 @@ export default async function Footer() {
   ]
 
   return (
-    <footer className="w-full bg-[#08173a] pb-[58px] text-sm text-slate-300 lg:pb-0">
+    <footer className="w-full bg-[#08173a] pb-[80px] text-sm text-slate-300 lg:pb-0">
       <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-6 px-4 py-8 md:grid-cols-4">
         <div className="col-span-2 space-y-3 md:col-span-1">
           <Logo />

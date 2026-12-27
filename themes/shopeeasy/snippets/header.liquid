@@ -20,9 +20,10 @@
           <span class="fk-logo-mark" aria-hidden="true">{{ shop.name | slice: 0, 1 }}</span><span class="fk-logo-name">{{ shop.name }}</span>
         {%- endif -%}
       </a>
-      <form class="fk-search" action="/search" role="search">
+      <form class="fk-search" action="/search" role="search" data-words="{{ settings.search_words | escape }}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input type="search" name="q" placeholder="Search for products, brands and more" aria-label="{{ 'general.search' | t }}" autocomplete="off">
+        <button type="button" class="fk-mic" data-voice aria-label="Search by voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
         <button type="submit" class="fk-search-go" aria-label="{{ 'general.search' | t }}">Search</button>
       </form>
       <div class="fk-actions">
