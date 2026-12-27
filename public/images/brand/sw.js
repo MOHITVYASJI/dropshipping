@@ -7,7 +7,7 @@ self.addEventListener('push', (e) => {
   try { m = e.data.json() } catch {}
   e.waitUntil(self.registration.showNotification(m.title || 'Bazzimar', {
     body: m.body || '',
-    icon: '/images/brand/icon-192.png',
+    icon: '/api/app-icon/192',
     badge: '/images/brand/favicon.png',
     data: { url: m.url || '/' },
   }))

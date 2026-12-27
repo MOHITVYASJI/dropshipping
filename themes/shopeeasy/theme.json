@@ -24,6 +24,13 @@
       "default": 180
     },
     {
+      "id": "app_icon",
+      "label": "App icon",
+      "group": "Brand",
+      "type": "image",
+      "info": "Icon of the installed app and notifications. Upload a square image, at least 512×512, then Publish. An installed APK file keeps its own icon."
+    },
+    {
       "id": "favicon",
       "label": "Favicon",
       "group": "Brand",

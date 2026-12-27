@@ -46,3 +46,7 @@ midscene_run/dump
 midscene_run/report
 midscene_run/tmp
 midscene_run/log
+
+# Android signing key and builds never go into this public repo
+*.keystore
+*.apk

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: "Shop, gadgets and more. Cash on Delivery across India.",
   applicationName: "Bazzimar",
   manifest: "/images/brand/manifest.webmanifest",
-  icons: { icon: "/images/brand/favicon.png", apple: "/images/brand/icon-180.png" },
+  icons: { icon: "/images/brand/favicon.png", apple: "/api/app-icon/180" },
   openGraph: { siteName: "Bazzimar", images: ["/images/brand/og.png"] },
 };
 

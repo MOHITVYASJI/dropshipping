@@ -22,7 +22,7 @@
     el.setAttribute('role', 'dialog')
     el.setAttribute('aria-label', title)
     el.style.cssText = 'position:fixed;z-index:2000;left:12px;right:12px;bottom:76px;max-width:420px;margin:0 auto;display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.25);font:14px/1.35 system-ui,sans-serif'
-    el.innerHTML = '<img src="/images/brand/icon-192.png" alt="" width="48" height="48" style="border-radius:12px"><div style="flex:1"><b style="display:block"></b><span style="color:#555;font-size:13px"></span></div>'
+    el.innerHTML = '<img src="/api/app-icon/192" alt="" width="48" height="48" style="border-radius:12px"><div style="flex:1"><b style="display:block"></b><span style="color:#555;font-size:13px"></span></div>'
     el.querySelector('b').textContent = title
     el.querySelector('span').textContent = text
     const button = (label, css, run) => {
