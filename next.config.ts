@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
       { source: '/images/brand/sw.js', headers: [{ key: 'Service-Worker-Allowed', value: '/' }, { key: 'Cache-Control', value: 'no-cache' }] }];
   },
   images: {
+    // Photos are already made small when uploaded; resizing them again on this small server costs memory and CPU
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',

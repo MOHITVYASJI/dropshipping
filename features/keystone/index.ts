@@ -458,7 +458,8 @@ export default withAuth(
           accessKeyId,
           secretAccessKey,
           endpoint,
-          signed: { expiry: 5000 },
+          // Our own address instead of one that expires: the browser can keep the picture
+          generateUrl: (url) => `/api/media/${new URL(url).pathname.split('/').pop()}`,
           forcePathStyle: s3ForcePathStyle(endpoint),
         },
       },
