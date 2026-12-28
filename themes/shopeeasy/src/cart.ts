@@ -90,6 +90,55 @@ $cartError.subscribe((message) => {
   if (message) toastTimer = window.setTimeout(() => $cartError.set(null), 4000)
 })
 
+// ── buy now: ask how many, then go to the address step (no cart drawer in between) ──
+function askQuantity(id: string) {
+  const sheet = document.createElement('dialog')
+  sheet.setAttribute('aria-label', 'Choose quantity')
+  sheet.style.cssText = 'margin:auto auto 0;width:min(100%,420px);border:0;border-radius:16px 16px 0 0;padding:20px;box-shadow:0 -8px 32px rgba(0,0,0,.25)'
+  const btn = 'min-width:44px;height:44px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0b1f4d;font-size:18px;cursor:pointer'
+  sheet.innerHTML = `<p style="font-weight:700;margin:0 0 12px">How many do you want?</p>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <button type="button" data-step="-1" aria-label="Less" style="${btn}">−</button>
+      <input type="number" inputmode="numeric" min="1" max="10" value="1" aria-label="Quantity" style="${btn};width:72px;text-align:center">
+      <button type="button" data-step="1" aria-label="More" style="${btn}">+</button>
+    </div>
+    <p role="alert" style="color:#b91c1c;margin:0 0 8px"></p>
+    <div style="display:flex;gap:8px">
+      <button type="button" data-close style="${btn};flex:1;font-size:15px">Cancel</button>
+      <button type="button" data-go style="${btn};flex:2;font-size:15px;font-weight:700;background:#f26a0d;border-color:#f26a0d;color:#fff">Continue</button>
+    </div>`
+  const input = sheet.querySelector('input')!
+  const go = sheet.querySelector<HTMLButtonElement>('[data-go]')!
+  const qty = () => Math.min(10, Math.max(1, Math.round(Number(input.value)) || 1))
+  sheet.addEventListener('click', async (e) => {
+    const t = e.target as HTMLElement
+    if (t === sheet || t.closest('[data-close]')) return sheet.close()
+    const step = t.closest<HTMLElement>('[data-step]')
+    if (step) return void (input.value = String(Math.min(10, Math.max(1, qty() + Number(step.dataset.step)))))
+    if (!t.closest('[data-go]') || go.disabled) return
+    go.disabled = true
+    go.textContent = 'Please wait…'
+    try {
+      await addToCart(id, qty(), false)
+      // Buying again must not stack on top of what an earlier try left in the cart
+      const line = $cart.get()?.lines.find((l) => l.merchandise.id === id)
+      if (line && line.quantity !== qty()) await setLineQuantity(line.id, qty())
+      const url = $cart.get()?.checkoutUrl
+      if (!url) throw new Error('Checkout is not available. Please try again.')
+      const to = new URL(url, location.href)
+      to.searchParams.set('step', 'address')
+      location.href = to.href
+    } catch (error) {
+      sheet.querySelector('[role=alert]')!.textContent = error instanceof Error ? error.message : 'Please try again.'
+      go.disabled = false
+      go.textContent = 'Continue'
+    }
+  })
+  sheet.addEventListener('close', () => sheet.remove())
+  document.body.append(sheet)
+  sheet.showModal()
+}
+
 // ── actions ──
 document.addEventListener('click', async (e) => {
   const t = e.target as HTMLElement
@@ -113,15 +162,7 @@ document.addEventListener('click', async (e) => {
 
   const buy = t.closest<HTMLButtonElement>('[data-buy-now]')
   if (buy && !buy.disabled) {
-    buy.disabled = true
-    try {
-      await addToCart(buy.dataset.buyNow!)
-      const url = $cart.get()?.checkoutUrl
-      if (url) return void (location.href = url)
-    } catch (error) {
-      reportCartError(error)
-    }
-    buy.disabled = false
+    askQuantity(buy.dataset.buyNow!)
     return
   }
 

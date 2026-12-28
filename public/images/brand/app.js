@@ -23,12 +23,12 @@
     timer = setInterval(() => { if (location.href !== from || ++ticks > 150) done() }, 100)
   }
   addEventListener('click', (e) => {
-    const t = e.target.closest?.('a[href],[data-buy-now]')
+    const t = e.target.closest?.('a[href]')
     if (!t || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return
     if (t.tagName === 'A') {
       const url = new URL(t.href, location.href)
       if (t.target === '_blank' || t.hasAttribute('download') || url.origin !== location.origin || url.pathname + url.search === location.pathname + location.search) return
-    } else if (t.disabled) return
+    }
     working()
   }, true)
   addEventListener('pageshow', done)

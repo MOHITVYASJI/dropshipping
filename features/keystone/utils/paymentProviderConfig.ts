@@ -16,6 +16,9 @@ export function isPaymentProviderConfigured(code: string): boolean {
       process.env.PAYPAL_CLIENT_SECRET
     );
   }
+  if (code.startsWith('pp_cashfree')) {
+    return Boolean(process.env.CASHFREE_APP_ID && process.env.CASHFREE_SECRET_KEY);
+  }
   return code === 'pp_system_default' || code.startsWith('pp_manual');
 }
 

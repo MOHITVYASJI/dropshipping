@@ -31,6 +31,13 @@ function assertProviderAmount(providerCode: string, resource: any, payment: any)
   }
 }
 
+// Cashfree reports rupees converted to paise by its adapter, like the other providers' checks above
+function assertCashfreeAmount(resource: any, amount: number, currency: string) {
+  if (resource.amount !== amount || String(resource.currency).toUpperCase() !== currency.toUpperCase()) {
+    throw new Error("Provider webhook amount or currency mismatch");
+  }
+}
+
 function normalizedHeaders(headers: Record<string, unknown>) {
   return Object.fromEntries(
     Object.entries(headers || {}).map(([key, value]) => [
@@ -73,6 +80,25 @@ async function handlePaymentProviderWebhook(
       throw new Error("Gift card checkout could not be reconciled yet");
     }
     return { success: true, message: "Gift card checkout reconciled" };
+  }
+  // The buyer paid but may have closed the page before the order was saved: save it now.
+  // completeActiveCart asks Cashfree again, checks the amount and does nothing twice.
+  if (provider.code.startsWith("pp_cashfree")) {
+    if (!resource.paid) return { success: true, message: "Nothing to do" };
+    const cart = await sudo.query.Cart.findOne({
+      where: { id: resource.metadata?.cartId || "" },
+      query: "id order { id } region { currency { code } } paymentCollection { paymentSessions { id amount data paymentProvider { id } } }",
+    });
+    const session = cart?.paymentCollection?.paymentSessions?.find((s: any) => s.paymentProvider?.id === provider.id && s.data?.orderId === resource.id);
+    if (!session) throw new Error("No checkout matches this payment");
+    if (cart.order?.id) return { success: true, message: "Order already saved" };
+    assertCashfreeAmount(resource, session.amount, cart.region.currency.code);
+    const { default: completeActiveCart } = await import("./completeActiveCart");
+    await completeActiveCart(null, { cartId: cart.id, paymentSessionId: session.id }, {
+      session: { data: { role: { canManageOrders: true } } },
+      sudo: () => context.sudo(),
+    });
+    return { success: true, message: "Order saved" };
   }
   const providerEventId = String(verified.event?.id || event?.id || resource.id || "");
   if (!providerEventId) throw new Error("Provider event ID is required");

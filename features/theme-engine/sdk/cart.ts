@@ -72,11 +72,11 @@ export function loadCart() {
   return loading
 }
 
-export async function addToCart(merchandiseId: string, quantity = 1) {
+export async function addToCart(merchandiseId: string, quantity = 1, openDrawer = true) {
   await loadCart()
   const lines = [{ merchandiseId, quantity }]
   save(await call('POST', `/storefront/carts/${CURRENT}/lines`, { lines }))
-  $cartOpen.set(true)
+  if (openDrawer) $cartOpen.set(true)
 }
 
 /**

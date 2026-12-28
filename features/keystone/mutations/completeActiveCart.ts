@@ -17,6 +17,8 @@ import {
 } from "../checkout/recovery";
 import { createOrderFromCartAtomically, resolveOrderCustomer } from "../checkout/order-commit";
 import { cartMoneyBreakdown } from "../models/Cart";
+import { permissions } from "../access";
+import { indianMobile, smsEnabled } from "../security/phone";
 import {
   allocateGiftCards,
   heldFor,
@@ -68,6 +70,7 @@ async function completeActiveCart(
       }
       shippingAddress {
         id
+        phone
         country { iso2 }
         user {
           id
@@ -224,6 +227,18 @@ async function completeActiveCart(
       query: 'id status displayId secretKey shippingAddress { country { iso2 } }',
     });
   }
+  // Cash on delivery (and gift card) orders need a verified number. Online payments are gated in the
+  // checkout page only: refusing an order after the money was taken would be worse.
+  const selected = cart.paymentCollection?.paymentSessions?.find((session: any) => session.id === paymentSessionId);
+  if (smsEnabled() && !permissions.canManageOrders({ session: context.session }) && (selected ? isCashOnDelivery(selected) : (cart.giftCardApplied || 0) > 0)) {
+    const buyerId = context.session?.itemId || cart.user?.id || cart.shippingAddress?.user?.id;
+    const buyer = buyerId ? await sudoContext.prisma.user.findUnique({ where: { id: buyerId } }) : null;
+    const phone = indianMobile(cart.shippingAddress?.phone);
+    if (!phone || !buyer?.phoneVerified || buyer.verifiedPhone !== phone) {
+      throw shopperError("Please verify your mobile number to place the order", "PHONE_NOT_VERIFIED");
+    }
+  }
+
   const attempt = await getOrCreateCheckoutAttempt(
     sudoContext.prisma,
     cartId,

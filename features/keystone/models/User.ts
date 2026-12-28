@@ -9,6 +9,7 @@ import {
   checkbox,
   virtual,
   timestamp,
+  integer,
 } from '@keystone-6/core/fields';
 import { isSignedIn, permissions, rules } from '../access';
 import { trackingFields } from './trackingFields';
@@ -27,6 +28,9 @@ const canManageUsers = ({ session }) => {
   }
   return { id: { equals: session?.itemId } };
 };
+
+const hidden = { read: () => false, create: () => false, update: () => false };
+const hiddenUi = { createView: { fieldMode: 'hidden' }, itemView: { fieldMode: 'hidden' }, listView: { fieldMode: 'hidden' } } as const;
 
 export const User = list({
   access: {
@@ -93,6 +97,14 @@ export const User = list({
 
     phone: text(),
     hasAccount: checkbox(),
+    // Set only by the storefront's OTP check and Google sign-in (both write with prisma); read-only here
+    phoneVerified: checkbox({ access: { create: () => false, update: () => false } }),
+    verifiedPhone: text({ access: { create: () => false, update: () => false } }),
+    phoneVerifiedAt: timestamp({ access: { create: () => false, update: () => false } }),
+    googleId: text({ access: hidden, ui: hiddenUi }),
+    otpHash: text({ access: hidden, ui: hiddenUi }),
+    otpExpiresAt: timestamp({ access: hidden, ui: hiddenUi }),
+    otpAttempts: integer({ defaultValue: 0, access: hidden, ui: hiddenUi }),
     addresses: relationship({
       ref: 'Address.user',
       many: true,

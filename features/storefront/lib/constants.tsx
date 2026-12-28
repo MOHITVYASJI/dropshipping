@@ -26,6 +26,10 @@ export const paymentInfoMap: Record<
     title: "PayPal",
     icon: <PayPal />,
   },
+  pp_cashfree_cashfree: {
+    title: "Pay online (UPI, card, net banking)",
+    icon: <CreditCard className="w-5 h-5" />,
+  },
   pp_system_default: {
     title: "Cash on Delivery",
     icon: <CreditCard className="w-5 h-5" />,
@@ -39,6 +43,9 @@ export const isStripe = (providerId?: string) => {
 }
 export const isPaypal = (providerId?: string) => {
   return providerId?.startsWith("pp_paypal")
+}
+export const isCashfree = (providerId?: string) => {
+  return providerId?.startsWith("pp_cashfree")
 }
 export const isManual = (providerId?: string) => {
   return providerId?.startsWith("pp_system_default")

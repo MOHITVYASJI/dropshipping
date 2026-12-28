@@ -21,7 +21,8 @@ async function initiatePaymentSession(
       id
       rawTotal
       metadata
-      shippingAddress { id country { iso2 } }
+      email
+      shippingAddress { id phone country { iso2 } }
       billingAddress { id }
       lineItems { productVariant { product { productTags { id } } } }
       region {

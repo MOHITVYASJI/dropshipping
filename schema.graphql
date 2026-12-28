@@ -10554,6 +10554,13 @@ type User {
   apiKeysCount(where: ApiKeyWhereInput! = {}): Int
   phone: String
   hasAccount: Boolean
+  phoneVerified: Boolean
+  verifiedPhone: String
+  phoneVerifiedAt: DateTime
+  googleId: String
+  otpHash: String
+  otpExpiresAt: DateTime
+  otpAttempts: Int
   addresses(where: AddressWhereInput! = {}, orderBy: [AddressOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: AddressWhereUniqueInput): [Address!]
   addressesCount(where: AddressWhereInput! = {}): Int
   orders(where: OrderWhereInput! = {}, orderBy: [OrderOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: OrderWhereUniqueInput): [Order!]
@@ -10613,6 +10620,13 @@ input UserWhereInput {
   apiKeys: ApiKeyManyRelationFilter
   phone: StringFilter
   hasAccount: BooleanFilter
+  phoneVerified: BooleanFilter
+  verifiedPhone: StringFilter
+  phoneVerifiedAt: DateTimeNullableFilter
+  googleId: StringFilter
+  otpHash: StringFilter
+  otpExpiresAt: DateTimeNullableFilter
+  otpAttempts: IntNullableFilter
   addresses: AddressManyRelationFilter
   orders: OrderManyRelationFilter
   orderEvents: OrderEventManyRelationFilter
@@ -10672,6 +10686,13 @@ input UserOrderByInput {
   email: OrderDirection
   phone: OrderDirection
   hasAccount: OrderDirection
+  phoneVerified: OrderDirection
+  verifiedPhone: OrderDirection
+  phoneVerifiedAt: OrderDirection
+  googleId: OrderDirection
+  otpHash: OrderDirection
+  otpExpiresAt: OrderDirection
+  otpAttempts: OrderDirection
   onboardingStatus: OrderDirection
   customerToken: OrderDirection
   tokenGeneratedAt: OrderDirection
@@ -10689,6 +10710,13 @@ input UserUpdateInput {
   apiKeys: ApiKeyRelateToManyForUpdateInput
   phone: String
   hasAccount: Boolean
+  phoneVerified: Boolean
+  verifiedPhone: String
+  phoneVerifiedAt: DateTime
+  googleId: String
+  otpHash: String
+  otpExpiresAt: DateTime
+  otpAttempts: Int
   addresses: AddressRelateToManyForUpdateInput
   orders: OrderRelateToManyForUpdateInput
   orderEvents: OrderEventRelateToManyForUpdateInput
@@ -10779,6 +10807,13 @@ input UserCreateInput {
   apiKeys: ApiKeyRelateToManyForCreateInput
   phone: String
   hasAccount: Boolean
+  phoneVerified: Boolean
+  verifiedPhone: String
+  phoneVerifiedAt: DateTime
+  googleId: String
+  otpHash: String
+  otpExpiresAt: DateTime
+  otpAttempts: Int
   addresses: AddressRelateToManyForCreateInput
   orders: OrderRelateToManyForCreateInput
   orderEvents: OrderEventRelateToManyForCreateInput

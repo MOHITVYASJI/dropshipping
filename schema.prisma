@@ -1855,6 +1855,13 @@ model User {
   apiKeys                                ApiKey[]                 @relation("ApiKey_user")
   phone                                  String                   @default("")
   hasAccount                             Boolean                  @default(false)
+  phoneVerified                          Boolean                  @default(false)
+  verifiedPhone                          String                   @default("")
+  phoneVerifiedAt                        DateTime?
+  googleId                               String                   @default("")
+  otpHash                                String                   @default("")
+  otpExpiresAt                           DateTime?
+  otpAttempts                            Int?                     @default(0)
   addresses                              Address[]                @relation("Address_user")
   orders                                 Order[]                  @relation("Order_user")
   orderEvents                            OrderEvent[]             @relation("OrderEvent_user")

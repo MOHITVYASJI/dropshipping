@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { googleEnabled } from "@/features/storefront/lib/data/phone"
 
 import Register from "@/features/storefront/modules/account/components/register"
 import Login from "@/features/storefront/modules/account/components/login"
@@ -12,6 +13,14 @@ export enum LOGIN_VIEW {
 
 const LoginTemplate = () => {
   const [currentView, setCurrentView] = useState("sign-in")
+  const [google, setGoogle] = useState(false)
+  const [notice, setNotice] = useState("")
+  useEffect(() => {
+    googleEnabled().then(setGoogle).catch(() => {})
+    const why = new URLSearchParams(window.location.search).get("google")
+    if (why) setNotice(why === "password" ? "This email already has a password account. Sign in with your password."
+      : why === "staff" ? "Staff accounts sign in with a password." : "Google sign-in didn't finish. Please try again.")
+  }, [])
 
   return (
     <div className="flex w-full flex-col items-center">
@@ -24,6 +33,16 @@ const LoginTemplate = () => {
           </button>
         ))}
       </div>
+      {notice && <p role="alert" className="mb-4 max-w-sm text-center text-sm text-destructive">{notice}</p>}
+      {google && (
+        <>
+          {/* A full page load: it leaves for Google */}
+          <a href="/api/auth/google" className="flex h-12 w-full max-w-sm items-center justify-center rounded-lg border bg-white text-sm font-semibold text-neutral-800 hover:bg-neutral-50">
+            Continue with Google
+          </a>
+          <p className="my-4 text-xs text-muted-foreground">or use email</p>
+        </>
+      )}
       {currentView === "sign-in" ? <Login setCurrentView={setCurrentView} /> : <Register setCurrentView={setCurrentView} />}
     </div>
   )

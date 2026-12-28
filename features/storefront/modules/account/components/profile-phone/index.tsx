@@ -5,6 +5,7 @@ import React, { useEffect, useActionState } from "react";
 import Input from "@/features/storefront/modules/common/components/input" 
 
 import AccountInfo from "../account-info"
+import PhoneVerify from "@/features/storefront/modules/checkout/components/phone-verify"
 import { updateCustomerPhone } from "@/features/storefront/lib/data/user" // Added import
 
 type MyInformationProps = {
@@ -30,6 +31,8 @@ const ProfilePhone: React.FC<MyInformationProps> = ({ customer }) => {
   }, [state])
 
   return (
+    <div className="w-full">
+    {customer.phone && <PhoneVerify phone={customer.phone} />}
     <form action={formAction} className="w-full">
       <AccountInfo
         label="Phone"
@@ -53,6 +56,7 @@ const ProfilePhone: React.FC<MyInformationProps> = ({ customer }) => {
         </div>
       </AccountInfo>
     </form>
+    </div>
   )
 }
 

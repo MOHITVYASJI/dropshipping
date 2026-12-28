@@ -5,9 +5,12 @@ import { cn } from "@/lib/utils"
 
 import PaymentButton from "../payment-button"
 import { useSearchParams } from "next/navigation"
+import { useState } from "react"
+import PhoneVerify from "../phone-verify"
 
 const Review = ({ cart }: { cart: any }) => {
   const searchParams = useSearchParams()
+  const [phoneOk, setPhoneOk] = useState(false)
 
   const isOpen = searchParams.get("step") === "review"
 
@@ -47,7 +50,8 @@ const Review = ({ cart }: { cart: any }) => {
               </p>
             </div>
           </div>
-          <PaymentButton cart={cart} data-testid="submit-order-button" />
+          <PhoneVerify phone={cart.shippingAddress.phone || ""} onStatus={setPhoneOk} />
+          {phoneOk && <PaymentButton cart={cart} data-testid="submit-order-button" />}
         </>
       )}
     </div>

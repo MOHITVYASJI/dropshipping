@@ -1,11 +1,12 @@
 "use client"
 
-import { isManual, isStripe, isPaypal } from "@/features/storefront/lib/constants"
+import { isManual, isStripe, isPaypal, isCashfree } from "@/features/storefront/lib/constants"
 import { placeOrder } from "@/features/storefront/lib/data/cart"
 import { Button } from "@/components/ui/button"
 import { useElements, useStripe } from "@stripe/react-stripe-js"
 import { PayPalButtons, usePayPalScriptReducer } from "@paypal/react-paypal-js"
 import React, { useState } from "react"
+import CashfreePaymentButton from "./cashfree"
 import ErrorMessage from "../error-message"
 import { RiLoader2Fill } from "@remixicon/react"
 import { useRouter } from "next/navigation"
@@ -69,6 +70,8 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
           data-testid={dataTestId}
         />
       )
+    case isCashfree(paymentSession?.paymentProvider?.code):
+      return <CashfreePaymentButton notReady={notReady} session={paymentSession} data-testid={dataTestId} />
     case isManual(paymentSession?.paymentProvider?.code):
       return (
         <ManualTestPaymentButton notReady={notReady} cart={cart} data-testid={dataTestId} />
