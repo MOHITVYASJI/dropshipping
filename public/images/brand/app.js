@@ -1,6 +1,39 @@
 // "Install the Bazzimar app" after a minute on the site, and the notification opt-in. Loaded by every shop page.
 ;(() => {
-  if (location.pathname.startsWith('/dashboard') || !('serviceWorker' in navigator)) return
+  if (location.pathname.startsWith('/dashboard')) return
+
+  // Every tap answers at once: the button presses in, and a bar runs until the next page is there
+  const css = document.createElement('style')
+  css.textContent = 'a,button{touch-action:manipulation}button:not(:disabled):active,a:active{opacity:.7}#bz-bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:3000;background:#f26a0d;pointer-events:none}#bz-bar.on{width:90%;transition:width 8s cubic-bezier(.1,.7,.2,1)}'
+  document.head.append(css)
+  let timer
+  function done() {
+    clearInterval(timer)
+    document.getElementById('bz-bar')?.remove()
+  }
+  function working() {
+    done()
+    const bar = document.createElement('div')
+    bar.id = 'bz-bar'
+    document.body.append(bar)
+    requestAnimationFrame(() => bar.classList.add('on'))
+    const from = location.href
+    let ticks = 0
+    // A full page load removes the bar itself; in-page navigation shows up as a new address
+    timer = setInterval(() => { if (location.href !== from || ++ticks > 150) done() }, 100)
+  }
+  addEventListener('click', (e) => {
+    const t = e.target.closest?.('a[href],[data-buy-now]')
+    if (!t || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return
+    if (t.tagName === 'A') {
+      const url = new URL(t.href, location.href)
+      if (t.target === '_blank' || t.hasAttribute('download') || url.origin !== location.origin || url.pathname + url.search === location.pathname + location.search) return
+    } else if (t.disabled) return
+    working()
+  }, true)
+  addEventListener('pageshow', done)
+
+  if (!('serviceWorker' in navigator)) return
   const store = {
     get: (k) => { try { return localStorage.getItem(k) } catch { return null } },
     set: (k, v) => { try { localStorage.setItem(k, v) } catch {} },
@@ -41,6 +74,8 @@
 
   const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))
 
+  const atCheckout = () => /\/(checkout|order\/confirmed)/.test(location.pathname)
+
   async function subscribe() {
     await ready
     const reg = await navigator.serviceWorker.ready
@@ -51,13 +86,13 @@
     const old = sub?.options.applicationServerKey
     if (old && String(new Uint8Array(old)) !== String(bytes(key))) { await sub.unsubscribe(); sub = null }
     sub ||= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) })
-    const res = await fetch('/api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sub) })
+    const res = await fetch('/api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...sub.toJSON(), checkout: /\/checkout/.test(location.pathname) }) })
     if (res.ok) store.set('bz_sub', Date.now())
   }
 
-  function askNotify() {
+  function askNotify(title = 'Get offers and updates', text = 'We send a notification when there is a new offer.') {
     if (!('Notification' in window) || !('PushManager' in window) || Notification.permission !== 'default' || snoozed('bz_notify_no')) return
-    card('Get offers and updates', 'We send a notification when there is a new offer.', 'Allow', async () => {
+    card(title, text, 'Allow', async () => {
       if ((await Notification.requestPermission()) === 'granted') subscribe().catch(() => {})
       else store.set('bz_notify_no', Date.now())
     }, 'bz_notify_no')
@@ -73,6 +108,16 @@
 
   // Once a day is enough to keep the stored subscription fresh
   if ('Notification' in window && Notification.permission === 'granted' && Date.now() - Number(store.get('bz_sub') || 0) > 864e5) subscribe().catch(() => {})
+
+  // At checkout and after ordering: ask for order messages, and tie this browser to the order
+  let seen = ''
+  setInterval(() => {
+    if (location.pathname === seen) return
+    seen = location.pathname
+    if (!atCheckout() || !('Notification' in window)) return
+    if (Notification.permission === 'granted') subscribe().catch(() => {})
+    else askNotify('Get order updates', 'A reminder if you leave checkout, and a message when your order arrives.')
+  }, 1500)
 
   // The minute counts across the pages of one visit
   let start = Date.now()

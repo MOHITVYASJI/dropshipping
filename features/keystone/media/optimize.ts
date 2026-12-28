@@ -7,6 +7,11 @@ import { promisify } from 'node:util'
 import { Readable } from 'node:stream'
 import sharp from 'sharp'
 
+// The host has 512 MB: several photos decoded side by side got the server killed. One at a time, no cache.
+sharp.concurrency(1)
+sharp.cache(false)
+let queue: Promise<unknown> = Promise.resolve()
+
 export const MAX_UPLOAD_BYTES = 40 * 1024 * 1024
 export type Optimized = { data: Buffer; ext: string; type: string }
 
@@ -14,7 +19,13 @@ const IMAGE = /^image\/(png|jpe?g|webp|gif|avif)$/
 export const isImage = (type: string) => IMAGE.test(type)
 
 /** WebP at quality 82 (no visible loss), at most 1920px; an animated GIF stays animated. Never returns a bigger file. */
-export async function optimizeImage(input: Buffer, type: string): Promise<Optimized> {
+export function optimizeImage(input: Buffer, type: string): Promise<Optimized> {
+  const next = queue.then(() => shrink(input, type))
+  queue = next.catch(() => {})
+  return next
+}
+
+async function shrink(input: Buffer, type: string): Promise<Optimized> {
   const meta = await sharp(input, { animated: true }).metadata() // throws for anything that is not a picture
   let img = sharp(input, { animated: true })
   if ((meta.pages ?? 1) === 1) img = img.rotate() // phone photos carry their rotation in EXIF

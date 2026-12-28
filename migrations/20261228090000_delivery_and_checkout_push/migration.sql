@@ -1,0 +1,4 @@
+ALTER TABLE "PushSubscription" ADD COLUMN "userId" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "PushSubscription" ADD COLUMN "cartId" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "PushSubscription" ADD COLUMN "nudgedCartId" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Order" ADD COLUMN "deliveredAt" TIMESTAMP(3);

@@ -11,6 +11,10 @@ export const PushSubscription = list({
     endpoint: text({ isIndexed: "unique", validation: { isRequired: true } }),
     p256dh: text({ validation: { isRequired: true } }),
     auth: text({ validation: { isRequired: true } }),
+    // For order messages: who this browser is, and the checkout it was last on / last reminded about
+    userId: text(),
+    cartId: text(),
+    nudgedCartId: text(),
     ...trackingFields,
   },
 });

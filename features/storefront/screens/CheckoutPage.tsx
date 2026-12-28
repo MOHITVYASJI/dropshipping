@@ -30,8 +30,7 @@ const fetchCart = async (countryCode: string) => {
 
 export async function CheckoutPage({ params }: { params: Promise<{ countryCode: string }> }) {
   const { countryCode } = await params;
-  const cart = await fetchCart(countryCode);
-  const customer = await getUser();
+  const [cart, customer] = await Promise.all([fetchCart(countryCode), getUser()]);
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-[1fr_416px] max-w-[1440px] w-full mx-auto px-6 gap-y-8 sm:gap-x-12 xl:gap-x-40 py-12">

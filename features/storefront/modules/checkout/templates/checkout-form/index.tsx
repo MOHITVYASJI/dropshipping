@@ -2,6 +2,7 @@ import Addresses from "@/features/storefront/modules/checkout/components/address
 import Shipping from "@/features/storefront/modules/checkout/components/shipping";
 import Payment from "@/features/storefront/modules/checkout/components/payment";
 import Review from "@/features/storefront/modules/checkout/components/review";
+import CheckoutSteps from "@/features/storefront/modules/checkout/components/checkout-steps";
 import { listCartPaymentMethods } from "@/features/storefront/lib/data/payment";
 import { getCartShippingOptions } from "@/features/storefront/lib/data/shipping";
 
@@ -37,32 +38,21 @@ export default async function CheckoutForm({ cart, customer }: CheckoutFormProps
   }
 
   // get available shipping methods and payment methods
-  const availableShippingMethods = await getCartShippingOptions(cart.id);
-  const availablePaymentMethods = await listCartPaymentMethods(cart.region.id);
+  const [availableShippingMethods, availablePaymentMethods] = await Promise.all([
+    getCartShippingOptions(cart.id),
+    listCartPaymentMethods(cart.region.id),
+  ]);
 
   if (!availableShippingMethods || !availablePaymentMethods) {
     return null;
   }
 
   return (
-    <div>
-      <div className="w-full grid grid-cols-1 gap-y-8">
-        <div>
-          <Addresses cart={cart} customer={customer} />
-        </div>
-
-        <div>
-          <Shipping cart={cart} availableShippingMethods={availableShippingMethods} />
-        </div>
-
-        <div>
-          <Payment cart={cart} availablePaymentMethods={availablePaymentMethods} />
-        </div>
-
-        <div>
-          <Review cart={cart} />
-        </div>
-      </div>
-    </div>
+    <CheckoutSteps hasAddress={Boolean(cart.shippingAddress && cart.billingAddress)} hasShipping={(cart.shippingMethods?.length || 0) > 0}>
+      <Addresses cart={cart} customer={customer} />
+      <Shipping cart={cart} availableShippingMethods={availableShippingMethods} />
+      <Payment cart={cart} availablePaymentMethods={availablePaymentMethods} />
+      <Review cart={cart} />
+    </CheckoutSteps>
   );
 }

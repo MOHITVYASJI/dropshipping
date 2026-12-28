@@ -8,7 +8,9 @@ const form = document.querySelector<HTMLElement>('[data-product-form]')
 if (form) {
   const product = JSON.parse(form.querySelector('[data-product-json]')!.textContent!) as Product
   const q = <T extends HTMLElement = HTMLElement>(s: string) => form.querySelector<T>(s)
-  const mainImage = q<HTMLImageElement>('[data-main-image]')
+  const track = q('[data-slides]')!
+  const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')]
+  const full = (url: string) => new URL(url, location.href).href
   const addButton = q<HTMLButtonElement>('[data-add-to-cart]')!
   const buyButton = q<HTMLButtonElement>('[data-buy-now]')
   const optionButtons = [...form.querySelectorAll<HTMLButtonElement>('[data-option]')]
@@ -19,12 +21,25 @@ if (form) {
   const matches = (v: ProductVariant, s: Record<string, string>) =>
     v.selectedOptions.every((o) => s[o.name] === o.value)
 
-  function showImage(url: string) {
-    if (mainImage) mainImage.src = url
+  function mark(i: number) {
+    const count = q('[data-count]')
+    if (count) count.textContent = `${i + 1}/${slides.length}`
     form!.querySelectorAll<HTMLElement>('[data-thumb]').forEach((t) => {
-      t.classList.toggle('active', t.dataset.thumb === url)
+      t.classList.toggle('active', full(t.dataset.thumb!) === full(slides[i]!.dataset.slide!))
     })
   }
+  function showImage(url: string) {
+    const i = slides.findIndex((s) => full(s.dataset.slide!) === full(url))
+    if (i < 0) return
+    track.scrollTo({ left: i * track.clientWidth })
+    mark(i)
+  }
+  track.addEventListener('scroll', () => mark(Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth))), { passive: true })
+
+  const zoom = q<HTMLDialogElement>('[data-zoom]') ?? document.querySelector<HTMLDialogElement>('[data-zoom]')!
+  zoom.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).tagName !== 'IMG') zoom.close()
+  })
 
   function paint(updateUrl = true) {
     const variant = product.variants.find((v) => matches(v, selection))
@@ -63,7 +78,7 @@ if (form) {
     }
     q('[data-spec="sku"]')!.textContent = variant.sku ?? ''
     q('[data-spec-row="sku"]')!.hidden = !variant.sku
-    if (variant.image) showImage(new URL(variant.image.url, location.href).href)
+    if (variant.image) showImage(variant.image.url)
     if (!updateUrl) return
     const url = new URL(location.href)
     url.searchParams.set('variant', variant.id)
@@ -78,7 +93,12 @@ if (form) {
       return paint()
     }
     const thumb = t.closest<HTMLElement>('[data-thumb]')
-    if (thumb) showImage(thumb.dataset.thumb!)
+    if (thumb) return showImage(thumb.dataset.thumb!)
+    const slide = t.closest<HTMLElement>('[data-slide]')
+    if (slide) {
+      zoom.querySelector('img')!.src = slide.dataset.slide!
+      zoom.showModal()
+    }
   })
   paint(false)
 }

@@ -106,6 +106,8 @@ export const Order = list({
     }),
     taxRate: float(),
     canceledAt: timestamp(),
+    // Set by "Mark delivered" on the dashboard order page
+    deliveredAt: timestamp({ access: { create: () => false, update: () => false } }),
     metadata: json(),
     idempotencyKey: text(),
     noNotification: checkbox(),

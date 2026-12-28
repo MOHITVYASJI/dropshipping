@@ -103,6 +103,7 @@
     <script src="{{ 'vendor-bootstrap.bundle.min.js' | asset_url }}" defer></script>
     {{ 'theme.js' | asset_url | script_tag }}
     <script src="/images/brand/app.js" defer></script>
+    <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/products/*","/collections/*"]},"eagerness":"conservative"}]}</script>
     <script src="/images/brand/header.js" defer></script>
   </body>
 </html>

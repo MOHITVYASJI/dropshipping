@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { PageBreadcrumbs } from '@/features/dashboard/components/PageBreadcrumbs';
 import { OrderPageClient } from './OrderPageClient';
 import { getOrder } from '@/features/platform/orders/actions';
+import { DeliveredButton } from '../components/DeliveredButton';
 
 interface OrderPageParams {
   params: Promise<{
@@ -36,6 +37,7 @@ export async function OrderDetailPage({ params }: OrderPageParams) {
           { type: 'page', label: `#${order.displayId || order.id}` },
         ]}
       />
+      <DeliveredButton id={itemId} />
       <OrderPageClient
         order={order}
         id={itemId}

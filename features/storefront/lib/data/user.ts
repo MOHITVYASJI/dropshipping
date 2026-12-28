@@ -494,10 +494,12 @@ export async function signOut(countryCode: string) {
     await removeCartId();
     revalidateTag("auth");
     revalidateTag("customer");
-    redirect(`/${countryCode}/account`);
   } catch (error) {
     console.error("Error signing out:", error);
+    return;
   }
+  // redirect() works by throwing, so it must stay outside the try
+  redirect(`/${countryCode}/account`);
 }
 
 export async function updateCustomerEmail(prevState: any, formData: FormData) {

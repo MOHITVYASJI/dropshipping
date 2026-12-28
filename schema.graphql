@@ -4810,6 +4810,7 @@ type Order {
   email: String
   taxRate: Float
   canceledAt: DateTime
+  deliveredAt: DateTime
   metadata: JSON
   idempotencyKey: String
   noNotification: Boolean
@@ -4891,6 +4892,7 @@ input OrderWhereInput {
   email: StringFilter
   taxRate: FloatNullableFilter
   canceledAt: DateTimeNullableFilter
+  deliveredAt: DateTimeNullableFilter
   idempotencyKey: StringFilter
   noNotification: BooleanFilter
   externalId: StringFilter
@@ -4953,6 +4955,7 @@ input OrderOrderByInput {
   email: OrderDirection
   taxRate: OrderDirection
   canceledAt: OrderDirection
+  deliveredAt: OrderDirection
   idempotencyKey: OrderDirection
   noNotification: OrderDirection
   externalId: OrderDirection
@@ -4968,6 +4971,7 @@ input OrderUpdateInput {
   email: String
   taxRate: Float
   canceledAt: DateTime
+  deliveredAt: DateTime
   metadata: JSON
   idempotencyKey: String
   noNotification: Boolean
@@ -5031,6 +5035,7 @@ input OrderCreateInput {
   email: String
   taxRate: Float
   canceledAt: DateTime
+  deliveredAt: DateTime
   metadata: JSON
   idempotencyKey: String
   noNotification: Boolean
@@ -7843,6 +7848,9 @@ type PushSubscription {
   endpoint: String
   p256dh: String
   auth: String
+  userId: String
+  cartId: String
+  nudgedCartId: String
   createdAt: DateTime
   updatedAt: DateTime
 }
@@ -7860,6 +7868,9 @@ input PushSubscriptionWhereInput {
   endpoint: StringFilter
   p256dh: StringFilter
   auth: StringFilter
+  userId: StringFilter
+  cartId: StringFilter
+  nudgedCartId: StringFilter
   createdAt: DateTimeFilter
   updatedAt: DateTimeFilter
 }
@@ -7869,6 +7880,9 @@ input PushSubscriptionOrderByInput {
   endpoint: OrderDirection
   p256dh: OrderDirection
   auth: OrderDirection
+  userId: OrderDirection
+  cartId: OrderDirection
+  nudgedCartId: OrderDirection
   createdAt: OrderDirection
   updatedAt: OrderDirection
 }
@@ -7877,6 +7891,9 @@ input PushSubscriptionUpdateInput {
   endpoint: String
   p256dh: String
   auth: String
+  userId: String
+  cartId: String
+  nudgedCartId: String
   createdAt: DateTime
   updatedAt: DateTime
 }
@@ -7890,6 +7907,9 @@ input PushSubscriptionCreateInput {
   endpoint: String
   p256dh: String
   auth: String
+  userId: String
+  cartId: String
+  nudgedCartId: String
   createdAt: DateTime
   updatedAt: DateTime
 }

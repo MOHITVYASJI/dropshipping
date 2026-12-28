@@ -789,6 +789,7 @@ model Order {
   email                String                @default("")
   taxRate              Float?
   canceledAt           DateTime?
+  deliveredAt          DateTime?
   metadata             Json?
   idempotencyKey       String                @default("")
   noNotification       Boolean               @default(false)
@@ -1323,12 +1324,15 @@ model AdSpend {
 }
 
 model PushSubscription {
-  id        String   @id @default(cuid())
-  endpoint  String   @unique @default("")
-  p256dh    String   @default("")
-  auth      String   @default("")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @default(now()) @updatedAt
+  id           String   @id @default(cuid())
+  endpoint     String   @unique @default("")
+  p256dh       String   @default("")
+  auth         String   @default("")
+  userId       String   @default("")
+  cartId       String   @default("")
+  nudgedCartId String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
 }
 
 model ReelLike {

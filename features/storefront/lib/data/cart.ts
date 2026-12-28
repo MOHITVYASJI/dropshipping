@@ -977,7 +977,7 @@ export async function setAddresses(currentState: any, formData: FormData) {
           .map(b => b.toString(16).padStart(2, '0'))
           .join('');
 
-        const { createUser: guestUser } = await openfrontClient.request(
+        const createGuest = (loginEmail: unknown) => openfrontClient.request<any>(
           gql`
             mutation CreateGuestUser($data: UserCreateInput!) {
               createUser(data: $data) {
@@ -989,13 +989,26 @@ export async function setAddresses(currentState: any, formData: FormData) {
           `,
           {
             data: {
-              email,
+              email: loginEmail,
               hasAccount: false,
               name: `${formData.get("shippingAddress.firstName")} ${formData.get("shippingAddress.lastName")}`,
               password: randomPassword,
             }
           }
         );
+
+        // An email that belongs to an account can still buy as a guest: the guest record gets a stand-in
+        // address (the order keeps the typed one from the cart) and is never signed in to that account.
+        let loginEmail: unknown = email;
+        let created;
+        try {
+          created = await createGuest(loginEmail);
+        } catch (error) {
+          if (!/unique/i.test(`${(error as Error)?.message} ${JSON.stringify(error)}`)) throw error;
+          loginEmail = `guest+${crypto.randomUUID()}@guest.invalid`;
+          created = await createGuest(loginEmail);
+        }
+        const guestUser = created.createUser;
 
         // Sign in the guest user to get a session
         const { authenticateUserWithPassword } = await openfrontClient.request(
@@ -1016,7 +1029,7 @@ export async function setAddresses(currentState: any, formData: FormData) {
               }
             }
           `,
-          { email, password: randomPassword }
+          { email: loginEmail, password: randomPassword }
         );
 
         if (authenticateUserWithPassword.__typename === "UserAuthenticationWithPasswordFailure") {
@@ -1032,21 +1045,7 @@ export async function setAddresses(currentState: any, formData: FormData) {
         shippingAddress.user = { connect: { id: guestUser.id } };
       } catch (error) {
         console.error("Error creating guest user:", error);
-
-        // Check if this is a unique constraint error (user already exists)
         const errorMessage = error instanceof Error ? error.message : String(error);
-        const errorStr = JSON.stringify(error).toLowerCase();
-
-        if (errorMessage.includes('Unique constraint') ||
-            errorMessage.includes('already exists') ||
-            errorMessage.includes('duplicate') ||
-            errorMessage.toLowerCase().includes('unique') ||
-            errorStr.includes('unique constraint') ||
-            errorStr.includes('duplicate') ||
-            errorStr.includes('email_unique') ||
-            (error as any)?.code === 'P2002') {
-          return "This email address already has an account. Please use a different email or sign in to continue with your order.";
-        }
 
         return errorMessage;
       }
