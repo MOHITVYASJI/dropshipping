@@ -19,11 +19,11 @@ const Register = ({ setCurrentView }: Props) => {
 
   return (
     <div
-      className="max-w-sm flex flex-col items-center"
+      className="w-full max-w-sm flex flex-col"
       data-testid="register-page"
     >
       <h1 className="mb-1 text-xl font-bold">Create your account</h1>
-      <p className="text-center text-sm leading-6 font-normal text-foreground mb-4">
+      <p className="text-sm leading-6 font-normal text-foreground mb-4">
         Save your address and track your orders.
       </p>
       <form className="w-full flex flex-col" action={formAction} ref={keepTyped}>

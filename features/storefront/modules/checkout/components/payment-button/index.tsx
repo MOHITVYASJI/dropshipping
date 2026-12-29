@@ -8,7 +8,7 @@ import { PayPalButtons, usePayPalScriptReducer } from "@paypal/react-paypal-js"
 import React, { useState } from "react"
 import CashfreePaymentButton from "./cashfree"
 import ErrorMessage from "../error-message"
-import { RiLoader2Fill } from "@remixicon/react"
+import { Loader2 } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 interface PaymentButtonProps {
@@ -101,7 +101,7 @@ const GiftCardPaymentButton = ({ notReady, "data-testid": dataTestId }: { notRea
   return (
     <>
       <Button disabled={notReady || submitting} onClick={handlePayment} size="lg" data-testid={dataTestId}>
-        {submitting && <RiLoader2Fill className="mr-2 h-4 w-4 animate-spin" />}
+        {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
         Place order
       </Button>
       <ErrorMessage error={errorMessage} data-testid="gift-card-payment-error-message" />
@@ -208,7 +208,7 @@ const StripePaymentButton: React.FC<StripePaymentButtonProps> = ({
         size="lg"
         data-testid={dataTestId}
       >
-        {submitting && <RiLoader2Fill className="mr-2 h-4 w-4 animate-spin" />}
+        {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
         Place order
       </Button>
       <ErrorMessage
@@ -266,7 +266,7 @@ const ManualTestPaymentButton = ({ notReady, cart, "data-testid": dataTestId }: 
         size="lg"
         data-testid={dataTestId || "submit-order-button"}
       >
-        {submitting && <RiLoader2Fill className="mr-2 h-4 w-4 animate-spin" />} 
+        {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} 
         Place order
       </Button>
       <ErrorMessage
@@ -336,7 +336,7 @@ const PayPalPaymentButton: React.FC<PayPalPaymentButtonProps> = ({
   const [{ isPending }] = usePayPalScriptReducer()
 
   if (isPending) {
-    return <RiLoader2Fill className="animate-spin"/>
+    return <Loader2 className="animate-spin"/>
   }
 
   if (!session?.data?.orderId) {

@@ -1,7 +1,7 @@
 "use client"
 
 import { setShippingMethod } from "@/features/storefront/lib/data/cart"
-import { CircleCheck } from "lucide-react"
+import { CircleCheck, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -10,7 +10,6 @@ import ErrorMessage from "@/features/storefront/modules/checkout/components/erro
 import Divider from "@/features/storefront/modules/common/components/divider"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
-import { RiLoader2Fill } from "@remixicon/react";
 
 interface ShippingOption {
   id: string;
@@ -196,7 +195,7 @@ const Shipping: React.FC<ShippingProps> = ({
               disabled={!selectedOption || isLoading}
               data-testid="submit-delivery-option-button"
             >
-              {isLoading && <RiLoader2Fill className="mr-2 h-4 w-4 animate-spin" />}
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Continue to payment
             </Button>
           </div>

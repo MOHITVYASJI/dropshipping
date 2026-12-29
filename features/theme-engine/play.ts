@@ -168,7 +168,7 @@ export async function playPage(settings: Record<string, unknown> = {}): Promise<
     ? `<div class="fk-feed">
 <section class="fk-replay" data-replay hidden><h2 class="visually-hidden">Watch again</h2><div class="fk-hscroll" data-replay-list></div></section>
 ${playBanner(settings)}
-<h1 class="fk-h">Videos for you</h1>
+<h1 class="fk-h">Videos</h1>
 <div class="fk-vgrid">${reels.map(tile).join('')}</div>
 </div>
 <div class="fk-play" data-play hidden><button type="button" class="fk-close" data-play-close aria-label="Close videos">←</button>${cards.join('')}
@@ -200,8 +200,9 @@ export async function categoriesPage() {
     const img = c.image?.url ?? first?.featuredImage?.url
     return [`<a class="fk-tile" href="/collections/${esc(encodeURIComponent(c.handle))}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span class="fk-tile-ph"></span>'}<span>${esc(c.title)}</span></a>`]
   })
-  tiles.unshift('<a class="fk-tile" href="/products"><span class="fk-tile-ph"></span><span>All products</span></a>')
-  return { title: 'Categories', html: `<section class="fk-block"><h1 class="fk-h">Shop by category</h1><div class="fk-tiles" style="--fk-cols:3">${tiles.join('')}</div></section>` }
+  const all = products[0]?.featuredImage?.url
+  tiles.unshift(`<a class="fk-tile" href="/products">${all ? `<img src="${esc(all)}" alt="">` : '<span class="fk-tile-ph"></span>'}<span>All products</span></a>`)
+  return { title: 'Categories', html: `<section class="fk-block"><h1 class="fk-h">Categories</h1><div class="fk-tiles" style="--fk-cols:3">${tiles.join('')}</div></section>` }
 }
 
 export async function sellPage() {

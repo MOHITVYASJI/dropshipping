@@ -1,11 +1,10 @@
 "use client"
 
 import React, { useEffect, useState, useActionState } from "react"
-import { Pencil, Trash2 } from "lucide-react"
+import { Pencil, Trash2, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox" // Added Checkbox
 import { Label } from "@/components/ui/label" // Added Label
-import { RiLoader2Fill } from "@remixicon/react"
 
 import useToggleState from "@/features/storefront/lib/hooks/use-toggle-state"
 import CountrySelect from "@/features/storefront/modules/checkout/components/country-select"
@@ -119,7 +118,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
             data-testid="address-delete-button"
             size="sm"
           >
-            {removing ? <RiLoader2Fill className="animate-spin" /> : <Trash2 />}
+            {removing ? <Loader2 className="animate-spin" /> : <Trash2 />}
             Remove
           </Button>
         </div>

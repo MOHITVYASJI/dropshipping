@@ -2,7 +2,7 @@
 
 import { setAddresses } from "@/features/storefront/lib/data/cart";
 import compareAddresses from "@/features/storefront/lib/util/compare-addresses";
-import { CircleCheck } from "lucide-react";
+import { CircleCheck, Loader2 } from "lucide-react";
 import Divider from "@/features/storefront/modules/common/components/divider";
 import { useState } from "react";
 import { usePathname, useRouter, useSearchParams, useParams } from "next/navigation";
@@ -10,7 +10,6 @@ import BillingAddress from "../billing-address";
 import ErrorMessage from "../error-message";
 import ShippingAddress from "../shipping-address";
 import { Button } from "@/components/ui/button";
-import { RiLoader2Fill } from "@remixicon/react";
 
 const Addresses = ({
   cart,
@@ -126,7 +125,7 @@ const Addresses = ({
     <div className="bg-background">
       <div className="flex flex-row items-center justify-between mb-6">
         <h2 className="flex flex-row text-3xl font-medium gap-x-2 items-baseline">
-          Shipping Address
+          Address
           {!isOpen && <CircleCheck className="hidden sm:block h-5 w-5" />}
         </h2>
         {!isOpen && cart?.shippingAddress && (
@@ -169,7 +168,7 @@ const Addresses = ({
               type="submit"
               disabled={isLoading}
             >
-              {isLoading && <RiLoader2Fill className="mr-2 h-4 w-4 animate-spin" />}
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Continue to delivery
             </Button>
             <ErrorMessage error={error} data-testid="address-error-message" />
@@ -185,7 +184,7 @@ const Addresses = ({
                   data-testid="shipping-address-summary"
                 >
                   <p className="text-sm font-medium text-foreground mb-1">
-                    Shipping Address
+                    Address
                   </p>
                   <p className="text-sm font-normal text-muted-foreground">
                     {cart.shippingAddress.firstName}{" "}
@@ -254,7 +253,7 @@ const Addresses = ({
               </div>
             ) : (
               <div>
-                <RiLoader2Fill className="animate-spin h-5 w-5" />
+                <Loader2 className="animate-spin h-5 w-5" />
               </div>
             )}
           </div>

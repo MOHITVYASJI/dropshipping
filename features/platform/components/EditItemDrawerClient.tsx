@@ -9,8 +9,7 @@ import { useInvalidFields } from '../../dashboard/utils/useInvalidFields'
 import { useHasChanges, serializeValueToOperationItem } from '../../dashboard/utils/useHasChanges'
 import { enhanceFields } from '../../dashboard/utils/enhanceFields'
 import { updateItemAction, deleteItemAction } from '../../dashboard/actions/item-actions'
-import { AlertCircle, Check, Loader2, Undo2, Copy } from 'lucide-react'
-import { RiDeleteBinLine } from '@remixicon/react'
+import { AlertCircle, Check, Loader2, Undo2, Copy, Trash2 } from "lucide-react"
 import { toast } from 'sonner'
 import {
   AlertDialog,
@@ -346,7 +345,7 @@ export function EditItemDrawerClient({
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button variant="outline" size="icon" className="h-9 w-9">
-                      <RiDeleteBinLine className="h-4 w-4" />
+                      <Trash2 className="h-4 w-4" />
                     </Button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>

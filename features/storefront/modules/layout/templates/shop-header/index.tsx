@@ -13,7 +13,7 @@ export default async function ShopHeader() {
   return (
     <header
       className="sticky top-0 z-50 text-white shadow-sm"
-      style={{ background: "linear-gradient(180deg, var(--ks-header, #0b1f4d), color-mix(in srgb, var(--ks-header, #0b1f4d) 84%, #000))" }}
+      style={{ background: "var(--ks-header, #0b1f4d)" }}
     >
       <div className="mx-auto flex max-w-[1240px] items-center gap-x-3 px-3 py-2 sm:gap-x-6 sm:px-6 sm:py-3">
         <BackButton />

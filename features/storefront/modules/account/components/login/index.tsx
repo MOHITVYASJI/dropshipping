@@ -21,11 +21,11 @@ const Login = ({ setCurrentView }: Props) => {
 
   return (
     <div
-      className="max-w-sm w-full flex flex-col items-center"
+      className="w-full max-w-sm flex flex-col"
       data-testid="login-page"
     >
       <h1 className="mb-1 text-xl font-bold">Welcome back</h1>
-      <p className="text-center text-sm leading-6 font-normal text-foreground mb-6">
+      <p className="text-sm leading-6 font-normal text-foreground mb-6">
         Sign in to see your orders, wishlist and saved addresses.
       </p>
       <form className="w-full" action={formAction} ref={keepTyped}>

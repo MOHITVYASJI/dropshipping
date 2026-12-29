@@ -7,7 +7,7 @@ const SignInPrompt = () => {
     <div className="bg-background flex items-center justify-between">
       <div>
         <h2 className="text-lg font-medium">
-          Already have an account?
+          Have an account?
         </h2>
         <p className="text-sm font-normal text-muted-foreground mt-1">
           Sign in for a better experience.

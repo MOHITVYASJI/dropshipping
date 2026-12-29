@@ -119,13 +119,13 @@
 </div>
 
 <section class="fk-reviews" id="reviews" data-fk-reviews data-product="{{ product.id }}">
-  <h2>Ratings &amp; reviews</h2>
+  <h2>Reviews</h2>
   <div data-fk-reviews-body><p class="fk-note">Loading…</p></div>
 </section>
 
 {%- if recommendations.products.size > 0 %}
   <section class="fk-block">
-    <div class="fk-block-head"><h2 class="fk-h">Similar products</h2></div>
+    <div class="fk-block-head"><h2 class="fk-h">Similar</h2></div>
     <div class="fk-hscroll fk-row">
       {%- for p in recommendations.products %}{% render 'product-card', product: p %}{% endfor %}
     </div>

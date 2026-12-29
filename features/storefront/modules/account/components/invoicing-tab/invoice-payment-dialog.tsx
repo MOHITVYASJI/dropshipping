@@ -8,7 +8,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
-import { StoreIcon } from "lucide-react"
+import { StoreIcon, Loader2 } from "lucide-react"
 import { toast } from "@/components/ui/use-toast"
 import { CardElement } from '@stripe/react-stripe-js'
 import InvoicePaymentWrapper from "./invoice-payment-wrapper"
@@ -17,7 +17,6 @@ import { createInvoicePaymentSessions, createInvoiceFromLineItems, initiateInvoi
 import { isStripe, paymentInfoMap } from "@/features/storefront/lib/constants"
 import { cn } from "@/lib/utils"
 import { listCartPaymentMethods } from "@/features/storefront/lib/data/payment"
-import { RiLoader2Fill } from "@remixicon/react"
 
 type InvoicePaymentDialogProps = {
   isOpen: boolean
@@ -382,7 +381,7 @@ export default function InvoicePaymentDialog({
                   </div>
                 ) : paymentMethodSwitching ? (
                   <div className="h-12 bg-muted rounded animate-pulse flex items-center justify-center">
-                    <RiLoader2Fill className="h-4 w-4 animate-spin mr-2" />
+                    <Loader2 className="h-4 w-4 animate-spin mr-2" />
                     <span className="text-sm text-muted-foreground">Loading payment method...</span>
                   </div>
                 ) : (

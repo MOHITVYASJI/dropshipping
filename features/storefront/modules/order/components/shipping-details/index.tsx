@@ -55,7 +55,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           data-testid="shipping-address-summary"
         >
           <p className="text-sm font-medium text-foreground mb-1">
-            Shipping Address
+            Address
           </p>
           <p className="text-sm font-normal text-muted-foreground">
             {order.shippingAddress?.firstName} {/* Corrected field names */}

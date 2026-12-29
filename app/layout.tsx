@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   icons: { icon: "/images/brand/favicon.png", apple: "/api/app-icon/180" },
   openGraph: { siteName: "Bazzimar", images: ["/images/brand/og.png"] },
 };
+
+// The page shrinks above the Android keyboard, so bottom buttons stay reachable
+export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
 export default function RootLayout({
   children,

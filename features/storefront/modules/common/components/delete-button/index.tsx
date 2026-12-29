@@ -1,8 +1,7 @@
 import { deleteLineItem } from "@/features/storefront/lib/data/cart";
-import { Trash2 } from "lucide-react"; 
+import { Trash2, Loader2 } from "lucide-react"; 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { RiLoader2Fill } from "@remixicon/react";
 
 const DeleteButton = ({
   id,
@@ -29,7 +28,7 @@ const DeleteButton = ({
       onClick={() => handleDelete(id)}
       className="text-muted-foreground"
     >
-      {isDeleting ? <RiLoader2Fill className="animate-spin" /> : <Trash2 />}
+      {isDeleting ? <Loader2 className="animate-spin" /> : <Trash2 />}
       {children && <span>{children}</span>}
     </Button>
   );

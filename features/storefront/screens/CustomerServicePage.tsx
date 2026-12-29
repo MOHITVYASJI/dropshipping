@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     id: "orders",
-    title: "Tracking an order",
+    title: "Tracking",
     body: "Sign in to your account and open Orders to see each order's payment and fulfillment status. When an order ships, its carrier and tracking number appear on the order page.",
   },
   {
@@ -22,7 +22,7 @@ const sections = [
   },
   {
     id: "returns",
-    title: "Returns and exchanges",
+    title: "Returns",
     body: "If an item arrives damaged, defective or wrong, tell us within 7 days of delivery and we will replace it or refund you.",
   },
   {
@@ -38,7 +38,7 @@ export async function CustomerServicePage() {
 
   return (
     <div className="flex-1 w-full px-6 max-w-3xl mx-auto py-12 sm:py-16">
-      <h1 className="text-3xl font-semibold mb-3">Customer service</h1>
+      <h1 className="text-3xl font-semibold mb-3">Help</h1>
       <p className="text-base text-muted-foreground mb-10">
         Help with orders, shipping and returns at {name}.
       </p>

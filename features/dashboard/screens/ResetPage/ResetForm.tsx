@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { useActionState } from "react";
-import { RiLoader2Fill } from "@remixicon/react";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -45,7 +44,7 @@ function SubmitButton({ mode }: { mode: "reset" | "request" }) {
       disabled={pending}
     >
       {pending ? (
-        <RiLoader2Fill className="size-4 shrink-0 animate-spin" />
+        <Loader2 className="size-4 shrink-0 animate-spin" />
       ) : (
         mode === "reset" ? "Reset password" : "Send reset link"
       )}

@@ -1191,7 +1191,7 @@
           "id": "heading",
           "label": "Heading",
           "type": "text",
-          "default": "Still looking for these?"
+          "default": "Recently viewed"
         },
         {
           "id": "color",
@@ -1214,7 +1214,7 @@
           "id": "heading",
           "label": "Heading",
           "type": "text",
-          "default": "Suggested For You"
+          "default": "For you"
         },
         {
           "id": "collection",
@@ -1240,7 +1240,7 @@
           "id": "heading",
           "label": "Heading",
           "type": "text",
-          "default": "More products for you"
+          "default": "More"
         },
         {
           "id": "collection",

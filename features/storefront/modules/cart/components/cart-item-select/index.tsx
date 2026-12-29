@@ -94,7 +94,7 @@ const CartItemSelect = forwardRef<HTMLInputElement, CartItemSelectProps>(
           step={step}
           value={value ?? ""}
           onChange={handleInputChange}
-          className="[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none flex-1 px-2 text-center outline-none focus:ring-2 focus:ring-ring border border-input rounded-l-md h-9"
+          className="[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none min-w-0 flex-1 px-2 text-center outline-none focus:ring-2 focus:ring-ring border border-input rounded-l-md h-9"
           {...props}
         />
         <div className="flex flex-col h-9">

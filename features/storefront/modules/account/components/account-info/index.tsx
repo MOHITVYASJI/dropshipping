@@ -9,7 +9,7 @@ import { useEffect } from "react"
 
 import useToggleState from "@/features/storefront/lib/hooks/use-toggle-state"
 import { useFormStatus } from "react-dom";
-import { RiLoader2Fill } from "@remixicon/react"
+import { Loader2 } from "lucide-react"
 
 type AccountInfoProps = {
   label: string
@@ -127,7 +127,7 @@ const AccountInfo = ({
                 type="submit"
                 data-testid="save-button"
               >
-                {pending && <RiLoader2Fill className="animate-spin"/>}
+                {pending && <Loader2 className="animate-spin"/>}
                 Save
               </Button>
             </div>

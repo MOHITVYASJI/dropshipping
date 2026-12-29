@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { useElements, useStripe } from "@stripe/react-stripe-js"
 import { PayPalButtons, usePayPalScriptReducer } from "@paypal/react-paypal-js"
 import React, { useState } from "react"
-import { RiLoader2Fill, RiSecurePaymentLine } from "@remixicon/react"
+import { Loader2, ShieldCheck } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 interface InvoicePaymentButtonProps {
@@ -170,9 +170,9 @@ const StripeInvoicePaymentButton: React.FC<StripeInvoicePaymentButtonProps> = ({
         data-testid={dataTestId}
       >
         {submitting ? (
-          <RiLoader2Fill className="mr-2 h-4 w-4 animate-spin" />
+          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
         ) : (
-          <RiSecurePaymentLine className="mr-2 h-4 w-4 opacity-60" />
+          <ShieldCheck className="mr-2 h-4 w-4 opacity-60" />
         )}
         Pay Invoice
       </Button>
@@ -235,9 +235,9 @@ const ManualInvoicePaymentButton = ({ invoice, onPaymentSuccess, "data-testid": 
         data-testid={dataTestId || "pay-invoice-button"}
       >
         {submitting ? (
-          <RiLoader2Fill className="mr-2 h-4 w-4 animate-spin" />
+          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
         ) : (
-          <RiSecurePaymentLine className="mr-2 h-4 w-4 opacity-60" />
+          <ShieldCheck className="mr-2 h-4 w-4 opacity-60" />
         )}
         Pay Invoice
       </Button>
@@ -309,7 +309,7 @@ const PayPalInvoicePaymentButton: React.FC<PayPalInvoicePaymentButtonProps> = ({
   const [{ isPending }] = usePayPalScriptReducer()
 
   if (isPending) {
-    return <RiLoader2Fill className="animate-spin"/>
+    return <Loader2 className="animate-spin"/>
   }
 
   if (!session?.data?.orderId) {

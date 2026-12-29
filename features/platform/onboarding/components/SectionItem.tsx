@@ -1,6 +1,5 @@
 import React from 'react';
-import { AlertCircle, CircleCheck, Info } from 'lucide-react';
-import { RiLoader4Line } from '@remixicon/react';
+import { AlertCircle, CircleCheck, Info, Loader2 } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -50,7 +49,7 @@ export const SectionItem: React.FC<SectionItemProps> = ({
         );
       case 'loading':
         return (
-          <RiLoader4Line className="mr-1.5 h-3.5 w-3.5 animate-spin text-blue-500" />
+          <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin text-blue-500" />
         );
       case 'error':
         return (

@@ -23,8 +23,8 @@ const LoginTemplate = () => {
   }, [])
 
   return (
-    <div className="flex w-full flex-col items-center">
-      <img src="/images/brand/icon-192.png" alt="" className="mb-4 size-16 rounded-2xl shadow" />
+    <div className="mx-auto flex w-full max-w-sm flex-col">
+      <img src="/images/brand/icon-192.png" alt="" className="mb-4 size-16 rounded-lg" />
       <div className="mb-6 grid w-full max-w-sm grid-cols-2 rounded-full bg-neutral-100 p-1 text-sm font-semibold" role="tablist">
         {([[LOGIN_VIEW.SIGN_IN, "Sign in"], [LOGIN_VIEW.REGISTER, "Create account"]] as const).map(([view, label]) => (
           <button key={view} type="button" role="tab" aria-selected={currentView === view} onClick={() => setCurrentView(view)}
@@ -33,7 +33,7 @@ const LoginTemplate = () => {
           </button>
         ))}
       </div>
-      {notice && <p role="alert" className="mb-4 max-w-sm text-center text-sm text-destructive">{notice}</p>}
+      {notice && <p role="alert" className="mb-4 text-sm text-destructive">{notice}</p>}
       {google && (
         <>
           {/* A full page load: it leaves for Google */}

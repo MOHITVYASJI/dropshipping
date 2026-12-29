@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { RiLoader2Fill } from "@remixicon/react";
+import { Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -70,7 +70,7 @@ export function GiftCardBuy({ amounts, currencyCode, countryCode }: { amounts: n
       )}
       {state?.error && <p role="alert" className="text-sm text-destructive">{state.error}</p>}
       <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto sm:self-start">
-        {pending && <RiLoader2Fill className="mr-2 h-4 w-4 animate-spin" />}
+        {pending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
         {pending ? "Opening checkout…" : `Buy a ${money(amount)} gift card`}
       </Button>
       <p className="text-sm text-muted-foreground">

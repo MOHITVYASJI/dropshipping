@@ -3,7 +3,7 @@
   banner and is the whole link), wide, color (background for a text slide), heading, text, label, link, first, attrs
 {%- endcomment -%}
 <div {{ attrs }} class="carousel-item{% if first %} active{% endif %}">
-  <div class="ks-hero-slide"{% if image == blank and color != blank %} style="background: linear-gradient(115deg, {{ color }}, color-mix(in srgb, {{ color }} 55%, #000))"{% endif %}>
+  <div class="ks-hero-slide"{% if image == blank and color != blank %} style="background: {{ color }}"{% endif %}>
     {%- if image != blank %}
       {% render 'media', src: image, wide: wide, class: 'ks-hero-image', alt: heading, eager: first %}
     {%- else %}

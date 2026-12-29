@@ -3,7 +3,7 @@
 import { Button, buttonVariants } from "@/components/ui/button" // Shadcn Button
 import React from "react"
 import { useFormStatus } from "react-dom"
-import { RiLoader2Fill } from "@remixicon/react"
+import { Loader2 } from "lucide-react"
 import type { VariantProps } from "class-variance-authority" // For variant types
 
 type ButtonVariant = "secondary" | "outline" | "destructive" | "link" | "default" | "ghost" | null;
@@ -32,7 +32,7 @@ export function SubmitButton({
       disabled={pending}
       data-testid={dataTestId}
     >
-      {pending && <RiLoader2Fill className="mr-2 h-4 w-4 animate-spin" />}
+      {pending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
       {children}
     </Button>
   )

@@ -11,7 +11,7 @@ const CheckoutSummary = ({ cart }: { cart: any }) => {
       <div className="w-full bg-background flex flex-col">
         <Divider className="my-6 sm:hidden" />
         <h2 className="flex flex-row text-3xl font-medium items-baseline">
-          In your Cart
+          Summary
         </h2>
         <Divider className="my-6" />
         <CartTotals data={cart} />

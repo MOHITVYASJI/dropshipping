@@ -1,7 +1,7 @@
 "use client";
 import { isStripe, paymentInfoMap } from "@/features/storefront/lib/constants";
 import { initiatePaymentSession } from "@/features/storefront/lib/data/payment";
-import { CircleCheck, CreditCard } from "lucide-react";
+import { CircleCheck, CreditCard, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -11,7 +11,6 @@ import Divider from "@/features/storefront/modules/common/components/divider";
 import { CardElement } from "@stripe/react-stripe-js";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { RiLoader2Fill } from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 interface PaymentProps {
@@ -285,7 +284,7 @@ const Payment = ({ cart, availablePaymentMethods }: PaymentProps) => {
             data-testid="submit-payment-button"
             className="mt-6"
           >
-            {isLoading && <RiLoader2Fill className="mr-2 h-4 w-4 animate-spin"/>}
+            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin"/>}
             {isStripePayment && !cardComplete
               ? "Enter card details"
               : "Continue to review"}

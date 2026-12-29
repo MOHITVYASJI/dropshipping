@@ -12,7 +12,7 @@ import Divider from "../../../common/components/divider";
 import OptionSelect from "./option-select";
 import ProductPrice from "../product-price";
 import MobileActions from "./mobile-actions";
-import { RiLoader2Fill } from "@remixicon/react";
+import { Loader2 } from "lucide-react"
 
 // Define inline types based on GraphQL schema and component usage
 
@@ -198,7 +198,7 @@ export default function ProductActions({ product, region, disabled, onVariantCha
           disabled={isAdding || ((!inStock || !variant || !isValidVariant) && !hasOnlyOneVariant)}
           className="w-full h-10"
         >
-          {isAdding && <RiLoader2Fill className="animate-spin" />}
+          {isAdding && <Loader2 className="animate-spin" />}
           {!variant && !hasOnlyOneVariant
             ? "Select variant"
             : !inStock

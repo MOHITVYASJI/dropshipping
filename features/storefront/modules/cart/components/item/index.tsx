@@ -11,7 +11,7 @@ import { updateLineItem } from "@/features/storefront/lib/data/cart";
 import { useState } from "react";
 import ErrorMessage from "@/features/storefront/modules/checkout/components/error-message";
 import LocalizedClientLink from "@/features/storefront/modules/common/components/localized-client-link";
-import { RiLoader2Fill } from "@remixicon/react";
+import { Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button";
 
 interface CartItemProps {
@@ -64,7 +64,7 @@ const Item = ({ item, region, type = "full" }: CartItemProps) => {
         />
         {updating ? (
           <Button size="icon" variant="outline" disabled>
-            <RiLoader2Fill className="animate-spin" />
+            <Loader2 className="animate-spin" />
           </Button>
         ) : (
           <DeleteButton id={item.id} />

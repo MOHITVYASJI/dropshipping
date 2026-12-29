@@ -1,7 +1,7 @@
 "use client"
 
 import * as DrawerPrimitives from "@radix-ui/react-dialog"
-import { RiCloseLine } from "@remixicon/react"
+import { X } from "lucide-react"
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -113,7 +113,7 @@ const DrawerHeader = React.forwardRef<
           variant="ghost"
           className="aspect-square p-1 text-zinc-500 hover:bg-zinc-100 hover:dark:bg-zinc-400/10"
         >
-          <RiCloseLine className="size-6" aria-hidden="true" />
+          <X className="size-6" aria-hidden="true" />
         </Button>
       </DrawerPrimitives.Close>
     </div>
