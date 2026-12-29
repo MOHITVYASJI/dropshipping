@@ -21,7 +21,7 @@ const Item = ({ item, region }: ItemProps) => {
       </TableCell>
 
       <TableCell className="text-left">
-        <p className="font-medium">{item.title}</p>
+        <p className="line-clamp-2 whitespace-normal font-medium">{item.title}</p>
         {item.variantTitle && (
         <LineItemOptions variant={item.productVariant} variantTitle={item.variantTitle} />
         )}

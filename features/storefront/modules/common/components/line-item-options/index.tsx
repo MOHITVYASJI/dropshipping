@@ -11,7 +11,7 @@ const LineItemOptions = ({
 }: LineItemOptionsProps) => {
   return (
     <div className="text-muted-foreground">
-      {variantTitle && (
+      {variantTitle && !/^default( title)?$/i.test(variantTitle) && (
         <p className="inline-block w-full overflow-hidden text-ellipsis">
           {variantTitle}
         </p>

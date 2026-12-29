@@ -280,8 +280,9 @@ a { text-underline-offset: 2px; }
 .ks-drawer-header .btn-close { filter: invert(1) grayscale(1) brightness(2); opacity: .9; }
 .ks-drawer-body { padding: 0 16px; background: #fff; }
 .ks-line { gap: 12px; padding: 14px 0; }
-.ks-line-image { width: 78px; border-radius: 8px; border: 1px solid var(--fk-line); }
-.ks-line-title { color: var(--fk-ink); font-size: .92rem; font-weight: 500; text-decoration: none; }
+.ks-line-image { width: 78px; height: 78px; align-self: flex-start; border-radius: 8px; border: 1px solid var(--fk-line); background: #fff; }
+.ks-line-image img { object-fit: contain; }
+.ks-line-title { color: var(--fk-ink); font-size: .92rem; font-weight: 500; text-decoration: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .ks-line-total { font-weight: 700; }
 .ks-line-qty .btn-outline-secondary { width: 30px; height: 30px; padding: 0; border-radius: 50%; line-height: 1; }
 .ks-line-qty .btn-link { color: var(--fk-primary); font-weight: 600; text-decoration: none; }

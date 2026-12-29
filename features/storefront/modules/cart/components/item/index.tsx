@@ -1,6 +1,5 @@
 "use client";
 import { TableCell, TableRow } from "@/components/ui/table";
-import { cn } from "@/lib/utils";
 
 import CartItemSelect from "@/features/storefront/modules/cart/components/cart-item-select";
 import DeleteButton from "@/features/storefront/modules/common/components/delete-button";
@@ -75,15 +74,35 @@ const Item = ({ item, region, type = "full" }: CartItemProps) => {
     </>
   );
 
+  // checkout summary: one compact row, so a long title can't squeeze into a tall column
+  if (type === "preview") {
+    return (
+      <TableRow className="w-full">
+        <TableCell className="!px-0 py-3">
+          <div className="flex items-start gap-3 whitespace-normal">
+            <LocalizedClientLink href={`/products/${handle}`} className="w-16 shrink-0">
+              <Thumbnail thumbnail={item.productVariant.product.thumbnail} size="square" />
+            </LocalizedClientLink>
+            <div className="min-w-0 flex-1 text-left">
+              <p className="line-clamp-2 text-sm font-semibold">{item.title}</p>
+              <LineItemOptions variantTitle={item.productVariant?.title} />
+              <p className="text-sm text-muted-foreground">Qty: {item.quantity}</p>
+            </div>
+            <div className="shrink-0 text-sm">
+              <LineItemPrice item={item} style="tight" />
+            </div>
+          </div>
+        </TableCell>
+      </TableRow>
+    );
+  }
+
   return (
     <TableRow className="w-full">
       <TableCell className="!pl-0 p-4 w-24">
         <LocalizedClientLink
           href={`/products/${handle}`}
-          className={cn("flex", {
-            "w-16": type === "preview",
-            "sm:w-24 w-12": type === "full",
-          })}
+          className="flex sm:w-24 w-12"
         >
           <Thumbnail
             thumbnail={item.productVariant.product.thumbnail}
@@ -93,44 +112,26 @@ const Item = ({ item, region, type = "full" }: CartItemProps) => {
       </TableCell>
 
       <TableCell className="text-left">
-        <p className="text-base font-semibold">
+        <p className="line-clamp-2 whitespace-normal text-base font-semibold">
           {item.title}
         </p>
         <LineItemOptions
           variant={{ sku: item.productVariant?.sku || "" }}
           variantTitle={item.productVariant?.title}
         />
-        {type === "full" && (
-          // On phones the quantity and remove controls sit under the title, so the
-          // row keeps a margin on the right and the line total stays in view.
-          <div className="mt-3 sm:hidden">{quantityControls}</div>
-        )}
+        {/* On phones the quantity and remove controls sit under the title, so the
+            row keeps a margin on the right and the line total stays in view. */}
+        <div className="mt-3 sm:hidden">{quantityControls}</div>
       </TableCell>
 
-      {type === "full" && (
-        <TableCell className="hidden sm:table-cell">{quantityControls}</TableCell>
-      )}
+      <TableCell className="hidden sm:table-cell">{quantityControls}</TableCell>
 
-      {type === "full" && (
-        <TableCell className="hidden sm:table-cell">
-          <LineItemUnitPrice item={item} style="tight" />
+      <TableCell className="hidden sm:table-cell">
+        <LineItemUnitPrice item={item} style="tight" />
         </TableCell>
-      )}
 
       <TableCell className="!pr-0">
-        <span
-          className={cn("!pr-0", {
-            "flex flex-col items-end h-full justify-center": type === "preview",
-          })}
-        >
-          {type === "preview" && (
-            <span className="flex gap-x-1 text-sm">
-              <span className="text-gray-400">{item.quantity}x </span>
-              <LineItemUnitPrice item={item} style="tight" />
-            </span>
-          )}
-          <LineItemPrice item={item} style="tight" />
-        </span>
+        <LineItemPrice item={item} style="tight" />
       </TableCell>
     </TableRow>
   );

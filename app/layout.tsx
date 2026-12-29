@@ -33,8 +33,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background font-sans`}
       >
         <main>{children}</main>
-        <Script src="/images/brand/app.js" strategy="afterInteractive" />
-        <Script src="/images/brand/header.js" strategy="afterInteractive" />
+        {/* lazyOnload: these change the page, so they must wait until React has finished with it */}
+        <Script src="/images/brand/app.js" strategy="lazyOnload" />
+        <Script src="/images/brand/header.js" strategy="lazyOnload" />
       </body>
     </html>
   );

@@ -5,7 +5,6 @@ import OpenfrontCTA from "@/features/storefront/modules/layout/components/openfr
 import FloatingOutsideCart from "@/features/storefront/modules/layout/components/openfront-cta/floating"
 import { Metadata } from "next"
 import InteractiveLink from "@/features/storefront/modules/common/components/interactive-link"
-import StorefrontServer from "./StorefrontServer"
 import StoreTheme from "@/features/storefront/modules/layout/components/store-theme"
 import WhatsAppButton from "@/features/storefront/modules/layout/components/whatsapp-button"
 
@@ -13,12 +12,7 @@ export async function MainLayout({ children }: { children: React.ReactNode }) {
   const hideBranding = process.env.HIDE_OPENFRONT_BRANDING === 'true'
 
   return (
-    <StorefrontServer
-      prefetchUser={true}
-      prefetchCart={true}
-      prefetchCollections={true}
-      prefetchCategories={true}
-    >
+    <>
       <StoreTheme />
       <ShopHeader />
       <div className="min-h-[70vh] bg-[#f1f3f6]" style={{ "--store-primary": "var(--ks-header, #0b1f4d)", "--color-primary": "var(--ks-header, #0b1f4d)", "--color-primary-foreground": "#fff", "--color-ring": "#f26a0d" } as React.CSSProperties}>{children}</div>
@@ -32,7 +26,7 @@ export async function MainLayout({ children }: { children: React.ReactNode }) {
           <OpenfrontCTA />
         </FloatingOutsideCart>
       )}
-    </StorefrontServer>
+    </>
   )
 }
 
