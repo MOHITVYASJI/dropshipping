@@ -89,12 +89,6 @@ const AddAddress = ({
               />
             </div>
             <Input
-              placeholder="Company"
-              name="company"
-              autoComplete="organization"
-              data-testid="company-input"
-            />
-            <Input
               placeholder="Address"
               name="address_1"
               required

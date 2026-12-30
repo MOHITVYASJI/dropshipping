@@ -5,6 +5,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { revalidateTag } from "next/cache";
 import { getAuthHeaders } from "./cookies";
+import { redirectToStep } from "./step-redirect";
 
 export const listCartPaymentMethods = cache(async function (regionId: string) {
   const LIST_PAYMENT_PROVIDERS = gql`
@@ -25,7 +26,7 @@ export const listCartPaymentMethods = cache(async function (regionId: string) {
   return activeCartPaymentProviders;
 });
 
-export const initiatePaymentSession = async (cartId: string, paymentProviderId: string) => {
+export const initiatePaymentSession = async (cartId: string, paymentProviderId: string, next?: string) => {
   if (!cartId) throw new Error("Cart ID is required");
   const INITIATE_PAYMENT_SESSION = gql`
     mutation InitiatePaymentSession($cartId: ID!, $paymentProviderId: String!) {
@@ -50,5 +51,6 @@ export const initiatePaymentSession = async (cartId: string, paymentProviderId: 
   );
 
   revalidateTag("cart");
+  redirectToStep(next);
   return session;
 };

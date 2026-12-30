@@ -150,14 +150,6 @@ const ShippingAddress = ({
             required
             className="sm:col-span-1"
           />
-          <Input
-            placeholder="Company"
-            name="shippingAddress.company"
-            value={formData["shippingAddress.company"]}
-            onChange={handleChange}
-            autoComplete="organization"
-            className="sm:col-span-1"
-          />
         </div>
 
         {/* City and State - together on mobile and desktop */}

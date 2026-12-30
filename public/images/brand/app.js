@@ -22,6 +22,13 @@
     // A full page load removes the bar itself; in-page navigation shows up as a new address
     timer = setInterval(() => { if (location.href !== from || ++ticks > 150) done() }, 100)
   }
+  // The photo of the tapped product card carries over to the next page (see fk.css, bz-photo)
+  addEventListener('click', (e) => {
+    const img = e.target.closest?.('.fk-card')?.querySelector('.fk-card-media img')
+    if (!img || document.body.classList.contains('ks-page-product')) return
+    document.querySelectorAll('.fk-card-media img').forEach((i) => (i.style.viewTransitionName = ''))
+    img.style.viewTransitionName = 'bz-photo'
+  }, true)
   addEventListener('click', (e) => {
     const t = e.target.closest?.('a[href]')
     if (!t || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return

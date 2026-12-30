@@ -19,9 +19,6 @@ import { pooledDatabaseUrl } from './database-url';
 import { throwKeystonePrismaErrors } from './lib/keystonePrismaErrors';
 // Add rate limiting on storefront queries and mutations
 // import { ApolloArmor } from "@escape.tech/graphql-armor";
-// import { applyMiddleware } from "graphql-middleware";
-// import { RateLimiterMemory } from "rate-limiter-flexible";
-// import { applyRateLimiting } from "./applyRateLimiting";
 
 function requiredEnv(name: string): string {
   const value = process.env[name];
@@ -464,15 +461,6 @@ export default withAuth(
         },
       },
       graphql: {
-        // apolloConfig: {
-        //   ...armor.protect()
-        // },
-        // extendGraphqlSchema: (schema) => {
-        //   const extendedSchema = extendGraphqlSchema(schema);
-        //   return applyMiddleware(extendedSchema,
-        //     applyRateLimiting
-        //   );
-        // }
         extendGraphqlSchema,
       },
       ui: {

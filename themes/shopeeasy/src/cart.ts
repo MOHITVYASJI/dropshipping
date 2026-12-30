@@ -81,13 +81,12 @@ document.addEventListener('keydown', (e) => {
 })
 
 // ── toast ──
-let toastTimer: number
+// Errors stay until the shopper closes them
+$('[data-toast]').addEventListener('click', () => $cartError.set(null))
 $cartError.subscribe((message) => {
   const toast = $('[data-toast]')
   toast.textContent = message ?? ''
   toast.hidden = !message
-  clearTimeout(toastTimer)
-  if (message) toastTimer = window.setTimeout(() => $cartError.set(null), 4000)
 })
 
 // ── actions ──

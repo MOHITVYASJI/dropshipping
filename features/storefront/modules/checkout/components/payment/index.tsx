@@ -9,8 +9,9 @@ import ErrorMessage from "../error-message";
 import { StripeContext } from "../payment-wrapper/stripe-wrapper";
 import Divider from "@/features/storefront/modules/common/components/divider";
 import { CardElement } from "@stripe/react-stripe-js";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useParams, useSearchParams } from "next/navigation";
+import { goToStep } from "../checkout-steps/go-to-step";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface PaymentProps {
@@ -51,8 +52,7 @@ const Payment = ({ cart, availablePaymentMethods }: PaymentProps) => {
   );
 
   const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
+  const { countryCode } = useParams();
 
   const isOpen = searchParams?.get("step") === "payment";
 
@@ -96,25 +96,12 @@ const Payment = ({ cart, availablePaymentMethods }: PaymentProps) => {
     };
   }, []);
 
-  const createQueryString = useCallback(
-    (name: string, value: string) => {
-      const params = new URLSearchParams(searchParams?.toString() || "");
-      params.set(name, value);
-      return params.toString();
-    },
-    [searchParams]
-  );
-
-  const handleEdit = () => {
-    router.push(pathname + "?" + createQueryString("step", "payment"), {
-      scroll: false,
-    });
-  };
+  const handleEdit = () => goToStep("payment");
 
   const handleSubmit = async () => {
     setIsLoading(true);
     if (paidByGiftcard) {
-      router.push(pathname + "?" + createQueryString("step", "review"), { scroll: false });
+      goToStep("review");
       setIsLoading(false);
       return;
     }
@@ -130,18 +117,19 @@ const Payment = ({ cart, availablePaymentMethods }: PaymentProps) => {
         );
 
       if (!hasExistingSelectedSession) {
-        await initiatePaymentSession(cart.id, selectedPaymentMethod);
+        await initiatePaymentSession(
+          cart.id,
+          selectedPaymentMethod,
+          shouldInputCard ? undefined : `/${countryCode}/checkout?step=review`
+        );
       }
 
       if (!shouldInputCard) {
-        return router.push(
-          pathname + "?" + createQueryString("step", "review"),
-          {
-            scroll: false,
-          }
-        );
+        return goToStep("review");
       }
-    } catch (err) {
+    } catch (err: any) {
+      // The action answered with a redirect: the router is already on the next step
+      if (err?.digest?.startsWith("NEXT_REDIRECT")) return;
       setError(err instanceof Error ? err.message : 'An unknown error occurred');
     } finally {
       setIsLoading(false);

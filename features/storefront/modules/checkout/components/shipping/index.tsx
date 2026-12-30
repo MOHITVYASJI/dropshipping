@@ -8,7 +8,8 @@ import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
 import ErrorMessage from "@/features/storefront/modules/checkout/components/error-message"
 import Divider from "@/features/storefront/modules/common/components/divider"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useParams, useSearchParams } from "next/navigation"
+import { goToStep } from "../checkout-steps/go-to-step"
 import { useEffect, useState } from "react"
 
 interface ShippingOption {
@@ -45,13 +46,12 @@ const Shipping: React.FC<ShippingProps> = ({
   )
 
   const searchParams = useSearchParams()
-  const router = useRouter()
-  const pathname = usePathname()
+  const { countryCode } = useParams()
 
   const isOpen = searchParams?.get("step") === "delivery"
 
   const handleEdit = () => {
-    router.push(pathname + "?step=delivery", { scroll: false })
+    goToStep("delivery")
   }
 
   const handleSubmit = async () => {
@@ -59,9 +59,10 @@ const Shipping: React.FC<ShippingProps> = ({
 
     setIsLoading(true)
     try {
-      await setShippingMethod(selectedOption)
-      router.push(pathname + "?step=payment", { scroll: false })
+      await setShippingMethod(selectedOption, `/${countryCode}/checkout?step=payment`)
     } catch (err: any) {
+      // The action answered with a redirect: the router is already on the next step
+      if (err?.digest?.startsWith("NEXT_REDIRECT")) return;
       setError(err.message || err.toString())
     } finally {
       setIsLoading(false)

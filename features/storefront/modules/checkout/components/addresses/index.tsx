@@ -5,7 +5,8 @@ import compareAddresses from "@/features/storefront/lib/util/compare-addresses";
 import { CircleCheck, Loader2 } from "lucide-react";
 import Divider from "@/features/storefront/modules/common/components/divider";
 import { useState } from "react";
-import { usePathname, useRouter, useSearchParams, useParams } from "next/navigation";
+import { useSearchParams, useParams } from "next/navigation";
+import { goToStep } from "../checkout-steps/go-to-step";
 import BillingAddress from "../billing-address";
 import ErrorMessage from "../error-message";
 import ShippingAddress from "../shipping-address";
@@ -20,8 +21,6 @@ const Addresses = ({
 }) => {
 
   const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
 
   // A fresh cart has no address summary to collapse. Keep the address form open
   // until both server-owned cart relationships exist, regardless of a missing
@@ -41,7 +40,7 @@ const Addresses = ({
   const toggleSameAsBilling = () => setSameAsBilling((prev) => !prev);
 
   const handleEdit = () => {
-    router.push(pathname + "?step=address");
+    goToStep("address");
   };
 
   const params = useParams();
@@ -97,12 +96,12 @@ const Addresses = ({
     }
 
     try {
+      formData.set("next", `/${params?.countryCode}/checkout?step=delivery`);
       const result = await setAddresses(null, formData);
 
       // If successful, redirect client-side
       if (result && typeof result === 'object' && 'success' in result && result.success === true) {
-        const countryCode = params?.countryCode as string;
-        router.push(`/${countryCode}/checkout?step=delivery`);
+        goToStep("delivery");
         return;
       }
 
@@ -115,6 +114,8 @@ const Addresses = ({
         setError("An unexpected error occurred.");
       }
     } catch (err: any) {
+      // The action answered with a redirect: the router is already on the next step
+      if (err?.digest?.startsWith("NEXT_REDIRECT")) return;
       setError(err.message || err.toString());
     } finally {
       setIsLoading(false);

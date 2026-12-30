@@ -628,7 +628,6 @@ export async function createCustomerAddress(prevState: any, formData: FormData) 
     const addressData = {
       firstName: formData.get("first_name"),
       lastName: formData.get("last_name"),
-      company: formData.get("company"),
       address1: formData.get("address_1"),
       address2: formData.get("address_2"),
       city: formData.get("city"),
@@ -673,7 +672,6 @@ export async function updateCustomerAddress(prevState: any, formData: FormData) 
     const addressData = {
       firstName: formData.get("first_name"),
       lastName: formData.get("last_name"),
-      company: formData.get("company"),
       address1: formData.get("address_1"),
       address2: formData.get("address_2"),
       city: formData.get("city"),

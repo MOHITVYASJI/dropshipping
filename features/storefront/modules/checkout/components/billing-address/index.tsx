@@ -57,14 +57,6 @@ const BillingAddress = ({ cart }: { cart: any | null }) => {
           data-testid="billing-address-input"
         />
         <Input
-          label="Company"
-          name="billingAddress.company"
-          value={formData["billingAddress.company"]}
-          onChange={handleChange}
-          autoComplete="organization"
-          data-testid="billing-company-input"
-        />
-        <Input
           label="City"
           name="billingAddress.city"
           autoComplete="address-level2"

@@ -38,3 +38,8 @@
     color: var(--color-foreground);
   }
 }
+
+/* pages reached from the shop crossfade instead of cutting */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}

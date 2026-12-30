@@ -48,7 +48,6 @@ const AccountNav = ({
     { href: "/account/addresses", label: "Addresses", icon: MapPin, id: "addresses-link" },
     { href: "/account/profile", label: "Profile", icon: User, id: "profile-link" },
     { href: "/account/invoices", label: "Invoices", icon: Receipt, id: "invoices-link" },
-    { href: "/account/invoicing", label: "Business account", icon: FileText, id: "invoicing-link" },
   ]
   const here = route?.split(countryCode)[1] ?? ""
   const on = (href: string) => (href === "/account" ? here === href : here.startsWith(href))

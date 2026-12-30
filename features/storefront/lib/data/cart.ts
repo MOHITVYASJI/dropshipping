@@ -7,6 +7,7 @@ import { openfrontClient } from "../config";
 import { getAuthHeaders, getCartId, setCartId, removeCartId, setAuthToken } from "./cookies";
 import { redirect } from "next/navigation";
 import { getUser } from "./user";
+import { redirectToStep } from "./step-redirect";
 import { Address } from "../../types/storefront";
 
 const CART_QUERY = gql`
@@ -939,7 +940,6 @@ export async function setAddresses(currentState: any, formData: FormData) {
       lastName: FormDataEntryValue | null;
       address1: FormDataEntryValue | null;
       address2: string;
-      company: FormDataEntryValue | null;
       postalCode: FormDataEntryValue | null;
       city: FormDataEntryValue | null;
       province: FormDataEntryValue | null;
@@ -955,7 +955,6 @@ export async function setAddresses(currentState: any, formData: FormData) {
       lastName: formData.get("shippingAddress.lastName"),
       address1: formData.get("shippingAddress.address1"),
       address2: "",
-      company: formData.get("shippingAddress.company"),
       postalCode: formData.get("shippingAddress.postalCode"),
       city: formData.get("shippingAddress.city"),
       province: formData.get("shippingAddress.province"),
@@ -1095,7 +1094,6 @@ export async function setAddresses(currentState: any, formData: FormData) {
           lastName: formData.get("billingAddress.lastName"),
           address1: formData.get("billingAddress.address1"),
           address2: "",
-          company: formData.get("billingAddress.company"),
           postalCode: formData.get("billingAddress.postalCode"),
           city: formData.get("billingAddress.city"),
           province: formData.get("billingAddress.province"),
@@ -1167,11 +1165,12 @@ export async function setAddresses(currentState: any, formData: FormData) {
     console.error("Error updating cart:", error);
     return error instanceof Error ? error.message : String(error);
   }
+  redirectToStep(formData.get("next"));
   // Return success with countryCode for client-side redirection
   return { success: true, countryCode: formData.get("shippingAddress.countryCode") };
 }
 
-export async function setShippingMethod(shippingOptionId: string) {
+export async function setShippingMethod(shippingOptionId: string, next?: string) {
   const cartId = await getCartId();
 
   if (!cartId) throw new Error("No cartId cookie found");
@@ -1207,6 +1206,7 @@ export async function setShippingMethod(shippingOptionId: string) {
   } catch (error) {
     throw error;
   }
+  redirectToStep(next); // outside the try: a redirect works by throwing
 }
 
 export async function setPaymentMethod(providerId: string) {

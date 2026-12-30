@@ -1,15 +1,14 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Check } from "lucide-react";
 import { checkoutStep, STEPS } from "./step";
+import { goToStep } from "./go-to-step";
 
 // One step on screen at a time. The others stay mounted (hidden), so what was typed is kept.
 export default function CheckoutSteps({ hasAddress, hasShipping, children }: { hasAddress: boolean; hasShipping: boolean; children: React.ReactNode }) {
   const params = useSearchParams();
-  const pathname = usePathname();
-  const router = useRouter();
   const wanted = params.get("step");
   const active = checkoutStep(wanted, hasAddress, hasShipping);
   const index = STEPS.findIndex((s) => s.id === active);
@@ -17,8 +16,8 @@ export default function CheckoutSteps({ hasAddress, hasShipping, children }: { h
 
   // The panels read ?step themselves, so the address has to say what is shown
   useEffect(() => {
-    if (wanted !== active) router.replace(`${pathname}?step=${active}`, { scroll: false });
-  }, [wanted, active, pathname, router]);
+    if (wanted !== active) goToStep(active, true);
+  }, [wanted, active]);
   // braces: newer Chrome returns a Promise from scrollTo, which React would treat as a clean-up
   useEffect(() => { window.scrollTo(0, 0); }, [active]);
 
@@ -30,7 +29,7 @@ export default function CheckoutSteps({ hasAddress, hasShipping, children }: { h
             <button
               type="button"
               disabled={i >= index}
-              onClick={() => router.push(`${pathname}?step=${s.id}`, { scroll: false })}
+              onClick={() => goToStep(s.id)}
               className="w-full flex flex-col items-center gap-1 text-xs"
             >
               <span className={`flex h-7 w-7 items-center justify-center rounded-full font-semibold ${i <= index ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>

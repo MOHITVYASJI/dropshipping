@@ -128,12 +128,6 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
             />
           </div>
           <Input
-            label="Company"
-            name="company"
-            defaultValue={billingAddress?.company || undefined}
-            data-testid="billing-company-input"
-          />
-          <Input
             label="Address"
             name="address_1"
             defaultValue={billingAddress?.address1 || undefined} 

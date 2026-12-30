@@ -1,4 +1,18 @@
 import { GraphQLError, type GraphQLSchema } from 'graphql'
+import { clientSourceFromHeaders } from '../lib/internal-origin'
+import { verifiedInternalIdentity } from './internalIdentity'
+
+// The visitor behind a request: signed by our own server actions, or the proxy's header for direct calls
+function visitor(req: any): string | null {
+  if (!req?.headers) return null
+  return verifiedInternalIdentity(req.headers, req.socket?.remoteAddress, String(process.env.SESSION_SECRET || ''), Date.now())
+    ?? clientSourceFromHeaders({ get: (name) => String(req.headers[name] || '') || null })
+}
+
+function tooMany(context: any): never {
+  context?.res?.setHeader?.('Retry-After', String(WINDOW / 1000))
+  throw new GraphQLError('Too many attempts. Please try again after 15 minutes.')
+}
 
 // Stops password guessing and reset-mail flooding. Keyed by email because sign-in requests arrive from our own server
 // (no visitor IP), so someone who knows an email can also lock it for 15 minutes.
@@ -24,10 +38,23 @@ export function limitLogins(schema: GraphQLSchema) {
     field.limited = true
     field.resolve = async (root: any, args: any, context: any, info: any) => {
       const key = `${name}:${String(args.email).trim().toLowerCase()}`
-      if (!allow(key, max)) throw new GraphQLError('Too many attempts. Please try again after 15 minutes.')
+      const who = visitor(context?.req)
+      if (!allow(key, max) || (who && !allow(`${name}:ip:${who}`, max * 5))) tooMany(context)
       const result = await resolve(root, args, context, info)
       if (result?.sessionToken) forget(key)
       return result
+    }
+  }
+
+  // Sign-up and guest checkout: per visitor only, and generous because Indian mobile networks share addresses
+  const signup = fields?.createUser
+  if (signup?.resolve && !signup.limited) {
+    const resolve = signup.resolve
+    signup.limited = true
+    signup.resolve = async (root: any, args: any, context: any, info: any) => {
+      const who = context?.session ? null : visitor(context?.req)
+      if (who && !allow(`createUser:ip:${who}`, 30)) tooMany(context)
+      return resolve(root, args, context, info)
     }
   }
 }
