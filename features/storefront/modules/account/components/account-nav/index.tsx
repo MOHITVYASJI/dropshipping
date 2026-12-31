@@ -8,6 +8,7 @@ import {
   Package,
   FileText,
   Receipt,
+  Moon,
 } from "lucide-react"
 import { useParams, usePathname } from "next/navigation"
 
@@ -71,6 +72,13 @@ const AccountNav = ({
             </LocalizedClientLink>
           </li>
         ))}
+        <li className="shrink-0">
+          {/* handled by public/images/brand/fx.js */}
+          <button type="button" data-theme-toggle className="flex w-full items-center gap-2 rounded-full border bg-white px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50 md:rounded-md md:border-0 md:px-3 md:py-3">
+            <Moon size={18} />
+            Dark mode
+          </button>
+        </li>
         <li className="shrink-0">
           <button type="button" onClick={handleLogout} data-testid="logout-button" className="flex w-full items-center gap-2 rounded-full border bg-white px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50 md:rounded-md md:border-0 md:px-3 md:py-3">
             <LogOut size={18} />

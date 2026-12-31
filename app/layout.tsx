@@ -32,6 +32,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* not deferred on purpose: the dark theme must be set before the first paint */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/images/brand/fx.js" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background font-sans`}
       >

@@ -87,6 +87,7 @@
     {%- comment %} Code settings are output as is (only staff can edit them); `</style` can't end the tag early {% endcomment %}
     <style>{{ settings.custom_css | replace: '</style', '<\/style' | raw }}</style>
     {%- endif %}
+    <script src="/images/brand/fx.js"></script>
     {{ content_for_header }}
     {{ settings.head_html }}
   </head>

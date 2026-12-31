@@ -37,6 +37,7 @@ a { text-underline-offset: 2px; }
 .fk-inner .fk-tabs-bar { display: none; }
 /* phones: back, logo and icons stay on one row; account and cart are in the bottom bar */
 @media (max-width: 991px) { .fk-inner:not(.fk-searching) .fk-top { flex-wrap: nowrap; } .fk-inner:not(.fk-searching) .fk-logo img { height: auto !important; max-width: 40vw; } .fk-inner .fk-account { display: none; } }
+@media (max-width: 991px) { body:not(.fk-no-bottom) .fk-account { display: none; } } /* the bottom bar already has Account; keeps the icons on the logo's line */
 @media (max-width: 991px) { .fk-inner:not(.fk-searching) .fk-search { display: none; } .fk-inner:not(.fk-searching) .fk-searchlink { display: grid; } }
 .fk-badge { position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--fk-accent); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--ks-header, var(--fk-primary)); }
 .fk-badge[hidden] { display: none; }
