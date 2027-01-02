@@ -95,13 +95,13 @@ async function CheckoutLinkContent({ cartId, countryCode }: { cartId: string, co
       });
 
       await setCartId(cartId);
-      revalidateTag('cart');
+      revalidateTag('cart', { expire: 0 });
       redirect(`/${countryCode}/checkout?step=payment`);
     } catch (error) {
       console.error('Error connecting cart to user:', error);
       // Still proceed to checkout even if connection fails
       await setCartId(cartId);
-      revalidateTag('cart');
+      revalidateTag('cart', { expire: 0 });
       redirect(`/${countryCode}/checkout?step=payment`);
     }
   }

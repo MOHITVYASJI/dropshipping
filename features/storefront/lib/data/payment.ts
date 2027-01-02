@@ -50,7 +50,7 @@ export const initiatePaymentSession = async (cartId: string, paymentProviderId: 
     await getAuthHeaders()
   );
 
-  revalidateTag("cart");
+  revalidateTag("cart", { expire: 0 });
   redirectToStep(next);
   return session;
 };

@@ -28,6 +28,7 @@ a { text-underline-offset: 2px; }
 .fk-logo-mark { display: none; place-items: center; width: 34px; height: 34px; border-radius: var(--fk-radius); background: #fff; color: var(--fk-primary); font-size: 1.2rem; text-transform: uppercase; }
 .fk-actions { display: flex; align-items: center; }
 .fk-icon { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border: 0; background: none; color: inherit; text-decoration: none; }
+@media (max-width: 380px) { .fk-actions .fk-icon { width: 40px; } } /* back + logo + 4 icons must fit 360px */
 .fk-lbl { display: none; }
 .fk-back { margin-left: -10px; }
 .fk-searchlink { display: none; }

@@ -386,7 +386,7 @@
       "label": "About text",
       "group": "Footer",
       "type": "textarea",
-      "default": "Printed T-shirts, mugs, gifts and trending products from small businesses, delivered across India."
+      "default": "Toys, home and kitchen items, decor and gadgets, delivered across India."
     },
     {
       "id": "show_assurance",

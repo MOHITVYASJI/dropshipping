@@ -14,6 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // absolute links in shared previews; set NEXT_PUBLIC_SITE_URL to the shop's own domain
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
   title: "Bazzimar",
   description: "Shop, gadgets and more. Cash on Delivery across India.",
   applicationName: "Bazzimar",

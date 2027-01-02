@@ -392,7 +392,7 @@ export async function signUp(_currentState: any, formData: FormData) {
         maxAge: 60 * 60 * 24 * 30, // 30 days
       });
 
-      revalidateTag("customer");
+      revalidateTag("customer", { expire: 0 });
       return null; // Success case returns null (no error)
     }
 
@@ -463,7 +463,7 @@ export async function login(_currentState: any, formData: FormData) {
         });
       }
 
-      revalidateTag("customer");
+      revalidateTag("customer", { expire: 0 });
       return null; // Success case returns null (no error)
     }
 
@@ -492,8 +492,8 @@ export async function signOut(countryCode: string) {
     // it with the session; login will restore the user's active cart proof.
     await removeAuthToken();
     await removeCartId();
-    revalidateTag("auth");
-    revalidateTag("customer");
+    revalidateTag("auth", { expire: 0 });
+    revalidateTag("customer", { expire: 0 });
   } catch (error) {
     console.error("Error signing out:", error);
     return;
@@ -522,7 +522,7 @@ export async function updateCustomerEmail(prevState: any, formData: FormData) {
       },
       headers
     );
-    revalidateTag("customer");
+    revalidateTag("customer", { expire: 0 });
     return { success: true, error: null };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : String(error) };
@@ -549,7 +549,7 @@ export async function updateCustomerName(prevState: any, formData: FormData) {
       },
       headers
     );
-    revalidateTag("customer");
+    revalidateTag("customer", { expire: 0 });
     return { success: true, error: null };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : String(error) };
@@ -584,7 +584,7 @@ export async function updateCustomerPassword(prevState: any, formData: FormData)
       headers
     );
 
-    revalidateTag("customer");
+    revalidateTag("customer", { expire: 0 });
     return { success: true, error: null };
   } catch (error) {
     // Extract just the error message from the GraphQL error
@@ -615,7 +615,7 @@ export async function updateCustomerPhone(prevState: any, formData: FormData) {
       },
       headers
     );
-    revalidateTag("customer");
+    revalidateTag("customer", { expire: 0 });
     return { success: true, error: null };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : String(error) };
@@ -659,7 +659,7 @@ export async function createCustomerAddress(prevState: any, formData: FormData) 
       },
       headers
     );
-    revalidateTag("customer");
+    revalidateTag("customer", { expire: 0 });
     return { success: true, error: null };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : String(error) };
@@ -700,7 +700,7 @@ export async function updateCustomerAddress(prevState: any, formData: FormData) 
       },
       headers
     );
-    revalidateTag("customer");
+    revalidateTag("customer", { expire: 0 });
     return { success: true, error: null, addressId: prevState.addressId };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : String(error) };
@@ -724,7 +724,7 @@ export async function deleteCustomerShippingAddress(addressId: string) {
       },
       headers
     );
-    revalidateTag("customer");
+    revalidateTag("customer", { expire: 0 });
     return { success: true, error: null };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : String(error) };

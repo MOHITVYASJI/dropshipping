@@ -510,7 +510,7 @@ export async function getOrSetCart(countryCode: string) {
 
     cart = newCart;
     await setCartId(cart.id);
-    revalidateTag("cart");
+    revalidateTag("cart", { expire: 0 });
   }
   // If cart exists but region changed, update it
   else if (cart.region?.id !== regionId) {
@@ -530,7 +530,7 @@ export async function getOrSetCart(countryCode: string) {
       },
       headers
     );
-    revalidateTag("cart");
+    revalidateTag("cart", { expire: 0 });
   }
 
   return cart;
@@ -574,7 +574,7 @@ export async function addToCart({ variantId, quantity, countryCode }: { variantI
       },
       await getAuthHeaders()
     );
-    revalidateTag("cart");
+    revalidateTag("cart", { expire: 0 });
   } catch (error) {
     console.error("Error adding to cart:", error instanceof Error ? error.message : String(error));
     return error instanceof Error ? error.message : String(error);
@@ -624,10 +624,16 @@ export async function updateLineItem({ lineId, quantity }: { lineId: string, qua
       await getAuthHeaders()
     );
 
-    revalidateTag("cart");
+    revalidateTag("cart", { expire: 0 });
   } catch (error) {
-    console.error("Error updating line item:", error instanceof Error ? error.message : String(error));
-    return error instanceof Error ? error.message : String(error);
+    const message = error instanceof Error ? error.message : String(error);
+    // The line is already gone (another tab, or the order was placed): show the real cart
+    if (message.includes("Line item not found")) {
+      revalidateTag("cart", { expire: 0 });
+      return "This item is no longer in your cart";
+    }
+    console.error("Error updating line item:", message);
+    return message;
   }
 }
 
@@ -658,10 +664,16 @@ export async function deleteLineItem(lineId: string) {
       await getAuthHeaders()
     );
 
-    revalidateTag("cart");
+    revalidateTag("cart", { expire: 0 });
   } catch (error) {
-    console.error("Error deleting line item:", error instanceof Error ? error.message : String(error));
-    return error instanceof Error ? error.message : String(error);
+    const message = error instanceof Error ? error.message : String(error);
+    // Already removed counts as done
+    if (message.includes("Line item not found")) {
+      revalidateTag("cart", { expire: 0 });
+      return;
+    }
+    console.error("Error deleting line item:", message);
+    return message;
   }
 }
 
@@ -669,8 +681,8 @@ export async function updateRegion(countryCode: string, currentPath: string) {
   const cartId = await getCartId();
 
   // Always revalidate regions and products, and redirect - even without a cart
-  revalidateTag("regions");
-  revalidateTag("products");
+  revalidateTag("regions", { expire: 0 });
+  revalidateTag("products", { expire: 0 });
 
   // Only update cart if it exists
   if (cartId) {
@@ -710,7 +722,7 @@ export async function updateRegion(countryCode: string, currentPath: string) {
         await getAuthHeaders()
       );
 
-      revalidateTag("cart");
+      revalidateTag("cart", { expire: 0 });
     } catch (error) {
       console.error("Error updating region:", error);
       throw error;
@@ -740,7 +752,7 @@ export async function updateCart(data: Record<string, any>) {
       await getAuthHeaders()
     );
 
-    revalidateTag("cart");
+    revalidateTag("cart", { expire: 0 });
   } catch (error) {
     console.error("Error updating cart:", error);
     throw error;
@@ -754,7 +766,7 @@ export async function cartUpdate(data: Record<string, any>) {
 
   try {
     await updateCart(data);
-    revalidateTag("cart");
+    revalidateTag("cart", { expire: 0 });
   } catch (error) {
     console.error("Error in cartUpdate:", error instanceof Error ? error.message : String(error));
     return error instanceof Error ? error.message : String(error);
@@ -768,8 +780,8 @@ export async function applyDiscount(code: string) {
 
   try {
     await updateCart({ discounts: [{ code }] }).then(() => {
-      revalidateTag("cart");
-      revalidateTag("checkout");
+      revalidateTag("cart", { expire: 0 });
+      revalidateTag("checkout", { expire: 0 });
     });
   } catch (error) {
     throw error;
@@ -795,8 +807,8 @@ export async function applyGiftCard(code: string) {
       { cartId, code: code.trim() },
       await getAuthHeaders()
     );
-    revalidateTag("cart");
-    revalidateTag("checkout");
+    revalidateTag("cart", { expire: 0 });
+    revalidateTag("checkout", { expire: 0 });
     return null;
   } catch (error: any) {
     return shopperMessage(error, "That gift card couldn't be applied");
@@ -810,7 +822,7 @@ export async function removeDiscount(code: string) {
 
   try {
     await removeDiscountFromCart(cartId, code);
-    revalidateTag("cart");
+    revalidateTag("cart", { expire: 0 });
   } catch (error) {
     throw error;
   }
@@ -825,8 +837,8 @@ export async function removeGiftCard(code: string) {
       { cartId, code },
       await getAuthHeaders()
     );
-    revalidateTag("cart");
-    revalidateTag("checkout");
+    revalidateTag("cart", { expire: 0 });
+    revalidateTag("checkout", { expire: 0 });
     return null;
   } catch (error: any) {
     return shopperMessage(error, "That gift card couldn't be removed");
@@ -850,7 +862,7 @@ export async function submitDiscountForm(prevState: any, formData: FormData) {
 
   try {
     await addDiscountToCart(cartId, code);
-    revalidateTag("cart");
+    revalidateTag("cart", { expire: 0 });
     return null;
   } catch (error: any) {
     // Check for originalError message first (Keystone wraps errors with "Unexpected error")
@@ -1038,8 +1050,8 @@ export async function setAddresses(currentState: any, formData: FormData) {
         // Set the auth token for the guest user session
         if (authenticateUserWithPassword.sessionToken) {
           await setAuthToken(authenticateUserWithPassword.sessionToken);
-          revalidateTag("customer");
-          revalidateTag("auth");
+          revalidateTag("customer", { expire: 0 });
+          revalidateTag("auth", { expire: 0 });
         }
         shippingAddress.user = { connect: { id: guestUser.id } };
       } catch (error) {
@@ -1158,9 +1170,9 @@ export async function setAddresses(currentState: any, formData: FormData) {
       authHeaders
     );
 
-    revalidateTag("cart");
-    revalidateTag("customer");
-    revalidateTag("auth");
+    revalidateTag("cart", { expire: 0 });
+    revalidateTag("customer", { expire: 0 });
+    revalidateTag("auth", { expire: 0 });
   } catch (error) {
     console.error("Error updating cart:", error);
     return error instanceof Error ? error.message : String(error);
@@ -1202,7 +1214,7 @@ export async function setShippingMethod(shippingOptionId: string, next?: string)
       await getAuthHeaders()
     );
 
-    revalidateTag("cart");
+    revalidateTag("cart", { expire: 0 });
   } catch (error) {
     throw error;
   }
@@ -1216,7 +1228,7 @@ export async function setPaymentMethod(providerId: string) {
 
   try {
     const cart = await setPaymentSession({ cartId, providerId });
-    revalidateTag("cart");
+    revalidateTag("cart", { expire: 0 });
     return cart;
   } catch (error) {
     throw error;
@@ -1244,7 +1256,7 @@ export async function placeOrder(paymentSessionId?: string) {
     if (completeActiveCart?.id) {
       // Remove cart cookie after successful order
       await removeCartId();
-      revalidateTag("cart");
+      revalidateTag("cart", { expire: 0 });
 
       // Return redirect info for client-side redirect
       const countryCode = completeActiveCart.shippingAddress?.country?.iso2?.toLowerCase();

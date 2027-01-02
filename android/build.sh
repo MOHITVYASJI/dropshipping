@@ -5,7 +5,7 @@
 set -eu
 : "${KEYSTORE:?}" "${STOREPASS:?}"
 export STOREPASS
-VERSION=1
+VERSION=2
 here=$(cd "$(dirname "$0")" && pwd)
 out=$(realpath -m "${1:-Bazzimar.apk}")
 jar=/usr/lib/android-sdk/platforms/android-23/android.jar

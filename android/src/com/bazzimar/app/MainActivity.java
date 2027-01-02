@@ -19,7 +19,7 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
-    private static final String HOME = "https://shopeeasy-sg.onrender.com/";
+    private static final String HOME = "https://bazzimar.com/";
     private static final int PICK_FILE = 1;
     private WebView web;
     private ValueCallback<Uri[]> picked;

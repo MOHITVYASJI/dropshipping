@@ -198,11 +198,13 @@ function completionRequest(body) {
 }
 const operator = { itemId: 'operator', data: { role: { canAccessDashboard: true } } };
 
-test('anonymous and non-dashboard shared requests fail before reading server keys or making requests', async () => {
+test('anonymous and non-dashboard requests, with shared or own keys, fail before reading server keys or making requests', async () => {
   for (const [session, status] of [[undefined, 401], [{ itemId: 'customer', data: { role: {} } }, 403]]) {
     const env = new Proxy({}, { get() { throw new Error('Server key resolved before authorization'); } });
     const { POST, captures } = completionSandbox({ session, env });
-    assert.equal((await POST(completionRequest({ useLocalKeys: false }))).status, status);
+    for (const useLocalKeys of [false, true]) {
+      assert.equal((await POST(completionRequest({ useLocalKeys, apiKey: 'synthetic-key', model: 'test' }))).status, status);
+    }
     assert.equal(captures.network.length, 0); assert.equal(captures.models.length, 0);
     assert.deepEqual(Object.keys(captures.sessions[0].headers), ['cookie']);
   }
@@ -222,7 +224,7 @@ test('async permission denials are awaited, and legacy role-only dashboard polic
 test('shared and local requests stream end-to-end through mocked provider/MCP without exposing keys', async () => {
   const originalFetch = globalThis.fetch;
   for (const local of [false, true]) {
-    const { POST, captures, logs } = completionSandbox({ session: local ? undefined : operator,
+    const { POST, captures, logs } = completionSandbox({ session: operator,
       env: { OPENROUTER_API_KEY: 'synthetic-shared-key', OPENROUTER_MODEL: 'shared-model', OPENROUTER_MAX_TOKENS: '42' } });
     const response = await POST(completionRequest({ useLocalKeys: local, apiKey: 'synthetic-local-key', model: 'local-model', maxTokens: 99 }));
     assert.equal(response.status, 200);
@@ -234,7 +236,7 @@ test('shared and local requests stream end-to-end through mocked provider/MCP wi
     assert.equal(captures.streams[0].messages[0].parts[0].text, 'hello');
     assert.equal(captures.network[0].init.headers.Cookie, undefined);
     assert.doesNotMatch(JSON.stringify(logs), /synthetic/);
-    assert.equal(captures.sessions.length, local ? 0 : 1);
+    assert.equal(captures.sessions.length, 1);
   }
   assert.equal(globalThis.fetch, originalFetch);
 });
@@ -242,9 +244,9 @@ test('shared and local requests stream end-to-end through mocked provider/MCP wi
 test('missing configuration/local key and provider failures return plain errors without detail leaks', async () => {
   for (const [options, body, expected] of [
     [{ session: operator }, { useLocalKeys: false }, 503],
-    [{}, { useLocalKeys: true }, 400],
-    [{ validationStatus: 401 }, { useLocalKeys: true, apiKey: 'synthetic-key', model: 'test' }, 401],
-    [{ providerError: true }, { useLocalKeys: true, apiKey: 'synthetic-key', model: 'test' }, 500],
+    [{ session: operator }, { useLocalKeys: true }, 400],
+    [{ session: operator, validationStatus: 401 }, { useLocalKeys: true, apiKey: 'synthetic-key', model: 'test' }, 401],
+    [{ session: operator, providerError: true }, { useLocalKeys: true, apiKey: 'synthetic-key', model: 'test' }, 500],
   ]) {
     const { POST, logs } = completionSandbox(options);
     const response = await POST(completionRequest(body));

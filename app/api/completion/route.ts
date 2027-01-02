@@ -29,6 +29,26 @@ export async function POST(req: Request) {
     let maxTokens: number | undefined;
     const baseURL = 'https://openrouter.ai/api/v1';
 
+    // Dashboard staff only, with their own key or the shared one: otherwise anyone can make this server call out for them.
+    // Reuse Keystone's session and permissions; forward only the session cookie, not bearer/API-key headers.
+    const context = await keystoneContext.withRequest({
+      headers: { cookie: req.headers.get('cookie') || '' },
+      method: req.method,
+      url: '/api/completion',
+    } as IncomingMessage);
+    if (!context.session?.itemId) {
+      return Response.json({ error: 'Please sign in to use the AI assistant.' }, { status: 401 });
+    }
+    const dashboardPermission = Reflect.get(permissions, 'canAccessDashboard');
+    // Two family members use the same role flag in dashboard middleware but
+    // do not export a named helper. Preserve that existing policy there.
+    const canAccessDashboard = typeof dashboardPermission === 'function'
+      ? await dashboardPermission({ session: context.session })
+      : context.session.data?.role?.canAccessDashboard === true;
+    if (canAccessDashboard !== true) {
+      return Response.json({ error: 'Dashboard access is required.' }, { status: 403 });
+    }
+
     if (body.useLocalKeys === true) {
       if (typeof body.apiKey !== 'string' || !body.apiKey || typeof body.model !== 'string' || !body.model) {
         return Response.json({ error: 'Local API key and model are required.' }, { status: 400 });
@@ -37,25 +57,6 @@ export async function POST(req: Request) {
       model = body.model;
       maxTokens = body.maxTokens ? parseInt(String(body.maxTokens), 10) : undefined;
     } else {
-      // Reuse Keystone's session and permissions; never accept browser-supplied shared credentials.
-      // Forward only the session cookie, not bearer/API-key headers.
-      const context = await keystoneContext.withRequest({
-        headers: { cookie: req.headers.get('cookie') || '' },
-        method: req.method,
-        url: '/api/completion',
-      } as IncomingMessage);
-      if (!context.session?.itemId) {
-        return Response.json({ error: 'Please sign in to use shared AI.' }, { status: 401 });
-      }
-      const dashboardPermission = Reflect.get(permissions, 'canAccessDashboard');
-      // Two family members use the same role flag in dashboard middleware but
-      // do not export a named helper. Preserve that existing policy there.
-      const canAccessDashboard = typeof dashboardPermission === 'function'
-        ? await dashboardPermission({ session: context.session })
-        : context.session.data?.role?.canAccessDashboard === true;
-      if (canAccessDashboard !== true) {
-        return Response.json({ error: 'Dashboard access is required.' }, { status: 403 });
-      }
       if (!process.env.OPENROUTER_API_KEY || !process.env.OPENROUTER_MODEL) {
         return Response.json({ error: 'Shared AI is not available.' }, { status: 503 });
       }

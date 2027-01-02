@@ -134,7 +134,8 @@ export function createLiquid(themeId: string, dir: string, files: Record<string,
     // HTML-escape every output, except SafeHtml (admin HTML, content_for_*) and filters marked raw
     outputEscape: (value: unknown) => (value instanceof SafeHtml ? value.toString() : escapeHtml(text(value))),
     parseLimit: 1e6,
-    renderLimit: 15_000,
+    // wall-clock ms, and it includes waiting for the database: a waking server needs more than 15 s
+    renderLimit: 45_000,
     memoryLimit: 2e7, // small host: 512 MB
   })
 

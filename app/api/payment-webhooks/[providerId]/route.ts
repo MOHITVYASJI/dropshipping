@@ -35,9 +35,8 @@ export async function POST(
     );
     return NextResponse.json(result, { status: 200 });
   } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Webhook rejected" },
-      { status: 400 }
-    );
+    // The reason goes to our log, not to whoever called
+    console.error("[payment-webhook]", error instanceof Error ? error.message : error);
+    return NextResponse.json({ error: "Webhook rejected" }, { status: 400 });
   }
 }

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "keystone build --no-ui && npm run migrate && next dev",
     "build": "keystone build --no-ui && next build",
+    "build:webpack": "keystone build --no-ui && next build --webpack",
     "release:migrate": "prisma migrate deploy",
     "start": "MALLOC_ARENA_MAX=2 next start",
     "test:security": "node --import tsx --test features/keystone/lib/internal-origin.test.ts features/keystone/lib/keystonePrismaErrors.test.ts",

@@ -9,7 +9,7 @@ type Found = { entityId: string; key?: string; at: Date }
 
 const MIN = 60_000
 const IST = 5.5 * 3600_000
-const storeUrl = () => (process.env.SMTP_STORE_LINK || process.env.RENDER_EXTERNAL_URL || '').replace(/\/$/, '')
+const storeUrl = () => (process.env.SMTP_STORE_LINK || process.env.NEXT_PUBLIC_SITE_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/$/, '')
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 // ── finding events ────────────────────────────────────────────────────────────

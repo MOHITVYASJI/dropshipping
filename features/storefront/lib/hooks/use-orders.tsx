@@ -10,7 +10,7 @@
 //
 // These are "use server" functions and should be called directly from Server Components
 // or passed to Client Components as props. The server automatically handles revalidation
-// via revalidateTag("cart") and other cache tags.
+// via revalidateTag("cart", { expire: 0 }) and other cache tags.
 //
 // This file is kept for backward compatibility but exports nothing.
 // Components should import order functions directly from:
